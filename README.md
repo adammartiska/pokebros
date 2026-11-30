@@ -14,7 +14,8 @@ Playable prototype: a single self-contained page, `index.html`, with no build st
 - The deck is saved in the browser's localStorage
 - Export:
   - **Card images (.zip):** every card as a 600 dpi PNG, plus the card back
-  - **Print sheets (.pdf):** A4, 9 cards per sheet, 300 dpi, fronts and backs
+  - **Print sheets (.pdf):** A4, 9 cards per sheet, 300 dpi, fronts and backs, cut marks on every strip
+  - **Alignment test (.pdf):** finds your printer's front/back offset
 - Ordering printed cards is a mock (no checkout yet)
 
 ## Run it locally
@@ -35,9 +36,11 @@ Fonts (Google Fonts) and jsPDF (cdnjs) load from the internet.
 | --- | --- |
 | Card size | 63 × 88 mm, 3 mm corner radius (rounded after cutting with an R3 corner punch; print files are square) |
 | Card images | PNG, 600 dpi (1488 × 2079 px) |
-| Print sheets | A4 PDF, 3 × 3 cards at 300 dpi, 2 mm bleed per card, crop marks |
-| Backs | Every front page is followed by its back page, mirrored for a long-edge flip. The export dialog has an X/Y offset (mm) for alignment tests |
-| Printing | Print at 100 % (actual size) on double-sided matte photo paper, laminate with 2 × 80 µm pouches, cut, round the corners |
+| Print sheets | A4 PDF at 300 dpi, 3 × 3 cards that share their cut lines (one cut separates two cards). 2 mm bleed around the block, long cut lines in the margins, and a small cross at every card corner, so each strip keeps its marks after every cut. The corner punch removes the crosses |
+| Cut order | 1) the 4 outer lines, 2) the long lines across, 3) each strip at the crosses. The steps are printed under the cards |
+| Backs | Each front page is followed by its back page, mirrored for a long-edge flip, with 4 mm bleed. The back design has no thin frame near the edge, so a small shift doesn't show |
+| Back alignment | In the export dialog, "Line up the backs" makes a 2-page test sheet: cut along the two lines on the front, read the numbers on the back at the cut edges, type them in and press Apply. The offset is remembered in the browser and applied to every print sheet |
+| Printing | Print at 100 % (actual size; the PDF asks viewers not to scale) on double-sided matte photo paper, laminate with 2 × 80 µm pouches, cut, round the corners |
 | Photo check | The editor shows the photo's effective dpi in the card window: ≥ 250 sharp, ≥ 150 OK, below that blurry |
 
 ## How the code is organised (`index.html`)

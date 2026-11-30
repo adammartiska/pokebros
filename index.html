@@ -275,11 +275,19 @@ legend{font-weight:700;padding:0 6px}
     <div class="opts">
       <div class="opt">
         <h3>Download</h3>
-        <p>Keep the files and print them yourself. Card images are 600 dpi; print sheets are A4 at 300 dpi with 2 mm bleed and crop marks, fronts and backs.</p>
+        <p>Keep the files and print them yourself. Card images are 600 dpi. Print sheets are A4 at 300 dpi: cards share their cut lines, and every strip keeps its own cut marks.</p>
         <button class="btn main" id="dlZip">Card images (.zip)</button>
         <button class="btn" id="dlPdf">Print sheets (.pdf)</button>
-        <details><summary style="cursor:pointer;font-weight:500;font-size:14px">Back side alignment for test prints</summary>
-          <div class="row" style="margin-top:8px"><label class="f">Shift backs right, mm<input type="number" id="offX" step="0.1" value="0"></label><label class="f">Shift backs down, mm<input type="number" id="offY" step="0.1" value="0"></label></div>
+        <details id="alignBox"><summary style="cursor:pointer;font-weight:500;font-size:14px">Line up the backs (once per printer)</summary>
+          <ol style="margin:8px 0;padding-inline-start:20px;font-size:14px;color:var(--muted)">
+            <li>Download the test sheet and print page 1 at 100%.</li>
+            <li>Turn the sheet over along its long side, like a book page, and print page 2 on the back.</li>
+            <li>Cut along both lines on the front.</li>
+            <li>On the back, read the number right at each cut edge and type it below.</li>
+          </ol>
+          <button class="btn small" id="dlTest">Alignment test sheet (.pdf)</button>
+          <div class="row" style="margin-top:10px"><label class="f">Number at the long cut<input type="number" id="readX" step="0.5" placeholder="0"></label><label class="f">Number at the short cut<input type="number" id="readY" step="0.5" placeholder="0"></label><button class="btn small" id="applyRead" style="align-self:flex-end">Apply</button></div>
+          <div class="row" style="margin-top:6px"><label class="f">Backs moved right, mm<input type="number" id="offX" step="0.1" value="0"></label><label class="f">Backs moved down, mm<input type="number" id="offY" step="0.1" value="0"></label></div>
         </details>
       </div>
       <div class="opt">
@@ -543,7 +551,6 @@ function drawBack(ctx,scale,opt={}){const b=(opt.bleed||0)*10;ctx.save();ctx.sca
   if(b){ctx.fillStyle=g;ctx.fillRect(-b,-b,W+2*b,H+2*b)}if(opt.rounded!==false){rr(0,0,W,H,30,ctx);ctx.clip()}
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.translate(W/2,H/2);for(let i=0;i<24;i++){ctx.rotate(Math.PI/12);ctx.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.1)';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-60,-700);ctx.lineTo(60,-700);ctx.closePath();ctx.fill()}ctx.restore();
-  rr(30,30,W-60,H-60,20,ctx);ctx.lineWidth=8;ctx.strokeStyle='#FFD23F';ctx.stroke();
   ctx.save();ctx.translate(W/2,H/2-40);ctx.rotate(-.12);rr(-130,-170,260,340,26,ctx);ctx.fillStyle='#FF4F7B';ctx.fill();ctx.lineWidth=10;ctx.strokeStyle='#FFF4CC';ctx.stroke();
   ctx.scale(9,9);ctx.translate(-12,-12);ctx.fillStyle='#FFF4CC';ctx.fill(iconPath('star'));ctx.restore();
   ctx.font=`76px ${FD}`;ctx.textAlign='center';ctx.lineWidth=12;ctx.strokeStyle='#1C1F5E';ctx.lineJoin='round';ctx.strokeText(BRAND,W/2,H-150);ctx.fillStyle='#FFD23F';ctx.fillText(BRAND,W/2,H-150);ctx.textAlign='left';ctx.restore()}
@@ -713,20 +720,58 @@ $('#dlZip').onclick=e=>busy(e.currentTarget,'Rendering…',async()=>{const list=
   await offer(`${slug(BRAND)}-deck.zip`,zip(files))});
 
 function loadImg(c){return new Promise(r=>{if(!c.img)return r(null);const im=getImg(c);if(im)return r(im);const n=new Image();n.onload=()=>r(n);n.onerror=()=>r(null);n.src=c.img.src})}
+/* print sheets: 3x3 cards sharing cut lines, fronts + mirrored backs */
+const G={x0:10.5,y0:16.5,cw:63,ch:88},FB_=2,BB_=4; // grid origin (mm), front/back outer bleed
+const PKEY='buddycards.print';
+function loadOff(){try{const o=JSON.parse(localStorage.getItem(PKEY)||'{}');$('#offX').value=+o.dx||0;$('#offY').value=+o.dy||0}catch(e){}}
+function saveOff(){try{localStorage.setItem(PKEY,JSON.stringify({dx:parseFloat($('#offX').value)||0,dy:parseFloat($('#offY').value)||0}))}catch(e){}}
+['#offX','#offY'].forEach(id=>$(id).addEventListener('change',saveOff));loadOff();
+$('#applyRead').onclick=()=>{const rx=parseFloat($('#readX').value)||0,ry=parseFloat($('#readY').value)||0;
+  const nx=Math.round(((parseFloat($('#offX').value)||0)+rx)*10)/10,ny=Math.round(((parseFloat($('#offY').value)||0)+ry)*10)/10;
+  $('#offX').value=nx;$('#offY').value=ny;$('#readX').value='';$('#readY').value='';saveOff();
+  $('#exStatus').textContent=`Saved. Backs now move ${Math.abs(nx)} mm ${nx<0?'left':'right'} and ${Math.abs(ny)} mm ${ny<0?'up':'down'}. Print the test sheet again to check: both numbers should read 0.`};
+// draws a block of cells into one canvas; each card is clipped to its cell, edges with no neighbour get the outer bleed
+function sheetCanvas(cells,B,dpi){const s=dpi/25.4,cv2=document.createElement('canvas');cv2.width=Math.round((189+2*B)*s);cv2.height=Math.round((264+2*B)*s);
+  const ctx=cv2.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv2.width,cv2.height);const occ=new Set(cells.map(c=>c.col+','+c.row)),has=(c,r)=>occ.has(c+','+r);
+  for(const c of cells){const x=B+c.col*63,y=B+c.row*88;const L=has(c.col-1,c.row)?x:x-B,R=has(c.col+1,c.row)?x+63:x+63+B,T=has(c.col,c.row-1)?y:y-B,Bo=has(c.col,c.row+1)?y+88:y+88+B;
+    ctx.save();ctx.beginPath();ctx.rect(L*s,T*s,(R-L)*s,(Bo-T)*s);ctx.clip();ctx.translate((x-B)*s,(y-B)*s);c.draw(ctx,s/10,B);ctx.restore()}
+  return cv2}
+function cutMarks(pdf,rows){const ln=(x1,y1,x2,y2)=>{pdf.setDrawColor(255);pdf.setLineWidth(.5);pdf.line(x1,y1,x2,y2);pdf.setDrawColor(0);pdf.setLineWidth(.2);pdf.line(x1,y1,x2,y2)};
+  const bot=G.y0+rows*88;
+  for(let k=0;k<=3;k++){const x=G.x0+k*63;ln(x,3,x,G.y0-FB_-1.2);ln(x,bot+FB_+1.2,x,294)}
+  for(let r=0;r<=rows;r++){const y=G.y0+r*88;ln(3,y,G.x0-FB_-1.2,y);ln(G.x0+189+FB_+1.2,y,207,y)}
+  // small crosses at every corner: after any cut, each strip still carries half a cross on its edge; the corner punch removes them
+  for(let k=0;k<=3;k++)for(let r=0;r<=rows;r++){const x=G.x0+k*63,y=G.y0+r*88;ln(x-2,y,x+2,y);ln(x,y-2,x,y+2)}}
 $('#dlPdf').onclick=e=>busy(e.currentTarget,'Building sheets…',async()=>{const J=window.jspdf&&window.jspdf.jsPDF;if(!J){$('#exStatus').textContent='The PDF tool did not load. Check your connection and try again.';return}
-  const list=ready(),pdf=new J({unit:'mm',format:'a4',compress:true}),BL=2,CW=63+2*BL,CH=88+2*BL,X0=(210-3*CW)/2,Y0=(297-3*CH)/2;
-  const dx=parseFloat($('#offX').value)||0,dy=parseFloat($('#offY').value)||0;
-  const backImg=renderCanvas((ctx,s)=>drawBack(ctx,s,{bleed:BL,rounded:false}),CW,CH,300).toDataURL('image/jpeg',.93);
-  const sheets=Math.ceil(list.length/9);
-  const marks=(ox,oy,cols,rows)=>{pdf.setLineWidth(.15);pdf.setDrawColor(0);for(let c=0;c<cols;c++)for(const x of [ox+c*CW+BL,ox+c*CW+CW-BL]){pdf.line(x,oy-4.5,x,oy-1);pdf.line(x,oy+rows*CH+1,x,oy+rows*CH+4.5)}
-    for(let r=0;r<rows;r++)for(const y of [oy+r*CH+BL,oy+r*CH+CH-BL]){pdf.line(Math.max(.5,ox-4),y,ox-1,y);pdf.line(ox+3*CW+1,y,Math.min(209.5,ox+3*CW+4),y)}};
-  for(let s=0;s<sheets;s++){if(s)pdf.addPage();const items=list.slice(s*9,s*9+9),rows=Math.ceil(items.length/3);
-    for(let k=0;k<items.length;k++){const c=items[k],im=await loadImg(c);const data=renderCanvas((ctx,sc)=>drawAny(ctx,c,sc,{bleed:BL,rounded:false,num:s*9+k+1,total:list.length,img:im}),CW,CH,300).toDataURL('image/jpeg',.93);
-      pdf.addImage(data,'JPEG',X0+(k%3)*CW,Y0+Math.floor(k/3)*CH,CW,CH)}
-    marks(X0,Y0,3,rows);pdf.setFontSize(7);pdf.text(`Sheet ${s+1} of ${sheets}, fronts. Print at 100% (actual size), matte paper, best quality.`,X0,294.5);
-    pdf.addPage();for(let k=0;k<items.length;k++){const col=2-(k%3);pdf.addImage(backImg,'JPEG',X0+col*CW+dx,Y0+Math.floor(k/3)*CH+dy,CW,CH)}
-    marks(X0+dx,Y0+dy,3,rows);pdf.setFontSize(7);pdf.text(`Sheet ${s+1} of ${sheets}, backs. Turn the printed sheet over along its long edge and feed it again.`,X0,294.5)}
+  const list=ready(),pdf=new J({unit:'mm',format:'a4',compress:true});try{pdf.viewerPreferences({PrintScaling:'None'})}catch(err){}
+  const dx=parseFloat($('#offX').value)||0,dy=parseFloat($('#offY').value)||0,sheets=Math.ceil(list.length/9);
+  for(let sI=0;sI<sheets;sI++){if(sI)pdf.addPage();const items=list.slice(sI*9,sI*9+9),rows=Math.ceil(items.length/3);
+    const fronts=[];for(let k=0;k<items.length;k++){const c=items[k],im=await loadImg(c),num=sI*9+k+1;fronts.push({col:k%3,row:Math.floor(k/3),draw:(ctx,sc,B)=>drawAny(ctx,c,sc,{bleed:B,rounded:false,num,total:list.length,img:im})})}
+    pdf.addImage(sheetCanvas(fronts,FB_,300).toDataURL('image/jpeg',.92),'JPEG',G.x0-FB_,G.y0-FB_,189+2*FB_,264+2*FB_);cutMarks(pdf,rows);
+    pdf.setFontSize(7.5);pdf.setTextColor(40);pdf.text(`Sheet ${sI+1} of ${sheets}: fronts. Print at 100% (actual size).`,G.x0+2,9);
+    ['1  Cut the 4 outer lines','2  Cut the long lines across','3  Cut each strip at the crosses'].forEach((t,i)=>pdf.text(t,G.x0+i*63+3,G.y0+rows*88+9));
+    pdf.addPage();const backs=items.map((c,k)=>({col:2-(k%3),row:Math.floor(k/3),draw:(ctx,sc,B)=>drawBack(ctx,sc,{bleed:B,rounded:false})}));
+    pdf.addImage(sheetCanvas(backs,BB_,300).toDataURL('image/jpeg',.92),'JPEG',G.x0-BB_+dx,G.y0-BB_+dy,189+2*BB_,264+2*BB_);
+    pdf.setFontSize(7.5);pdf.text(`Sheet ${sI+1} of ${sheets}: backs. Turn the printed sheet over along its long side, like a book page.`,G.x0+2,9)}
   await offer(`${slug(BRAND)}-print-sheets.pdf`,pdf.output('blob'))});
+$('#dlTest').onclick=e=>busy(e.currentTarget,'Building test…',async()=>{const J=window.jspdf&&window.jspdf.jsPDF;if(!J){$('#exStatus').textContent='The PDF tool did not load. Check your connection and try again.';return}
+  const pdf=new J({unit:'mm',format:'a4'});try{pdf.viewerPreferences({PrintScaling:'None'})}catch(err){}
+  const dx=parseFloat($('#offX').value)||0,dy=parseFloat($('#offY').value)||0;pdf.setTextColor(30);
+  // front: two cut lines + scale check
+  pdf.setFontSize(13);pdf.text('Alignment test: front (page 1)',15,14);pdf.setFontSize(8.5);
+  pdf.text('This bar must measure exactly 100 mm. If it does not, print again at 100% / actual size.',55,24);
+  pdf.setLineWidth(.4);pdf.line(55,28,155,28);pdf.line(55,26,55,30);pdf.line(155,26,155,30);
+  pdf.setLineWidth(.3);pdf.line(105,34,105,286);pdf.line(12,148.5,198,148.5);
+  pdf.text('Long cut: cut along this line',107,45);pdf.text('Short cut: cut along this line',14,146);
+  pdf.text('Then turn the pieces over and read the numbers at the cut edges.',15,291);
+  // back: rulers that sit across the cut lines
+  pdf.addPage();pdf.setFontSize(13);pdf.text('Alignment test: back (page 2)',15+dx,14+dy);pdf.setFontSize(7);
+  const rx=(cx,cy)=>{pdf.setLineWidth(.15);pdf.line(cx-6.5,cy,cx+6.5,cy);for(let v=-6;v<=6.001;v+=.5){const x=cx+v,big=Math.abs(v%1)<.01;pdf.setLineWidth(big?.2:.12);pdf.line(x,cy-(big?3:1.6),x,cy+(big?3:1.6));if(big&&v%2===0){pdf.setFontSize(v===0?7:5.5);pdf.text(v>0?'+'+v:String(v),x,(v/2)%2?cy-4.2:cy+6.4,{align:'center'})}}pdf.setLineWidth(.35);pdf.line(cx,cy-4,cx,cy+4);pdf.setFontSize(7)};
+  const ry=(cx,cy)=>{pdf.setLineWidth(.15);pdf.line(cx,cy-6.5,cx,cy+6.5);for(let v=-6;v<=6.001;v+=.5){const y=cy+v,big=Math.abs(v%1)<.01;pdf.setLineWidth(big?.2:.12);pdf.line(cx-(big?3:1.6),y,cx+(big?3:1.6),y);if(big&&v%2===0){pdf.setFontSize(v===0?7:5.5);pdf.text(v>0?'+'+v:String(v),(v/2)%2?cx-4.6:cx+4.6,y+.8,{align:(v/2)%2?'right':'left'})}}pdf.setLineWidth(.35);pdf.line(cx-4,cy,cx+4,cy);pdf.setFontSize(7)};
+  [70,230].forEach(y=>{rx(105+dx,y+dy);pdf.text('Long cut: number at the edge',105+dx,y+dy-9,{align:'center'})});
+  [45,165].forEach(x=>{ry(x+dx,148.5+dy);pdf.text('Short cut',x+dx+11,148.5+dy+1)});
+  pdf.setFontSize(8.5);pdf.text('Type both numbers into the app and press Apply. Both pieces show the same number at the cut edge.',15+dx,291+dy);
+  await offer(`${slug(BRAND)}-alignment-test.pdf`,pdf.output('blob'))});
 
 /* ---------- style ---------- */
 function paintStyle(){$$('#styleSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===state.style))}
