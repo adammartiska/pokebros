@@ -66,3 +66,12 @@ Fonts (Google Fonts) and jsPDF (cdnjs) load from the internet.
 - Test-print on the Epson L8180 by hand (its automatic duplex jams on thick matte paper): run the alignment test front/back, enter the offset, then print a 6–8 card sheet
 - Real app: accounts, cloud storage of decks, checkout + print order flow, showcase gallery
 - Final brand name and card back design
+
+## Sedma fronts (branch `sedma-fronts`)
+
+This branch adds a fourth card style, **Sedma**, a German-suited playing card for the Sedma card game.
+In this style the element picker becomes the four suits (Srdce, Zeleň, Žaluď, Guľa) and HP becomes the
+rank (VII, VIII, IX, X, Spodok, Vršok, Kráľ, Eso). Each card shows the rank and suit in two corners, the photo,
+the name on a ribbon, an optional subtitle (by default the card's name in words, e.g. "srdcová sedma") and
+pips for VII–X. Moves, traits and the extra properties are hidden in this style. "Next card" continues to the
+next rank, then the next suit, so a full 32-card deck goes quickly. The branch isn't meant to be merged to main.

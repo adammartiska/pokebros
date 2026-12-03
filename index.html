@@ -106,6 +106,8 @@ input[type=range]{width:100%;accent-color:var(--pop);height:28px}
 .els{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .el{border:2.5px solid var(--ink);border-radius:16px;background:var(--panel);padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:500;transition:transform .15s}
 .el svg{width:34px;height:34px}
+.els.suits{grid-template-columns:repeat(4,minmax(0,1fr))}.el canvas{width:38px;height:38px}
+.seg.ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:0;border-radius:0;overflow:visible}.seg.ranks button{border:2.5px solid var(--ink);border-radius:12px;min-width:0;padding:6px 2px}
 .el[aria-pressed=true]{background:var(--ink);color:var(--panel);transform:translateY(-3px);box-shadow:0 4px 0 var(--pop)}
 .el:hover{transform:translateY(-2px)}
 .hp{display:flex;align-items:center;gap:12px}
@@ -202,7 +204,7 @@ legend{font-weight:700;padding:0 6px}
 
 <main class="studio">
   <section class="stage" data-i-aria="stageAria">
-    <div class="seg stylesw" id="styleSw" role="group" data-i-aria="styleAria"><button data-st="classic" data-i="stClassic"></button><button data-st="retro" data-i="stRetro"></button><button data-st="modern" data-i="stModern"></button></div>
+    <div class="seg stylesw" id="styleSw" role="group" data-i-aria="styleAria"><button data-st="classic" data-i="stClassic"></button><button data-st="retro" data-i="stRetro"></button><button data-st="modern" data-i="stModern"></button><button data-st="sedma" data-i="stSedma"></button></div>
     <div class="tiltwrap"><div class="tilt" id="tilt"><canvas id="cv" tabindex="0" data-i-aria="cvAria"></canvas><div class="shine" id="shine"></div></div></div>
     <div class="fx" id="fx"></div>
     <p class="hint" id="hint" data-i="hint"></p>
@@ -235,8 +237,10 @@ legend{font-weight:700;padding:0 6px}
     <div class="pane" data-p="1">
       <h2 data-i="p1h"></h2>
       <label class="f"><span data-i="name"></span><input type="text" id="name" maxlength="22" data-i-ph="namePh" autocomplete="off"></label>
-      <div class="f" role="group" data-i-aria="element"><span data-i="element"></span><div class="els" id="els"></div></div>
-      <div class="f"><span data-i="hpLbl"></span>
+      <div class="f" role="group" data-i-aria="element"><span data-i="element" id="elLbl"></span><div class="els" id="els"></div></div>
+      <div class="f" id="rankBox" hidden><span data-i="rankLbl"></span><div class="seg ranks" id="ranks" role="group" data-i-aria="rankLbl"></div></div>
+      <label class="f" id="sTagBox" hidden><span><span data-i="sTag"></span> <small data-i="optional"></small></span><input type="text" id="sTag" maxlength="36" data-i-ph="sTagPh" autocomplete="off"></label>
+      <div class="f" id="hpBox"><span data-i="hpLbl"></span>
         <div class="hp"><input type="range" id="hp" min="30" max="250" step="10" data-i-aria="hpLbl"><output id="hpOut">60</output><button class="btn small" id="roll" data-i="roll"></button></div>
       </div>
     </div>
@@ -423,7 +427,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- language (Slovak by default, English as the alternative) ---------- */
 const I18N={
 sk:{navAria:'Sekcie',navCreate:'Tvorba',navShowcase:'Galéria · čoskoro',navShowcaseTip:'Už čoskoro: zdieľaj svoje karty s ostatnými',
-  stageAria:'Náhľad karty',styleAria:'Štýl karty',stClassic:'Klasik',stRetro:'Retro',stModern:'Moderný',
+  stageAria:'Náhľad karty',styleAria:'Štýl karty',stClassic:'Klasik',stRetro:'Retro',stModern:'Moderný',stSedma:'Sedma',suitLbl:'Farba',rankLbl:'Hodnota',sTag:'Podnadpis',sTagPh:'napr. Vždy berie',
+  su_hearts:'Srdce',su_leaves:'Zeleň',su_acorns:'Žaluď',su_bells:'Guľa',rk_U:'Spodok',rk_O:'Vršok',rk_K:'Kráľ',rk_A:'Eso',ix_U:'S',ix_O:'V',ix_K:'K',ix_A:'E',
   cvAria:'Živý náhľad karty. Fotku posunieš ťahaním, šípkami ju doladíš.',hint:'Tip: fotku na karte posunieš ťahaním, kolieskom myši ju priblížiš.',
   panelAria:'Editor karty',s0:'Fotka',s1:'Kamoš',s2:'Útok',s3:'Extra',more:'Viac možností',
   p0h:'Začni fotkou',p0lead:'Najlepšie funguje tvár, ktorá vyplní celý rámik. Na karte ju môžeš posunúť aj priblížiť.',
@@ -474,7 +479,8 @@ sk:{navAria:'Sekcie',navCreate:'Tvorba',navShowcase:'Galéria · čoskoro',navSh
   t3:'3. To isté pre pravítko B ("Číslo pri strihu B"), potom stlač "Použiť".',t4:'4. Vytlač test znova. Oba strihy by mali padnúť na červenú 0.',
   exName:'Marek',exMove:'Kávový šok',exText:'Hoď si mincou. Ak padne hlava, tento útok dá o 20 viac.'},
 en:{navAria:'Sections',navCreate:'Create',navShowcase:'Showcase · soon',navShowcaseTip:'Coming next: share your cards with others',
-  stageAria:'Card preview',styleAria:'Card style',stClassic:'Classic',stRetro:'Retro',stModern:'Modern',
+  stageAria:'Card preview',styleAria:'Card style',stClassic:'Classic',stRetro:'Retro',stModern:'Modern',stSedma:'Sedma',suitLbl:'Suit',rankLbl:'Rank',sTag:'Subtitle',sTagPh:'e.g. Always takes the trick',
+  su_hearts:'Hearts',su_leaves:'Leaves',su_acorns:'Acorns',su_bells:'Bells',rk_U:'Under',rk_O:'Over',rk_K:'King',rk_A:'Ace',ix_U:'U',ix_O:'O',ix_K:'K',ix_A:'A',
   cvAria:'Live card preview. Drag the photo to move it, arrow keys nudge it.',hint:'Tip: drag the photo on the card to move it, scroll over it to zoom.',
   panelAria:'Card editor',s0:'Photo',s1:'Buddy',s2:'Move',s3:'Extras',more:'More options',
   p0h:'Start with a photo',p0lead:'A face that fills the frame works best. You can move and zoom it on the card.',
@@ -534,12 +540,12 @@ function applyI18n(){document.documentElement.lang=LANG;
 
 function blankCard(){return {id:uid(),name:'',el:'fire',hp:60,img:null,zoom:1,ox:0,oy:0,
   moves:[{name:'',dmg:20,cost:1,text:''},{name:'',dmg:60,cost:2,text:'',on:false}],body:'moves',pros:['','',''],cons:['','',''],
-  tagline:'',stage:'Basic',abName:'',abText:'',weak:'',res:'',retreat:1,flavor:'',by:'',shiny:false,example:false}}
+  suit:'hearts',rank:'7',tagline:'',stage:'Basic',abName:'',abText:'',weak:'',res:'',retreat:1,flavor:'',by:'',shiny:false,example:false}}
 function exampleCard(){const c=blankCard();Object.assign(c,{name:t('exName'),el:'bolt',hp:90,example:true});c.moves[0]=Object.assign(c.moves[0],{name:t('exMove'),dmg:30,cost:1,text:t('exText')});return c}
 
 const state = {cards:[],cur:0,step:0,more:false,unlocked:false,style:'classic'};
 const imgs = new Map();
-function load(){try{const raw=localStorage.getItem('buddycards.v1');if(raw){const d=JSON.parse(raw);if(Array.isArray(d.cards)&&d.cards.length){state.cards=d.cards.map(c=>Object.assign({body:'moves',pros:['','',''],cons:['','','']},c));state.more=!!d.more;state.unlocked=!!d.unlocked;state.style=['classic','retro','modern'].includes(d.style)?d.style:'classic';return}}}catch(e){}state.cards=[exampleCard()]}
+function load(){try{const raw=localStorage.getItem('buddycards.v1');if(raw){const d=JSON.parse(raw);if(Array.isArray(d.cards)&&d.cards.length){state.cards=d.cards.map(c=>Object.assign({body:'moves',pros:['','',''],cons:['','',''],suit:'hearts',rank:'7'},c));state.more=!!d.more;state.unlocked=!!d.unlocked;state.style=['classic','retro','modern','sedma'].includes(d.style)?d.style:'classic';return}}}catch(e){}state.cards=[exampleCard()]}
 let saveT, warned=false;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('buddycards.v1',JSON.stringify({cards:state.cards,more:state.more,unlocked:state.unlocked,style:state.style}))}catch(e){if(!warned){warned=true;toast(t('storeFull'))}}},400)}
 const card = () => state.cards[state.cur];
@@ -647,7 +653,7 @@ function bodyContent(ctx,c,T,B){
 }
 
 const MA={x:46,y:116,w:538,h:374},RA={x:52,y:130,w:526,h:350};
-const artRect=c=>state.style==='retro'?{...RA,h:RA.h-artShift(c,562,820)}:state.style==='modern'?{...MA,h:MA.h-artShift(c,548,826)}:{...CA,h:CA.h-artShift(c,550,822)};
+const artRect=c=>state.style==='sedma'?{...SA}:state.style==='retro'?{...RA,h:RA.h-artShift(c,562,820)}:state.style==='modern'?{...MA,h:MA.h-artShift(c,548,826)}:{...CA,h:CA.h-artShift(c,550,822)};
 function placeImg(ctx,c,im,A){const base=Math.max(A.w/im.naturalWidth,A.h/im.naturalHeight)*c.zoom,dw=im.naturalWidth*base,dh=im.naturalHeight*base;
   const mx=(dw-A.w)/2,my=(dh-A.h)/2;ctx.drawImage(im,A.x+(A.w-dw)/2+clamp(c.ox,-1,1)*mx,A.y+(A.h-dh)/2+clamp(c.oy,-1,1)*my,dw,dh)}
 function wallpaper(ctx,k,x,y,w,h){const p=iconPath(k),st=96;ctx.save();ctx.globalAlpha=.14;ctx.fillStyle='#fff';
@@ -734,7 +740,98 @@ function drawClassic(ctx,c,scale,opt={}){
   ctx.textAlign='right';ctx.fillText(`${c.shiny?'★':'●'} ${opt.num||1}/${opt.total||1}`,586,852);ctx.textAlign='left';
   ctx.restore();FLAT=false;DMG=''}
 
-const drawAny=(ctx,c,scale,opt)=>({retro:drawRetro,modern:drawCard,classic:drawClassic}[state.style]||drawClassic)(ctx,c,scale,opt);
+const drawAny=(ctx,c,scale,opt)=>({retro:drawRetro,modern:drawCard,classic:drawClassic,sedma:drawSedmaFront}[state.style]||drawClassic)(ctx,c,scale,opt);
+
+/* ---------- Sedma fronts (branch sedma-fronts) ----------
+   A German-suited playing card for Sedma: the element picker becomes the four suits, HP becomes the rank
+   (VII to Ace). The suit symbols are drawn here, in a 100-unit box centred on (cx,cy). */
+const SUITS={
+  hearts:{c:'#C8202F',dk:'#7A0E19',lt:'#FBE3E1',sk:'srdcov'},
+  leaves:{c:'#2E8B3A',dk:'#15501F',lt:'#DDF1D6',sk:'zelen'},
+  acorns:{c:'#B4691F',dk:'#5A320E',lt:'#F5E4CB',sk:'žaluďov'},
+  bells:{c:'#E0A114',dk:'#82540A',lt:'#FCEEC4',sk:'guľov'}};
+const SKEYS=Object.keys(SUITS),RANKS=['7','8','9','10','U','O','K','A'];
+const ROMAN={'7':'VII','8':'VIII','9':'IX','10':'X'};
+const RK_SK={'7':['sedma','á'],'8':['osma','á'],'9':['deviatka','á'],'10':['desiatka','á'],U:['spodok','ý'],O:['vršok','ý'],K:['kráľ','ý'],A:['eso','é']};
+const RK_EN={'7':'Seven','8':'Eight','9':'Nine','10':'Ten',U:'Under',O:'Over',K:'King',A:'Ace'};
+const isSedma=()=>state.style==='sedma';
+const rankWord=r=>ROMAN[r]||t('rk_'+r);
+const rankIndex=r=>ROMAN[r]||t('ix_'+r);
+const cardTitle=c=>{const S=SUITS[c.suit]||SUITS.hearts;if(LANG==='sk'){const [n,e]=RK_SK[c.rank]||RK_SK['7'];return `${S.sk}${e} ${n}`}return `${RK_EN[c.rank]||'Seven'} of ${t('su_'+c.suit)}`};
+const SA={x:136,y:66,w:358,h:520};
+
+function suitIcon(ctx,k,cx,cy,size){const S=SUITS[k]||SUITS.hearts,u=size/100;ctx.save();ctx.translate(cx,cy);ctx.scale(u,u);ctx.lineJoin='round';ctx.lineCap='round';
+  const out=()=>{ctx.lineWidth=4;ctx.strokeStyle=S.dk;ctx.stroke()};
+  const grad=(a,b)=>{const g=ctx.createLinearGradient(-30,-40,30,40);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+  if(k==='hearts'){
+    ctx.beginPath();ctx.moveTo(0,42);ctx.bezierCurveTo(-12,30,-46,10,-46,-14);ctx.bezierCurveTo(-46,-34,-31,-44,-20,-44);ctx.bezierCurveTo(-9,-44,-2,-37,0,-27);
+    ctx.bezierCurveTo(2,-37,9,-44,20,-44);ctx.bezierCurveTo(31,-44,46,-34,46,-14);ctx.bezierCurveTo(46,10,12,30,0,42);ctx.closePath();
+    ctx.fillStyle=grad('#F04B57',S.c);ctx.fill();out();
+    ctx.beginPath();ctx.ellipse(-24,-24,10,6,-.7,0,7);ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill()}
+  else if(k==='leaves'){
+    ctx.beginPath();ctx.moveTo(0,-46);ctx.bezierCurveTo(12,-30,44,-12,42,10);ctx.bezierCurveTo(41,26,24,32,12,28);ctx.bezierCurveTo(6,26,2,22,0,18);
+    ctx.bezierCurveTo(-2,22,-6,26,-12,28);ctx.bezierCurveTo(-24,32,-41,26,-42,10);ctx.bezierCurveTo(-44,-12,-12,-30,0,-46);ctx.closePath();
+    ctx.fillStyle=grad('#5DBB5E',S.c);ctx.fill();out();
+    ctx.beginPath();ctx.moveTo(0,18);ctx.lineTo(0,46);ctx.lineWidth=7;ctx.strokeStyle=S.dk;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(0,-36);for(const s of[-1,1])for(const y of[-18,-2,12]){ctx.moveTo(0,y);ctx.quadraticCurveTo(s*14,y-4,s*26,y-12)}
+    ctx.lineWidth=2.6;ctx.strokeStyle='rgba(15,70,25,.75)';ctx.stroke()}
+  else if(k==='acorns'){
+    ctx.beginPath();ctx.ellipse(0,12,23,31,0,0,7);ctx.fillStyle=grad('#F2C46A',S.c);ctx.fill();out();
+    ctx.beginPath();ctx.moveTo(0,40);ctx.lineTo(0,46);ctx.lineWidth=4;ctx.strokeStyle=S.dk;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(-8,16,5,12,.15,0,7);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fill();
+    const cup=()=>{ctx.beginPath();ctx.moveTo(-31,-2);ctx.bezierCurveTo(-32,-34,32,-34,31,-2);ctx.quadraticCurveTo(0,8,-31,-2);ctx.closePath()};
+    cup();ctx.fillStyle='#6B3F14';ctx.fill();ctx.save();cup();ctx.clip();ctx.beginPath();for(let i=-60;i<=60;i+=9){ctx.moveTo(i,-40);ctx.lineTo(i+40,10);ctx.moveTo(i,10);ctx.lineTo(i+40,-40)}
+    ctx.lineWidth=1.8;ctx.strokeStyle='rgba(255,220,160,.35)';ctx.stroke();ctx.restore();cup();out();
+    ctx.beginPath();ctx.moveTo(0,-26);ctx.quadraticCurveTo(2,-38,8,-44);ctx.lineWidth=6;ctx.strokeStyle=S.dk;ctx.stroke()}
+  else{
+    ctx.beginPath();ctx.arc(0,-37,7,0,7);ctx.lineWidth=5;ctx.strokeStyle=S.dk;ctx.stroke();
+    const ball=()=>{ctx.beginPath();ctx.arc(0,4,36,0,7)};
+    ball();const g=ctx.createRadialGradient(-12,-10,4,0,4,40);g.addColorStop(0,'#FFF2B0');g.addColorStop(.55,'#F2BE2C');g.addColorStop(1,S.c);ctx.fillStyle=g;ctx.fill();
+    ctx.save();ball();ctx.clip();ctx.fillStyle='#C8202F';ctx.fillRect(-40,-7,80,14);ctx.beginPath();ctx.moveTo(-40,-7);ctx.lineTo(40,-7);ctx.moveTo(-40,7);ctx.lineTo(40,7);ctx.lineWidth=2.5;ctx.strokeStyle=S.dk;ctx.stroke();ctx.restore();
+    ball();out();
+    ctx.beginPath();ctx.arc(0,22,5.5,0,7);ctx.fillStyle=S.dk;ctx.fill();ctx.beginPath();ctx.moveTo(0,24);ctx.lineTo(0,40);ctx.lineWidth=4.5;ctx.strokeStyle=S.dk;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(-15,-18,8,5,-.6,0,7);ctx.fillStyle='rgba(255,255,255,.6)';ctx.fill()}
+  ctx.restore()}
+
+function sedmaBorder(ctx,c){const S=SUITS[c.suit]||SUITS.hearts,g=ctx.createLinearGradient(0,0,W,H);
+  if(c.shiny)[['#c9d6ff',0],['#f5c6ff',.2],['#fff3c4',.4],['#b9f5e4',.6],['#c6dcff',.8],['#ffd1e8',1]].forEach(([col,o])=>g.addColorStop(o,col));else{g.addColorStop(0,S.c);g.addColorStop(1,S.dk)}return g}
+
+function drawSedmaFront(ctx,c,scale,opt={}){const S=SUITS[c.suit]||SUITS.hearts,b=(opt.bleed||0)*10,ink='#2B2117',A=SA;
+  ctx.save();ctx.scale(scale,scale);ctx.translate(b,b);
+  if(b){ctx.fillStyle=sedmaBorder(ctx,c);ctx.fillRect(-b,-b,W+2*b,H+2*b)}
+  if(opt.rounded!==false){rr(0,0,W,H,30,ctx);ctx.clip()}
+  ctx.fillStyle=sedmaBorder(ctx,c);ctx.fillRect(0,0,W,H);
+  // paper panel with a faint suit lattice
+  const pg=ctx.createRadialGradient(W/2,H*.45,120,W/2,H*.45,620);pg.addColorStop(0,'#FFFBF0');pg.addColorStop(1,'#F2E7CC');
+  ctx.save();rr(22,22,586,836,16,ctx);ctx.fillStyle=pg;ctx.fill();ctx.clip();ctx.globalAlpha=.07;
+  for(let r=0,y=40;y<880;y+=86,r++)for(let x=40+(r%2)*43;x<630;x+=86)suitIcon(ctx,c.suit,x,y,34);ctx.restore();
+  rr(34,34,562,812,10,ctx);ctx.lineWidth=2;ctx.strokeStyle=S.c;ctx.stroke();
+  // photo window: suit-coloured mat, thin gold rule, rounded top
+  ctx.save();ctx.shadowColor='rgba(40,20,0,.3)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;rr(A.x-12,A.y-12,A.w+24,A.h+24,52,ctx);ctx.fillStyle=S.dk;ctx.fill();ctx.restore();
+  const gk=ctx.createLinearGradient(A.x,A.y,A.x+A.w,A.y+A.h);[['#F6E7B8',0],['#C79E4E',.3],['#FBF1D2',.55],['#A9853F',.8],['#EED9A0',1]].forEach(([col,o])=>gk.addColorStop(o,col));
+  rr(A.x-5,A.y-5,A.w+10,A.h+10,45,ctx);ctx.fillStyle=gk;ctx.fill();
+  ctx.save();rr(A.x,A.y,A.w,A.h,40,ctx);ctx.clip();const im=opt.img!==undefined?opt.img:getImg(c);
+  if(im)placeImg(ctx,c,im,A);else{const g=ctx.createLinearGradient(0,A.y,0,A.y+A.h);g.addColorStop(0,S.lt);g.addColorStop(1,'#fff');ctx.fillStyle=g;ctx.fillRect(A.x,A.y,A.w,A.h);
+    ctx.globalAlpha=.9;suitIcon(ctx,c.suit,A.x+A.w/2,A.y+A.h*.47,170);ctx.globalAlpha=1;ctx.fillStyle=S.dk;ctx.font=`500 22px ${FB}`;ctx.textAlign='center';ctx.fillText(t('phAdd'),A.x+A.w/2,A.y+A.h-34);ctx.textAlign='left'}
+  ctx.restore();
+  // corner indices (top left, and the same turned upside down bottom right)
+  const idx=()=>{const s=rankIndex(c.rank);let fs=66;ctx.font=`700 ${fs}px ${FC}`;while(fs>30&&ctx.measureText(s).width>60){fs-=2;ctx.font=`700 ${fs}px ${FC}`}
+    ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=8;ctx.strokeStyle='#FFFBF0';ctx.strokeText(s,80,112);ctx.fillStyle=S.dk;ctx.fillText(s,80,112);ctx.textAlign='left';suitIcon(ctx,c.suit,80,160,54)};
+  idx();ctx.save();ctx.translate(W,H);ctx.rotate(Math.PI);idx();ctx.restore();
+  // name ribbon
+  const ry=616,rh=76,rx=136,rw=358,nt=20;ctx.save();ctx.shadowColor='rgba(40,20,0,.28)';ctx.shadowBlur=10;ctx.shadowOffsetY=5;
+  ctx.beginPath();ctx.moveTo(rx-nt,ry);ctx.lineTo(rx+rw+nt,ry);ctx.lineTo(rx+rw,ry+rh/2);ctx.lineTo(rx+rw+nt,ry+rh);ctx.lineTo(rx-nt,ry+rh);ctx.lineTo(rx,ry+rh/2);ctx.closePath();
+  const rg=ctx.createLinearGradient(0,ry,0,ry+rh);rg.addColorStop(0,S.c);rg.addColorStop(1,S.dk);ctx.fillStyle=rg;ctx.fill();ctx.restore();ctx.lineWidth=2.5;ctx.strokeStyle=S.dk;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(rx+6,ry+7);ctx.lineTo(rx+rw-6,ry+7);ctx.moveTo(rx+6,ry+rh-7);ctx.lineTo(rx+rw-6,ry+rh-7);ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,240,200,.6)';ctx.stroke();
+  const nm=c.name.trim()||t('cName');let fs=54;ctx.font=`${fs}px ${FD}`;while(fs>26&&ctx.measureText(nm).width>rw-40){fs--;ctx.font=`${fs}px ${FD}`}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=c.name.trim()?'#FFF8E6':'rgba(255,248,230,.55)';ctx.fillText(nm,W/2,ry+rh/2+3);
+  // subtitle: the user's line, or the card's name in words ("srdcová sedma")
+  const sub=c.tagline.trim()||cardTitle(c);ctx.font=`italic 500 22px ${FB}`;ctx.fillStyle='rgba(43,33,23,.8)';ctx.fillText(wrap(ctx,sub,360,1)[0]||'',W/2,724);
+  // pips for VII-X, one larger suit between rules for the court cards and the ace
+  const n=+c.rank;if(n){const sp=Math.min(36,330/n),x0=W/2-sp*(n-1)/2;for(let i=0;i<n;i++)suitIcon(ctx,c.suit,x0+i*sp,778,28)}
+  else{suitIcon(ctx,c.suit,W/2,778,40);ctx.beginPath();ctx.moveTo(W/2-150,778);ctx.lineTo(W/2-36,778);ctx.moveTo(W/2+36,778);ctx.lineTo(W/2+150,778);ctx.lineWidth=2;ctx.strokeStyle=S.c;ctx.stroke()}
+  ctx.font=`500 12px ${FB}`;ctx.fillStyle='rgba(43,33,23,.5)';ctx.fillText(`${c.shiny?'★':'●'} ${opt.num||1}/${opt.total||1}`,W/2,826);
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.restore()}
 
 /* ---------- card backs ---------- */
 // Three choices: the built-in PokeBros or Sedma backs (original artwork drawn here) or an image the user uploads.
@@ -878,7 +975,10 @@ function confetti(){if(reduced)return;const cols=['#FF4F7B','#2D5BFF','#FFD23F',
 
 /* ---------- editor ---------- */
 function svgIcon(k,fill='currentColor'){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${fill}" fill-rule="evenodd" d="${ICON[k]}"/></svg>`}
-function buildElements(){$('#els').innerHTML=KEYS.map(k=>`<button class="el" data-k="${k}" aria-pressed="false">${svgIcon(k,EL[k].c1)}<span>${elN(k)}</span></button>`).join('');
+function buildElements(){const sd=isSedma();$('#els').classList.toggle('suits',sd);$('#elLbl').textContent=t(sd?'suitLbl':'element');$('#rankBox').hidden=$('#sTagBox').hidden=!sd;$('#hpBox').hidden=sd;
+  $('#ranks').innerHTML=RANKS.map(r=>`<button type="button" data-r="${r}" aria-pressed="false">${rankWord(r)}</button>`).join('');
+  if(sd){$('#els').innerHTML=SKEYS.map(k=>`<button class="el" data-k="${k}" aria-pressed="false"><canvas width="76" height="76"></canvas><span>${t('su_'+k)}</span></button>`).join('');$$('#els canvas').forEach((cv,i)=>{const x=cv.getContext('2d');suitIcon(x,SKEYS[i],38,38,66)})}
+  else $('#els').innerHTML=KEYS.map(k=>`<button class="el" data-k="${k}" aria-pressed="false">${svgIcon(k,EL[k].c1)}<span>${elN(k)}</span></button>`).join('');
   const opts=`<option value="">${t('none')}</option>`+KEYS.map(k=>`<option value="${k}">${elN(k)}</option>`).join('');$('#weak').innerHTML=opts;$('#res').innerHTML=opts}
 buildElements();
 
@@ -888,7 +988,7 @@ function paintOrbs(id,v,k){$$(id+' button').forEach(b=>{const on=+b.dataset.v<=v
 
 function fill(){const c=card();
   $('#name').value=c.name;$('#hp').value=c.hp;$('#hpOut').textContent=c.hp;$('#mName').value=c.moves[0].name;$('#dmg').textContent=c.moves[0].dmg;$('#mText').value=c.moves[0].text;
-  $$('.el').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===c.el));paintOrbs('#cost',c.moves[0].cost,c.el);
+  $$('.el').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(isSedma()?c.suit:c.el)));$$('#ranks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===c.rank));$('#sTag').value=c.tagline;paintOrbs('#cost',c.moves[0].cost,c.el);
   $('#tagline').value=c.tagline;$$('#stage button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===c.stage));$('#abName').value=c.abName;$('#abText').value=c.abText;
   $('#m2On').checked=!!c.moves[1].on;$('#m2Box').hidden=!c.moves[1].on;$('#m2Name').value=c.moves[1].name;$('#dmg2').textContent=c.moves[1].dmg;$('#m2Text').value=c.moves[1].text;paintOrbs('#cost2',c.moves[1].cost,c.el);
   $('#weak').value=c.weak;$('#res').value=c.res;paintOrbs('#retreat',c.retreatShow?c.retreat:0,'star');$('#flavor').value=c.flavor;$('#by').value=c.by;$('#shiny').checked=c.shiny;
@@ -915,7 +1015,9 @@ bind('#flavor',(t,c)=>c.flavor=t.value);bind('#by',(t,c)=>c.by=t.value);
 bind('#shiny',(t,c)=>{c.shiny=t.checked;if(t.checked)burst('#ffc371')},'change');
 bind('#zoom',(t,c)=>{c.zoom=+t.value;quality()});
 
-$('#els').addEventListener('click',e=>{const b=e.target.closest('.el');if(!b)return;const c=card();c.el=b.dataset.k;c.example=false;fill();render();renderTray(true);save();burst(EL[c.el].c1)});
+$('#els').addEventListener('click',e=>{const b=e.target.closest('.el');if(!b)return;const c=card();if(isSedma())c.suit=b.dataset.k;else c.el=b.dataset.k;c.example=false;fill();render();renderTray(true);save();burst(isSedma()?SUITS[c.suit].c:EL[c.el].c1)});
+$('#ranks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=card();c.rank=b.dataset.r;c.example=false;fill();render();renderTray(true);save();burst(SUITS[c.suit].c)});
+bind('#sTag',(t,c)=>c.tagline=t.value);
 $('#cost').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;card().moves[0].cost=+b.dataset.v;paintOrbs('#cost',+b.dataset.v,card().el);render();renderTray(true);save()});
 $('#cost2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;card().moves[1].cost=+b.dataset.v;paintOrbs('#cost2',+b.dataset.v,card().el);render();renderTray(true);save()});
 $('#retreat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=card(),v=+b.dataset.v;const same=c.retreatShow&&c.retreat===v;c.retreat=same?0:v;c.retreatShow=!same;paintOrbs('#retreat',c.retreatShow?c.retreat:0,'star');render();save()});
@@ -942,8 +1044,8 @@ document.addEventListener('dragleave',e=>{if(!e.relatedTarget)drop.classList.rem
 document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)takeFile(f)});
 
 // steps
-function visibleSteps(){return state.more?[0,1,2,3]:[0,1,2]}
-function goStep(s){const vs=visibleSteps();s=clamp(s,0,vs[vs.length-1]);state.step=s;
+function visibleSteps(){return isSedma()?[0,1]:state.more?[0,1,2,3]:[0,1,2]}
+function goStep(s){const vs=visibleSteps();$('#moreSw').closest('label').hidden=isSedma();s=clamp(s,0,vs[vs.length-1]);state.step=s;
   $$('.step').forEach(b=>{const i=+b.dataset.s;b.hidden=!vs.includes(i);b.setAttribute('aria-selected',i===s);b.classList.toggle('done',stepDone(i)&&i!==s)});
   $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===s));const last=s===vs[vs.length-1];
   $('#back').disabled=s===0;$('#next').textContent=t(last?'finish':'next');$('#xp').style.width=`${(vs.filter(stepDone).length)/vs.length*100}%`}
@@ -961,7 +1063,7 @@ function finishCard(){const c=card();if(!complete(c)){goStep(!c.img?0:1);toast(t
 function flyToTray(){if(reduced)return;const tile=$(`.tile[data-id="${card().id}"] canvas`);if(!tile)return;const a=cv.getBoundingClientRect(),b=tile.getBoundingClientRect();
   const im=document.createElement('img');im.src=cv.toDataURL();im.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;z-index:40;border-radius:12px;pointer-events:none`;document.body.appendChild(im);
   im.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width}) rotate(-8deg)`}],{duration:650,easing:'cubic-bezier(.5,-0.3,.4,1)'}).onfinish=()=>im.remove()}
-function newCard(){const prev=card();const c=blankCard();c.el=prev?KEYS[(KEYS.indexOf(prev.el)+3)%KEYS.length]:'fire';c.by=prev?prev.by:'';c.body=prev?prev.body:'moves';state.cards.push(c);state.cur=state.cards.length-1;fill();goStep(0);renderAll();save();
+function newCard(){const prev=card();const c=blankCard();c.el=prev?KEYS[(KEYS.indexOf(prev.el)+3)%KEYS.length]:'fire';c.by=prev?prev.by:'';c.body=prev?prev.body:'moves';if(prev){const ri=RANKS.indexOf(prev.rank),nx=(ri+1)%RANKS.length;c.rank=RANKS[nx];c.suit=nx===0?SKEYS[(SKEYS.indexOf(prev.suit)+1)%SKEYS.length]:prev.suit}state.cards.push(c);state.cur=state.cards.length-1;fill();goStep(0);renderAll();save();
   requestAnimationFrame(()=>{const t=$(`.tile[data-id="${c.id}"]`);t&&t.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'nearest',block:'nearest'})})}
 
 /* ---------- deck tray ---------- */
@@ -1161,11 +1263,11 @@ $('#pvPrev').onclick=()=>{pvSheet--;renderSheets()};$('#pvNext').onclick=()=>{pv
 
 /* ---------- style ---------- */
 function paintStyle(){$$('#styleSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===state.style))}
-$('#styleSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.st===state.style)return;state.style=b.dataset.st;paintStyle();renderAll();quality();save();burst(EL[card().el].c1)});
+$('#styleSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.st===state.style)return;state.style=b.dataset.st;paintStyle();buildElements();fill();renderAll();quality();save();burst(EL[card().el].c1)});
 $('#langSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem('buddycards.lang',LANG)}catch(err){}
   applyI18n();buildElements();fill();renderAll();quality();if($('#scrim').classList.contains('on'))$('#exportBtn').onclick()});
 /* ---------- start ---------- */
-applyI18n();load();paintStyle();$('#moreSw').checked=state.more;state.cur=0;fill();goStep(0);renderTray(false);
+applyI18n();load();paintStyle();buildElements();$('#moreSw').checked=state.more;state.cur=0;fill();goStep(0);renderTray(false);
 Promise.all([document.fonts.load(`46px "Lilita One"`,'Aáäéíóôšúýž'),document.fonts.load(`800 46px "Baloo 2"`,'čďľĺňŕťČĎĽŇŤ'),document.fonts.load(`700 40px "Barlow Semi Condensed"`),document.fonts.load(`600 30px "Barlow Semi Condensed"`),document.fonts.load(`700 20px Rubik`),document.fonts.load(`20px Rubik`),document.fonts.load(`italic 20px Rubik`)]).catch(()=>{}).then(()=>renderAll());
 }
 </script>
