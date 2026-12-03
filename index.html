@@ -337,6 +337,8 @@ legend{font-weight:700;padding:0 6px}
           <p id="manSteps" style="font-size:14px;color:var(--muted);margin:0 0 10px"></p>
           <div class="btnrow"><button class="btn main" id="printF" data-i="printF"></button><button class="btn main" id="printB" data-i="printB"></button></div>
           <div class="btnrow" style="margin-top:10px"><button class="btn small" id="pdfF" data-i="pdfF"></button><button class="btn small" id="pdfB" data-i="pdfB"></button></div>
+          <label class="f" style="margin-top:14px"><span data-i="haveBacks"></span><input type="text" id="haveBacks" inputmode="numeric" data-i-ph="haveBacksPh" autocomplete="off"></label>
+          <p id="haveBacksHint" style="font-size:13px;color:var(--muted);margin:6px 0 0" data-i="haveBacksHint"></p>
         </div>
       </div>
       <div class="sheets">
@@ -427,7 +429,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- language (Slovak by default, English as the alternative) ---------- */
 const I18N={
 sk:{navAria:'Sekcie',navCreate:'Tvorba',navShowcase:'Galéria · čoskoro',navShowcaseTip:'Už čoskoro: zdieľaj svoje karty s ostatnými',
-  stageAria:'Náhľad karty',styleAria:'Štýl karty',stClassic:'Klasik',stRetro:'Retro',stModern:'Moderný',stSedma:'Sedma',suitLbl:'Farba',rankLbl:'Hodnota',sTag:'Podnadpis',sTagPh:'napr. Vždy berie',
+  stageAria:'Náhľad karty',styleAria:'Štýl karty',haveBacks:'Oprava: karty, ktoré už majú zadnú stranu',haveBacksPh:'napr. 1-3, 10-12',haveBacksHint:'Pre tieto karty sa zadná strana nevytlačí a susedné do ich miesta nezasiahnu. Hárok potom vlož presne tak ako pri predchádzajúcej tlači zadných strán.',
+  stClassic:'Klasik',stRetro:'Retro',stModern:'Moderný',stSedma:'Sedma',suitLbl:'Farba',rankLbl:'Hodnota',sTag:'Podnadpis',sTagPh:'napr. Vždy berie',
   su_hearts:'Srdce',su_leaves:'Zeleň',su_acorns:'Žaluď',su_bells:'Guľa',rk_U:'Spodok',rk_O:'Vršok',rk_K:'Kráľ',rk_A:'Eso',ix_U:'S',ix_O:'V',ix_K:'K',ix_A:'E',
   cvAria:'Živý náhľad karty. Fotku posunieš ťahaním, šípkami ju doladíš.',hint:'Tip: fotku na karte posunieš ťahaním, kolieskom myši ju priblížiš.',
   panelAria:'Editor karty',s0:'Fotka',s1:'Kamoš',s2:'Útok',s3:'Extra',more:'Viac možností',
@@ -479,7 +482,8 @@ sk:{navAria:'Sekcie',navCreate:'Tvorba',navShowcase:'Galéria · čoskoro',navSh
   t3:'3. To isté pre pravítko B ("Číslo pri strihu B"), potom stlač "Použiť".',t4:'4. Vytlač test znova. Oba strihy by mali padnúť na červenú 0.',
   exName:'Marek',exMove:'Kávový šok',exText:'Hoď si mincou. Ak padne hlava, tento útok dá o 20 viac.'},
 en:{navAria:'Sections',navCreate:'Create',navShowcase:'Showcase · soon',navShowcaseTip:'Coming next: share your cards with others',
-  stageAria:'Card preview',styleAria:'Card style',stClassic:'Classic',stRetro:'Retro',stModern:'Modern',stSedma:'Sedma',suitLbl:'Suit',rankLbl:'Rank',sTag:'Subtitle',sTagPh:'e.g. Always takes the trick',
+  stageAria:'Card preview',styleAria:'Card style',haveBacks:'Fix: cards that already have a back',haveBacksPh:'e.g. 1-3, 10-12',haveBacksHint:'These cards get no back and their neighbours stay out of their space. Load the sheet exactly as for the previous back print.',
+  stClassic:'Classic',stRetro:'Retro',stModern:'Modern',stSedma:'Sedma',suitLbl:'Suit',rankLbl:'Rank',sTag:'Subtitle',sTagPh:'e.g. Always takes the trick',
   su_hearts:'Hearts',su_leaves:'Leaves',su_acorns:'Acorns',su_bells:'Bells',rk_U:'Under',rk_O:'Over',rk_K:'King',rk_A:'Ace',ix_U:'U',ix_O:'O',ix_K:'K',ix_A:'A',
   cvAria:'Live card preview. Drag the photo to move it, arrow keys nudge it.',hint:'Tip: drag the photo on the card to move it, scroll over it to zoom.',
   panelAria:'Card editor',s0:'Photo',s1:'Buddy',s2:'Move',s3:'Extras',more:'More options',
@@ -1136,8 +1140,8 @@ const mirX=x=>ps.flip==='long'?PG.w-x:x,mirY=y=>ps.flip==='short'?PG.h-y:y;
 function cellsFor(n,side){return Array.from({length:n},(_,k)=>{let col=k%COLS,row=Math.floor(k/COLS);
   if(side==='back'){if(ps.flip==='long')col=COLS-1-col;else row=ROWS-1-row}return{k,col,row}}).sort((a,b)=>a.row-b.row||a.col-b.col)}
 // how far each cell's image reaches past the cut lines: outer bleed B on open sides, SEAM under a right/bottom neighbour
-function cellBox(c,cells,B,side){const has=(cc,rr)=>cells.some(o=>o.col===cc&&o.row===rr),off=side==='back'?{x:ps.dx,y:ps.dy}:{x:0,y:0};
-  const l=has(c.col-1,c.row)?0:B,t=has(c.col,c.row-1)?0:B,r=has(c.col+1,c.row)?SEAM:B,b=has(c.col,c.row+1)?SEAM:B;
+function cellBox(c,cells,B,side,skip=new Set()){const has=(cc,rr)=>cells.some(o=>o.col===cc&&o.row===rr),off=side==='back'?{x:ps.dx,y:ps.dy}:{x:0,y:0};
+  const sk=(cc,rr)=>skip.has(cc+','+rr),l=has(c.col-1,c.row)?0:B,t=has(c.col,c.row-1)?0:B,r=has(c.col+1,c.row)?(sk(c.col+1,c.row)?0:SEAM):B,b=has(c.col,c.row+1)?(sk(c.col,c.row+1)?0:SEAM):B;
   return{l,t,r,b,cx:GX+c.col*CW+off.x,cy:GY+c.row*CH+off.y,x:GX+c.col*CW-l+off.x,y:GY+c.row*CH-t+off.y,w:CW+l+r,h:CH+t+b}}
 // draw(ctx,scale) paints a card with bleed B at the origin; this crops it to the box
 function drawInBox(ctx,box,B,k,draw){ctx.save();ctx.beginPath();ctx.rect(box.x*k,box.y*k,box.w*k,box.h*k);ctx.clip();ctx.translate((box.cx-B)*k,(box.cy-B)*k);draw(ctx,k/10);ctx.restore()}
@@ -1151,6 +1155,10 @@ function cutMarks(cells){const L=[],xs=new Set(),ys=new Set(),corners=new Set();
   ys.forEach(y=>L.push([3,y,x0-g,y,.2,'#000'],[x1+g,y,PG.w-3,y,.2,'#000']));
   corners.forEach(s=>{const [x,y]=s.split(',').map(Number);L.push([x-2,y,x+2,y,.5,'#fff'],[x,y-2,x,y+2,.5,'#fff'],[x-2,y,x+2,y,.2,'#000'],[x,y-2,x,y+2,.2,'#000'])});return L}
 const flipName=()=>t('edge',{n:ps.flip});
+// Fixing a misfed back print: card numbers that already have a back are left out of the back pages.
+let haveBacks=new Set();
+const parseNums=v=>{const out=new Set();String(v).split(/[,;\s]+/).forEach(p=>{const m=p.match(/^(\d+)(?:[-–](\d+))?$/);if(!m)return;let a=+m[1],b=m[2]?+m[2]:a;if(a>b)[a,b]=[b,a];for(let i=a;i<=Math.min(b,a+500);i++)out.add(i)});return out};
+const skipSet=(cells,sheet)=>new Set(cells.filter(c=>haveBacks.has(sheet*PER+c.k+1)).map(c=>c.col+','+c.row));
 // Manual two-pass printing: the page top feeds in first, so the sheet is turned over like a book page (long edge,
 // top still first) or top to bottom (short edge, bottom now first). That matches the mirroring in cellsFor.
 const manual=()=>ps.mode!=='auto',manV=()=>({how:t('manHow',{n:ps.flip}),lead:t('manLead',{n:ps.flip})});
@@ -1160,7 +1168,8 @@ async function buildSheets(onStep,side='both'){await document.fonts.ready;await 
   const list=ready(),n=list.length,sheets=Math.ceil(n/PER),dpi=ps.dpi,pages=[],backs={};
   for(let s=0;s<sheets;s++){const items=list.slice(s*PER,s*PER+PER),front={imgs:[],lines:[],texts:[]},rear={imgs:[],lines:[],texts:[]};
     const fc=cellsFor(items.length,'front'),bc=cellsFor(items.length,'back');
-    if(side!=='front')for(const c of bc){const box=cellBox(c,bc,BLB,'back'),key=[box.l,box.t,box.r,box.b].join('-');
+    const skip=side==='back'?skipSet(bc,s):new Set();
+    if(side!=='front')for(const c of bc){if(skip.has(c.col+','+c.row))continue;const box=cellBox(c,bc,BLB,'back',skip),key=[box.l,box.t,box.r,box.b].join('-');
       if(!backs[key])backs[key]=renderBox(box,BLB,dpi,(ctx,sc)=>drawBack(ctx,sc,{bleed:BLB,rounded:false})).toDataURL('image/jpeg',.95);
       rear.imgs.push({src:backs[key],id:'back'+key,x:box.x,y:box.y,w:box.w,h:box.h})}
     if(side!=='back')for(const c of fc){const i=s*PER+c.k,card=items[c.k],box=cellBox(c,fc,BLF,'front');onStep&&onStep(i+1,n);await new Promise(r=>setTimeout(r));const im=await loadImg(card);
@@ -1171,7 +1180,7 @@ async function buildSheets(onStep,side='both'){await document.fonts.ready;await 
     front.texts.push(manual()?[PG.w/2,PG.h-4.5,t('sheetFrontsMan',{s:s+1,n:sheets,...manV()}),2,'center','#555']:[PG.w/2,PG.h-4.5,t('sheetFronts',{s:s+1,n:sheets,e:flipName()}),2,'center','#555']);
     if(manual())front.texts.push([PG.w/2,7,t('topEdge'),2.2,'center','#555']);
     rear.texts.push([PG.w/2,PG.h-4.5,t('sheetBacks',{s:s+1,n:sheets}),2,'center','#555']);
-    if(side!=='back')pages.push(front);if(side!=='front')pages.push(rear)}
+    if(side!=='back')pages.push(front);if(side!=='front'&&rear.imgs.length)pages.push(rear)}
   return pages}
 
 // Alignment test: lines A and B on the front, rulers on the back where those lines should land.
@@ -1230,6 +1239,7 @@ const pdfSide=side=>e=>{const btn=e.currentTarget;busy(btn,t('rendering'),async(
 $('#printF').onclick=printSide('front');$('#printB').onclick=printSide('back');$('#pdfF').onclick=pdfSide('front');$('#pdfB').onclick=pdfSide('back');
 function paintMode(){const m=manual();$('#pMode').value=m?'manual':'auto';$('#autoBtns').hidden=m;$('#manBtns').hidden=!m;$('#testPrint').hidden=m;$('#testF').hidden=!m;$('#testB').hidden=!m;
   $('#manSteps').textContent=t('manSteps',manV())}
+$('#haveBacks').addEventListener('input',e=>{haveBacks=parseNums(e.target.value);renderSheets()});
 $('#pMode').onchange=e=>{ps.mode=e.target.value;savePs();paintMode();$('#exStatus').textContent=''};
 
 /* print settings + sheet preview */
@@ -1253,9 +1263,10 @@ $('#backFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!
     ps.back='custom';savePs();getBackImg()};
   im.onerror=()=>toast(t('imgFail'));im.src=url};
 function drawSheet(cv,side,sheet){const ctx=cv.getContext('2d'),k=cv.width/PG.w,list=ready(),items=list.slice(sheet*PER,sheet*PER+PER);
-  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);const cells=cellsFor(items.length,side),B=side==='front'?BLF:BLB;
-  cells.forEach(c=>{const box=cellBox(c,cells,B,side),num=sheet*PER+c.k+1;
-    drawInBox(ctx,box,B,k,(x,sc)=>side==='front'?drawAny(x,items[c.k],sc,{bleed:B,rounded:false,num,total:list.length}):drawBack(x,sc,{bleed:B,rounded:false}));
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);const cells=cellsFor(items.length,side),B=side==='front'?BLF:BLB,skip=side==='back'&&manual()?skipSet(cells,sheet):new Set();
+  cells.forEach(c=>{const box=cellBox(c,cells,B,side,skip),num=sheet*PER+c.k+1;
+    if(skip.has(c.col+','+c.row)){ctx.save();ctx.fillStyle='#ECEBF3';ctx.fillRect(box.cx*k,box.cy*k,CW*k,CH*k);ctx.beginPath();for(let i=-CH;i<CW;i+=6){ctx.moveTo((box.cx+i)*k,(box.cy+CH)*k);ctx.lineTo((box.cx+i+CH)*k,box.cy*k)}ctx.rect(box.cx*k,box.cy*k,CW*k,CH*k);ctx.clip();ctx.strokeStyle='rgba(28,31,94,.18)';ctx.lineWidth=k;ctx.stroke();ctx.restore()}
+    else drawInBox(ctx,box,B,k,(x,sc)=>side==='front'?drawAny(x,items[c.k],sc,{bleed:B,rounded:false,num,total:list.length}):drawBack(x,sc,{bleed:B,rounded:false}));
     const bx=(box.cx+CW/2)*k,by=(box.cy+CH/2)*k;ctx.beginPath();ctx.arc(bx,by,8*k,0,7);ctx.fillStyle='rgba(28,31,94,.88)';ctx.fill();ctx.lineWidth=k;ctx.strokeStyle='#fff';ctx.stroke();
     ctx.fillStyle='#fff';ctx.font=`700 ${9*k}px Rubik, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(num),bx,by+k*.5);ctx.textAlign='left';ctx.textBaseline='alphabetic'});
   if(side==='front'&&cells.length){ctx.lineCap='round';cutMarks(cells).forEach(([a,b,c,d,w,col])=>{ctx.strokeStyle=col;ctx.lineWidth=Math.max(col==='#fff'?2:1,w*k);ctx.beginPath();ctx.moveTo(a*k,b*k);ctx.lineTo(c*k,d*k);ctx.stroke()})}}
