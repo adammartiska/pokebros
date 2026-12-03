@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buddy Cards Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;1,500&family=Lilita+One&family=Rubik:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;0,700;1,500&family=Baloo+2:wght@800&family=Lilita+One&family=Rubik:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <style>
 /*
@@ -17,6 +17,8 @@ COLOUR and TYPE: sun yellow ground, deep ink blue, hot pink accent; Lilita One f
 LAYOUT: card stage left, quest panel right, deck tray along the bottom; stacks to card, quest, deck on phones.
 */
 :root{color-scheme:light dark;
+/* Lilita One has no č ď ľ ĺ ň ŕ ť: Baloo 2 ExtraBold fills in just those letters */
+--fd:"Lilita One","Baloo 2",Rubik,sans-serif;
 --bg:light-dark(#FFD23F,#22184A);--panel:light-dark(#FFFDF5,#2E2463);--ink:light-dark(#1C1F5E,#FFF4CC);
 --muted:light-dark(#53588F,#C9C0EA);--soft:light-dark(#FFF1B8,#3A2F78);--pop:#FF4F7B;--blue:light-dark(#2D5BFF,#8FA6FF);
 --ok:#1FA45A;--warn:#E39A00;--bad:#E0334F;--sh:4px 4px 0 var(--ink);--r:16px}
@@ -28,16 +30,17 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-se
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
-h1,h2,h3{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;margin:0;line-height:1.05;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--fd);font-weight:400;margin:0;line-height:1.05;letter-spacing:.01em}
 
 /* top bar */
 .top{display:flex;align-items:center;gap:16px;padding:14px max(3vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Lilita One";font-size:26px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-size:26px}
 .brand svg{width:34px;height:44px;flex:none}
 .nav{display:flex;gap:6px;margin-inline-start:8px}
 .nav span{padding:6px 14px;border-radius:999px;font-weight:500;font-size:15px}
 .nav .on{background:var(--ink);color:var(--bg)}
 .nav .soon{opacity:.6}
+.lang button{min-width:44px;min-height:38px;padding:4px 10px;font-weight:700;font-size:14px}
 .meter{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
 .pips{display:flex;gap:5px}
 .pips i{width:16px;height:22px;border-radius:4px;border:2.5px solid var(--ink);background:transparent;transition:background .3s,transform .3s}
@@ -69,7 +72,7 @@ h1,h2,h3{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;margin:0;line
 .panel{background:var(--panel);border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
 .steps{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .step{border:2.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 12px 6px 6px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;min-height:40px}
-.step b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:"Lilita One";font-weight:400;font-size:15px}
+.step b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:var(--fd);font-weight:400;font-size:15px}
 .step[aria-selected=true]{background:var(--ink);color:var(--panel)}
 .step[aria-selected=true] b{background:var(--pop);color:#fff}
 .step.done b{background:var(--ok);color:#fff}
@@ -105,10 +108,10 @@ input[type=range]{width:100%;accent-color:var(--pop);height:28px}
 .el[aria-pressed=true]{background:var(--ink);color:var(--panel);transform:translateY(-3px);box-shadow:0 4px 0 var(--pop)}
 .el:hover{transform:translateY(-2px)}
 .hp{display:flex;align-items:center;gap:12px}
-.hp output{font-family:"Lilita One";font-size:34px;min-width:72px;text-align:right}
+.hp output{font-family:var(--fd);font-size:34px;min-width:72px;text-align:right}
 .stepper{display:flex;align-items:center;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden}
 .stepper button{border:0;background:var(--soft);width:44px;height:44px;font-size:22px;font-weight:700}
-.stepper output{min-width:56px;text-align:center;font-family:"Lilita One";font-size:24px}
+.stepper output{min-width:56px;text-align:center;font-family:var(--fd);font-size:24px}
 .orbs{display:flex;gap:6px}
 .orbs button{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);background:var(--panel);display:grid;place-items:center;padding:0}
 .orbs button.on{background:var(--c,var(--pop))}
@@ -144,7 +147,7 @@ legend{font-weight:700;padding:0 6px}
 .tile .acts{display:flex;gap:4px}
 .tile .acts button{flex:1;border:2px solid var(--ink);background:var(--panel);border-radius:999px;font-size:12px;padding:3px 0;min-height:30px}
 .tile .need{position:absolute;top:6px;left:6px;background:var(--ink);color:var(--panel);font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
-.add{flex:none;width:122px;height:170px;border:3px dashed var(--ink);border-radius:8px;background:transparent;display:grid;place-items:center;font-family:"Lilita One";font-size:18px;scroll-snap-align:start}
+.add{flex:none;width:122px;height:170px;border:3px dashed var(--ink);border-radius:8px;background:transparent;display:grid;place-items:center;font-family:var(--fd);font-size:18px;scroll-snap-align:start}
 .add span{display:block;font-size:40px;line-height:1}
 
 /* modal + toast */
@@ -162,6 +165,24 @@ legend{font-weight:700;padding:0 6px}
 .status{font-size:14px;min-height:20px;margin:0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:999px;font-weight:500;display:flex;gap:12px;align-items:center;z-index:30;box-shadow:4px 4px 0 var(--pop);animation:rise .3s;max-width:calc(100vw - 32px)}
 .toast button{background:var(--pop);color:#fff;border:0;border-radius:999px;padding:4px 12px;font-weight:700;min-height:32px}
+.printbox{margin-top:16px;border:2.5px solid var(--ink);border-radius:18px;padding:16px;background:var(--soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 20px}
+.printbox>h3{font-size:24px;grid-column:1/-1}
+.printbox>p{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.pset{display:flex;flex-direction:column;gap:12px}
+.backs{display:flex;gap:10px;flex-wrap:wrap}
+.backopt{border:2.5px solid var(--ink);border-radius:14px;background:var(--panel);padding:6px 6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:500;font-size:13px;transition:transform .15s}
+.backopt canvas{width:84px;height:117px;display:block;border-radius:5px}
+.backopt[aria-pressed=true]{background:var(--ink);color:var(--panel);box-shadow:0 4px 0 var(--pop);transform:translateY(-2px)}
+.linkbtn{background:none;border:0;padding:0;text-decoration:underline;font-weight:500;font-size:14px;align-self:flex-start;min-height:28px}
+.sheets{display:flex;flex-direction:column;gap:8px;align-items:center}
+.sheets .pair{display:flex;gap:12px}
+.sheets figure{margin:0;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:12.5px;color:var(--muted)}
+.sheets canvas{width:150px;height:212px;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.sheetnav{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500}
+.sheetnav button{border:2px solid var(--ink);background:var(--panel);border-radius:999px;width:32px;height:32px;font-weight:700;padding:0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.btnrow .btn{flex:1 1 150px}
+@media (max-width:760px){.printbox{grid-template-columns:minmax(0,1fr)}}
 .confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:25;pointer-events:none;animation:fall var(--t) linear forwards}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 
@@ -173,127 +194,158 @@ legend{font-weight:700;padding:0 6px}
 <body>
 <header class="top">
   <div class="brand"><svg viewBox="0 0 34 44" aria-hidden="true"><rect x="2" y="2" width="30" height="40" rx="4" fill="#FF4F7B" stroke="currentColor" stroke-width="3"/><rect x="7" y="8" width="20" height="14" rx="2" fill="#FFF4CC" stroke="currentColor" stroke-width="2"/><path d="M17 26l2 4 4.4.5-3.2 3 .9 4.4L17 35.8 12.9 38l.9-4.4-3.2-3L15 30z" fill="#FFF4CC"/></svg><span id="brandName">Buddy Cards</span></div>
-  <nav class="nav" aria-label="Sections"><span class="on">Create</span><span class="soon" title="Coming next: share your cards with others">Showcase · soon</span></nav>
-  <div class="meter"><div class="pips" id="pips" aria-hidden="true"></div><span id="meterText">0 of 5 cards ready</span></div>
+  <nav class="nav" data-i-aria="navAria"><span class="on" data-i="navCreate"></span><span class="soon" data-i="navShowcase" data-i-title="navShowcaseTip"></span></nav>
+  <div class="meter"><div class="pips" id="pips" aria-hidden="true"></div><span id="meterText"></span></div>
+  <div class="seg lang" id="langSw" role="group" aria-label="Jazyk / Language"><button data-lang="sk" lang="sk">SK</button><button data-lang="en" lang="en">EN</button></div>
 </header>
 
 <main class="studio">
-  <section class="stage" aria-label="Card preview">
-    <div class="seg stylesw" id="styleSw" role="group" aria-label="Card style"><button data-st="classic">Classic</button><button data-st="retro">Retro</button><button data-st="modern">Modern</button></div>
-    <div class="tiltwrap"><div class="tilt" id="tilt"><canvas id="cv" tabindex="0" aria-label="Live card preview. Drag the photo to move it, arrow keys nudge it."></canvas><div class="shine" id="shine"></div></div></div>
+  <section class="stage" data-i-aria="stageAria">
+    <div class="seg stylesw" id="styleSw" role="group" data-i-aria="styleAria"><button data-st="classic" data-i="stClassic"></button><button data-st="retro" data-i="stRetro"></button><button data-st="modern" data-i="stModern"></button></div>
+    <div class="tiltwrap"><div class="tilt" id="tilt"><canvas id="cv" tabindex="0" data-i-aria="cvAria"></canvas><div class="shine" id="shine"></div></div></div>
     <div class="fx" id="fx"></div>
-    <p class="hint" id="hint">Tip: drag the photo on the card to move it, scroll over it to zoom.</p>
+    <p class="hint" id="hint" data-i="hint"></p>
   </section>
 
-  <section class="panel" aria-label="Card editor">
+  <section class="panel" data-i-aria="panelAria">
     <div class="steps" role="tablist" id="steps">
-      <button class="step" role="tab" data-s="0"><b>1</b>Photo</button>
-      <button class="step" role="tab" data-s="1"><b>2</b>Buddy</button>
-      <button class="step" role="tab" data-s="2"><b>3</b>Move</button>
-      <button class="step" role="tab" data-s="3" hidden><b>4</b>Extras</button>
-      <label class="switch more"><input type="checkbox" id="moreSw">More options</label>
+      <button class="step" role="tab" data-s="0"><b>1</b><span data-i="s0"></span></button>
+      <button class="step" role="tab" data-s="1"><b>2</b><span data-i="s1"></span></button>
+      <button class="step" role="tab" data-s="2"><b>3</b><span data-i="s2"></span></button>
+      <button class="step" role="tab" data-s="3" hidden><b>4</b><span data-i="s3"></span></button>
+      <label class="switch more"><input type="checkbox" id="moreSw"><span data-i="more"></span></label>
     </div>
     <div class="xp" aria-hidden="true"><i id="xp"></i></div>
 
     <div class="pane" data-p="0">
-      <h2>Start with a photo</h2>
-      <p class="lead">A face that fills the frame works best. You can move and zoom it on the card.</p>
+      <h2 data-i="p0h"></h2>
+      <p class="lead" data-i="p0lead"></p>
       <div class="drop" id="drop">
-        <button class="btn main" id="pick">Choose a photo</button>
-        <p>or drop an image here (JPG, PNG, WebP)</p>
+        <button class="btn main" id="pick"></button>
+        <p data-i="dropTxt"></p>
       </div>
       <div id="photoTools" hidden>
-        <label class="f">Zoom<input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
-        <div class="row"><button class="btn small" id="center">Center photo</button><button class="btn small" id="swap">Replace photo</button></div>
+        <label class="f"><span data-i="zoom"></span><input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+        <div class="row"><button class="btn small" id="center" data-i="center"></button><button class="btn small" id="swap" data-i="swap"></button></div>
       </div>
       <div class="q" id="quality" hidden><i></i><span></span></div>
     </div>
 
     <div class="pane" data-p="1">
-      <h2>Who is this?</h2>
-      <label class="f">Name<input type="text" id="name" maxlength="22" placeholder="Their name or nickname" autocomplete="off"></label>
-      <div class="f" role="group" aria-label="Element"><span>Element</span><div class="els" id="els"></div></div>
-      <div class="f"><span>Health points</span>
-        <div class="hp"><input type="range" id="hp" min="30" max="250" step="10" aria-label="Health points"><output id="hpOut">60</output><button class="btn small" id="roll">Roll</button></div>
+      <h2 data-i="p1h"></h2>
+      <label class="f"><span data-i="name"></span><input type="text" id="name" maxlength="22" data-i-ph="namePh" autocomplete="off"></label>
+      <div class="f" role="group" data-i-aria="element"><span data-i="element"></span><div class="els" id="els"></div></div>
+      <div class="f"><span data-i="hpLbl"></span>
+        <div class="hp"><input type="range" id="hp" min="30" max="250" step="10" data-i-aria="hpLbl"><output id="hpOut">60</output><button class="btn small" id="roll" data-i="roll"></button></div>
       </div>
     </div>
 
     <div class="pane" data-p="2">
-      <h2>Signature move</h2>
-      <p class="lead">What would they do in a battle? Keep it short and funny.</p>
-      <div class="row"><label class="f">Move name<input type="text" id="mName" maxlength="24" placeholder="Coffee Rush" autocomplete="off"></label><button class="btn small" id="surprise" style="align-self:flex-end">Surprise me</button></div>
+      <h2 data-i="p2h"></h2>
+      <p class="lead" data-i="p2lead"></p>
+      <div class="row"><label class="f"><span data-i="mName"></span><input type="text" id="mName" maxlength="24" data-i-ph="mNamePh" autocomplete="off"></label><button class="btn small" id="surprise" style="align-self:flex-end" data-i="surprise"></button></div>
       <div class="row">
-        <div class="f"><span>Damage</span><div class="stepper"><button id="dMinus" aria-label="Less damage">−</button><output id="dmg">20</output><button id="dPlus" aria-label="More damage">+</button></div></div>
-        <div class="f"><span>Energy cost</span><div class="orbs" id="cost"></div></div>
+        <div class="f"><span data-i="dmg"></span><div class="stepper"><button id="dMinus" data-i-aria="less">−</button><output id="dmg">20</output><button id="dPlus" data-i-aria="moreDmg">+</button></div></div>
+        <div class="f"><span data-i="cost"></span><div class="orbs" id="cost"></div></div>
       </div>
-      <label class="f">What it does <small>optional</small><textarea id="mText" maxlength="110" placeholder="Flip a coin. If heads, this move does 20 more damage."></textarea></label>
-      <fieldset><legend>Second move</legend>
-        <label class="switch"><input type="checkbox" id="m2On">Add a second move</label>
+      <label class="f"><span><span data-i="does"></span> <small data-i="optional"></small></span><textarea id="mText" maxlength="110" data-i-ph="mTextPh"></textarea></label>
+      <fieldset><legend data-i="m2"></legend>
+        <label class="switch"><input type="checkbox" id="m2On"><span data-i="m2On"></span></label>
         <div id="m2Box" hidden>
-          <div class="row"><label class="f">Move name<input type="text" id="m2Name" maxlength="24" placeholder="Big Finish" autocomplete="off"></label>
-            <div class="f"><span>Damage</span><div class="stepper"><button id="d2Minus" aria-label="Less damage">−</button><output id="dmg2">60</output><button id="d2Plus" aria-label="More damage">+</button></div></div></div>
-          <div class="f"><span>Energy cost</span><div class="orbs" id="cost2"></div></div>
-          <label class="f">What it does <small>optional</small><textarea id="m2Text" maxlength="110" placeholder="Discard an energy from this card."></textarea></label>
+          <div class="row"><label class="f"><span data-i="mName"></span><input type="text" id="m2Name" maxlength="24" data-i-ph="m2NamePh" autocomplete="off"></label>
+            <div class="f"><span data-i="dmg"></span><div class="stepper"><button id="d2Minus" data-i-aria="less">−</button><output id="dmg2">60</output><button id="d2Plus" data-i-aria="moreDmg">+</button></div></div></div>
+          <div class="f"><span data-i="cost"></span><div class="orbs" id="cost2"></div></div>
+          <label class="f"><span><span data-i="does"></span> <small data-i="optional"></small></span><textarea id="m2Text" maxlength="110" data-i-ph="m2TextPh"></textarea></label>
         </div>
       </fieldset>
     </div>
 
     <div class="pane" data-p="3">
-      <h2>Extras</h2>
-      <p class="lead">Everything here is optional. Empty fields stay off the card.</p>
-      <label class="f">Title line<input type="text" id="tagline" maxlength="36" placeholder="Office legend · since 2015" autocomplete="off"></label>
-      <div class="f"><span>Stage</span><div class="seg" id="stage"><button data-v="Basic">Basic</button><button data-v="Stage 1">Stage 1</button><button data-v="Stage 2">Stage 2</button></div></div>
-      <fieldset><legend>Ability</legend>
-        <label class="f">Ability name<input type="text" id="abName" maxlength="22" placeholder="Morning Person" autocomplete="off"></label>
-        <label class="f">What it does<textarea id="abText" maxlength="110" placeholder="Once per day, wake up everyone in the group chat."></textarea></label>
+      <h2 data-i="p3h"></h2>
+      <p class="lead" data-i="p3lead"></p>
+      <label class="f"><span data-i="tagline"></span><input type="text" id="tagline" maxlength="36" data-i-ph="taglinePh" autocomplete="off"></label>
+      <div class="f"><span data-i="stage"></span><div class="seg" id="stage"><button data-v="Basic" data-i="stg_Basic"></button><button data-v="Stage 1" data-i="stg_Stage 1"></button><button data-v="Stage 2" data-i="stg_Stage 2"></button></div></div>
+      <fieldset><legend data-i="ability"></legend>
+        <label class="f"><span data-i="abName"></span><input type="text" id="abName" maxlength="22" data-i-ph="abNamePh" autocomplete="off"></label>
+        <label class="f"><span data-i="does"></span><textarea id="abText" maxlength="110" data-i-ph="abTextPh"></textarea></label>
       </fieldset>
       <div class="row">
-        <label class="f">Weakness<select id="weak"></select></label>
-        <label class="f">Resistance<select id="res"></select></label>
+        <label class="f"><span data-i="weak"></span><select id="weak"></select></label>
+        <label class="f"><span data-i="res"></span><select id="res"></select></label>
       </div>
-      <div class="f"><span>Retreat cost</span><div class="orbs" id="retreat"></div></div>
-      <label class="f">Flavor text<textarea id="flavor" maxlength="140" placeholder="Has never once been on time, but always brings snacks."></textarea></label>
-      <label class="f">Made by<input type="text" id="by" maxlength="24" placeholder="Your name" autocomplete="off"></label>
-      <label class="switch"><input type="checkbox" id="shiny">Shiny rainbow frame</label>
+      <div class="f"><span data-i="retreat"></span><div class="orbs" id="retreat"></div></div>
+      <label class="f"><span data-i="flavor"></span><textarea id="flavor" maxlength="140" data-i-ph="flavorPh"></textarea></label>
+      <label class="f"><span data-i="by"></span><input type="text" id="by" maxlength="24" data-i-ph="byPh" autocomplete="off"></label>
+      <label class="switch"><input type="checkbox" id="shiny"><span data-i="shiny"></span></label>
     </div>
 
-    <div class="navbar"><button class="btn" id="back">Back</button><button class="btn main" id="next">Next</button></div>
-    <p class="example" id="exampleNote">The first card is an example. Replace the name and add a photo of your friend.</p>
+    <div class="navbar"><button class="btn" id="back" data-i="back"></button><button class="btn main" id="next"></button></div>
+    <p class="example" id="exampleNote" data-i="exampleNote"></p>
   </section>
 </main>
 
-<section class="tray" aria-label="Your deck">
-  <div class="trayhead"><h2>Your deck</h2><span class="count" id="count"></span><button class="btn ink" id="exportBtn" disabled>Export deck</button></div>
+<section class="tray" data-i-aria="deckH">
+  <div class="trayhead"><h2 data-i="deckH"></h2><span class="count" id="count"></span><button class="btn ink" id="exportBtn" disabled></button></div>
   <div class="deck" id="deck"></div>
 </section>
 
 <div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="exTitle">
   <div class="modal">
-    <button class="closex" id="closeX" aria-label="Close">×</button>
-    <h2 id="exTitle">Your deck is ready</h2>
+    <button class="closex" id="closeX" data-i-aria="close">×</button>
+    <h2 id="exTitle" data-i="exTitle"></h2>
     <p id="exSummary" style="margin:6px 0 0;color:var(--muted)"></p>
+    <section class="printbox" aria-labelledby="prTitle">
+      <h3 id="prTitle" data-i="prTitle"></h3>
+      <div class="pset">
+        <div class="f" role="group" data-i-aria="backLbl"><span data-i="backLbl"></span>
+          <div class="backs" id="backs">
+            <button class="backopt" data-back="pokebros" aria-pressed="false"><canvas width="168" height="234"></canvas>PokeBros</button>
+            <button class="backopt" data-back="custom" aria-pressed="false"><canvas width="168" height="234"></canvas><span data-i="yourImg"></span></button>
+          </div>
+          <button class="linkbtn" id="backUpload"></button>
+        </div>
+        <label class="f"><span data-i="mode"></span><select id="pMode"><option value="manual" data-i="modeMan"></option><option value="auto" data-i="modeAuto"></option></select></label>
+        <div class="row">
+          <label class="f"><span data-i="quality"></span><select id="pDpi"><option value="600" data-i="q600"></option><option value="300" data-i="q300"></option></select></label>
+          <label class="f"><span data-i="duplex"></span><select id="pFlip"><option value="long" data-i="flipLong"></option><option value="short" data-i="flipShort"></option></select></label>
+        </div>
+        <details><summary style="cursor:pointer;font-weight:500;font-size:14px" data-i="alignSum"></summary>
+          <p style="font-size:14px;color:var(--muted);margin:8px 0" data-i="alignTxt"></p>
+          <div class="row"><label class="f"><span data-i="offX"></span><input type="number" id="offX" step="0.1" value="0"></label><label class="f"><span data-i="offY"></span><input type="number" id="offY" step="0.1" value="0"></label></div>
+          <div class="btnrow" style="margin-top:10px"><button class="btn small" id="testPrint" data-i="testPrint"></button><button class="btn small" id="testF" data-i="testF"></button><button class="btn small" id="testB" data-i="testB"></button><button class="btn small" id="testPdf" data-i="testPdf"></button></div>
+        </details>
+        <div class="btnrow" id="autoBtns"><button class="btn main" id="printNow" data-i="printNow"></button><button class="btn" id="dlPdf" data-i="dlPdf"></button></div>
+        <div id="manBtns">
+          <p id="manSteps" style="font-size:14px;color:var(--muted);margin:0 0 10px"></p>
+          <div class="btnrow"><button class="btn main" id="printF" data-i="printF"></button><button class="btn main" id="printB" data-i="printB"></button></div>
+          <div class="btnrow" style="margin-top:10px"><button class="btn small" id="pdfF" data-i="pdfF"></button><button class="btn small" id="pdfB" data-i="pdfB"></button></div>
+        </div>
+      </div>
+      <div class="sheets">
+        <div class="pair"><figure><canvas id="pvFront" width="300" height="424"></canvas><figcaption data-i="front"></figcaption></figure><figure><canvas id="pvBack" width="300" height="424"></canvas><figcaption data-i="backSide"></figcaption></figure></div>
+        <div class="sheetnav" id="sheetNav"><button id="pvPrev" data-i-aria="prevSheet">‹</button><span id="pvLbl"></span><button id="pvNext" data-i-aria="nextSheet">›</button></div>
+      </div>
+      <p data-i="printInfo"></p>
+    </section>
     <div class="opts">
       <div class="opt">
-        <h3>Download</h3>
-        <p>Keep the files and print them yourself. Card images are 600 dpi; print sheets are A4 at 300 dpi with 2 mm bleed and crop marks, fronts and backs.</p>
-        <button class="btn main" id="dlZip">Card images (.zip)</button>
-        <button class="btn" id="dlPdf">Print sheets (.pdf)</button>
-        <details><summary style="cursor:pointer;font-weight:500;font-size:14px">Back side alignment for test prints</summary>
-          <div class="row" style="margin-top:8px"><label class="f">Shift backs right, mm<input type="number" id="offX" step="0.1" value="0"></label><label class="f">Shift backs down, mm<input type="number" id="offY" step="0.1" value="0"></label></div>
-        </details>
+        <h3 data-i="imgsH"></h3>
+        <p data-i="imgsTxt"></p>
+        <button class="btn" id="dlZip" data-i="dlZip"></button>
       </div>
       <div class="opt">
-        <h3>Order printed cards</h3>
-        <p>We print your deck on thick matte card, laminate it, round the corners and post it to you.</p>
+        <h3 data-i="orderH"></h3>
+        <p data-i="orderTxt"></p>
         <p id="orderSummary" style="color:var(--ink);font-weight:500"></p>
-        <button class="btn ink" disabled>Continue to checkout</button>
-        <p style="font-size:13px">Checkout is not connected in this prototype yet.</p>
+        <button class="btn ink" disabled data-i="checkout"></button>
+        <p style="font-size:13px" data-i="checkoutNote"></p>
       </div>
     </div>
     <p class="status" id="exStatus" role="status"></p>
   </div>
 </div>
 <input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="backFile" accept="image/*" hidden>
 
 <script>
 {
@@ -325,14 +377,23 @@ const EL = {
   star:{n:'Normal',c1:'#BDB29E',c2:'#F8F4EB',dk:'#625846'}
 };
 const KEYS = Object.keys(EL);
-const MOVES = {
+const MOVES_EN = {
   fire:['Spicy Take','Hot Gossip','Rage Quit','Burnt Toast'],water:['Splash Back','Tear Jerker','Pool Party','Soggy Fries'],
   leaf:['Touch Grass','Salad Bowl','Plant Parent','Allergy Season'],bolt:['Coffee Rush','Caps Lock','Hyper Text','Static Hug'],
   mind:['Overthink','Group Chat','Déjà Vu','Mind Your Business'],rock:['Couch Mode','Dad Joke','Stubborn Stance','Gym Flex'],
   shadow:['Ghosting','Night Owl','Sneaky Snack','Left on Read'],steel:['Spreadsheet Slam','Iron Will','Auto-Correct','Calendar Invite'],
   wind:['Hot Air','Late Again','Weekend Breeze','Speed Run'],star:['Big Hug','Selfie Flash','Best Friend Beam','High Five']
 };
-const MOVE_TEXT = ['Flip a coin. If heads, this move does 20 more damage.','The opponent has to laugh. If they don\'t, try again tomorrow.','Draw a card. Then tell an embarrassing story about yourself.','This move does 10 damage to every friend who left you on read.','Heal 30 damage from yourself. Snacks are involved.',''];
+const MOVES_SK = {
+  fire:['Pálivá pravda','Horúce klebety','Výbuch zlosti','Pripálený toast','Ohnivý guláš'],water:['Studená sprcha','Krokodílie slzy','Deň na kúpalisku','Rozmočené hranolky'],
+  leaf:['Choď sa dotknúť trávy','Šalátový útok','Kvetinová mama','Senná nádcha'],bolt:['Kávový šok','Caps Lock','Energeťák na ex','Statické objatie'],
+  mind:['Premýšľanie do 3:00','Skupinový chat','Déjà vu','Staraj sa o seba'],rock:['Gaučový režim','Otcovský vtip','Tvrdá hlava','Bicák v zrkadle'],
+  shadow:['Ghosting','Nočná sova','Tajná desiata','Videné, neodpísané'],steel:['Excelová tabuľka','Železná vôľa','Autokorekt','Pozvánka na poradu'],
+  wind:['Horúci vzduch','Zase meškám','Víkendový vánok','Speedrun'],star:['Medvedie objatie','Selfie blesk','Kamošský lúč','Daj pätku']
+};
+const MOVE_TEXT_SK = ['Hoď si mincou. Ak padne hlava, tento útok dá o 20 viac.','Súper sa musí zasmiať. Ak sa nezasmeje, skús to zajtra znova.','Potiahni si kartu. Potom povedz trápnu historku o sebe.',
+  'Tento útok dá 10 každému kamošovi, ktorý ťa nechal na videné.','Vylieč si 30 poškodenia. Pomôžu pri tom chlebíčky.','Ak je pondelok, tento útok dá dvojnásobné poškodenie.','Súper do konca kola hovorí iba v rýmoch.',''];
+const MOVE_TEXT_EN = ['Flip a coin. If heads, this move does 20 more damage.','The opponent has to laugh. If they don\'t, try again tomorrow.','Draw a card. Then tell an embarrassing story about yourself.','This move does 10 damage to every friend who left you on read.','Heal 30 damage from yourself. Snacks are involved.',''];
 const PHOTO_PX = 2400;
 
 const $ = s => document.querySelector(s);
@@ -341,17 +402,124 @@ const uid = () => Math.random().toString(36).slice(2,9);
 const pick = a => a[Math.floor(Math.random()*a.length)];
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- language (Slovak by default, English as the alternative) ---------- */
+const I18N={
+sk:{navAria:'Sekcie',navCreate:'Tvorba',navShowcase:'Galéria · čoskoro',navShowcaseTip:'Už čoskoro: zdieľaj svoje karty s ostatnými',
+  stageAria:'Náhľad karty',styleAria:'Štýl karty',stClassic:'Klasik',stRetro:'Retro',stModern:'Moderný',
+  cvAria:'Živý náhľad karty. Fotku posunieš ťahaním, šípkami ju doladíš.',hint:'Tip: fotku na karte posunieš ťahaním, kolieskom myši ju priblížiš.',
+  panelAria:'Editor karty',s0:'Fotka',s1:'Kamoš',s2:'Útok',s3:'Extra',more:'Viac možností',
+  p0h:'Začni fotkou',p0lead:'Najlepšie funguje tvár, ktorá vyplní celý rámik. Na karte ju môžeš posunúť aj priblížiť.',
+  pick:'Vybrať fotku',pickNew:'Vybrať inú fotku',dropTxt:'alebo sem pretiahni obrázok (JPG, PNG, WebP)',zoom:'Priblíženie',center:'Vycentrovať fotku',swap:'Vymeniť fotku',
+  p1h:'Kto to je?',name:'Meno',namePh:'Meno alebo prezývka',element:'Živel',hpLbl:'Životy',roll:'Hoď kockou',
+  p2h:'Hlavný útok',p2lead:'Čo by tvoj kamoš robil v súboji? Stručne a vtipne.',mName:'Názov útoku',mNamePh:'Kávový šok',surprise:'Prekvap ma',
+  dmg:'Poškodenie',less:'Menej poškodenia',moreDmg:'Viac poškodenia',cost:'Cena energie',does:'Čo robí',optional:'nepovinné',
+  mTextPh:'Hoď si mincou. Ak padne hlava, tento útok dá o 20 viac.',m2:'Druhý útok',m2On:'Pridať druhý útok',m2NamePh:'Veľké finále',m2TextPh:'Odhoď z tejto karty jednu energiu.',
+  p3h:'Extra',p3lead:'Všetko tu je nepovinné. Prázdne polia sa na kartu nedostanú.',tagline:'Podtitul',taglinePh:'Legenda kancelárie · od 2015',
+  stage:'Stupeň','stg_Basic':'Základná','stg_Stage 1':'Stupeň 1','stg_Stage 2':'Stupeň 2',
+  ability:'Schopnosť',abName:'Názov schopnosti',abNamePh:'Ranné vtáča',abTextPh:'Raz denne zobudí všetkých v skupinovom chate.',
+  weak:'Slabosť',res:'Odolnosť',retreat:'Cena ústupu',flavor:'Popisný text',flavorPh:'Ešte nikdy neprišiel načas, ale vždy prinesie niečo pod zub.',
+  by:'Autor',byPh:'Tvoje meno',shiny:'Lesklý dúhový rám',back:'Späť',next:'Ďalej',finish:'Dokončiť kartu',
+  exampleNote:'Prvá karta je ukážka. Prepíš meno a pridaj fotku svojho kamoša.',deckH:'Tvoj balíček',close:'Zavrieť',
+  exTitle:'Balíček je hotový',prTitle:'Tlač doma',backLbl:'Zadná strana',yourImg:'Tvoj obrázok',uploadImg:'Nahrať vlastný obrázok',replaceImg:'Vymeniť obrázok',
+  quality:'Kvalita',q600:'Najlepšia · 600 dpi',q300:'Štandard · 300 dpi (menší súbor)',duplex:'Otočenie hárku',flipLong:'Dlhá hrana (ako kniha)',flipShort:'Krátka hrana (hore ↔ dole)',mode:'Obojstranná tlač',modeMan:'Ručne v 2 krokoch (hrubý papier)',modeAuto:'Automaticky (tlačiareň otočí hárok)',printF:'1 · Tlačiť predné strany',printB:'2 · Tlačiť zadné strany',pdfF:'PDF predné strany',pdfB:'PDF zadné strany',testF:'Test: predná',testB:'Test: zadná',manHow:f=>f==='long'?'ako stranu v knihe':'zhora nadol',manLead:f=>f==='long'?'hornou':'spodnou',manSteps:'Vytlač predné strany a nechaj ich pár minút uschnúť. Potom každý hárok otoč {how} a vlož ho rovnako ako prvýkrát, {lead} hranou dopredu, a vytlač zadné strany. Viac hárkov vkladaj v poradí, hárok 1 ako prvý.',printTipMan:'V dialógu tlače: obojstranná tlač VYPNUTÁ, mierka 100 % (skutočná veľkosť), okraje žiadne, papier matný, najlepšia kvalita.',afterFronts:'Keď predné strany uschnú, otoč hárky {how}, vlož ich {lead} hranou dopredu a stlač „2 · Tlačiť zadné strany“.',testPdfMan:'Vytlač len stranu 1, hárok otoč {how}, vlož ho {lead} hranou dopredu a potom vytlač stranu 2.',topEdge:'HORNÁ HRANA - ide do tlačiarne prvá',sheetFrontsMan:'Hárok {s} z {n} - PREDNÉ STRANY - tlač jednostranne v mierke 100 %. Potom hárok otoč {how} a vlož {lead} hranou dopredu na zadné strany.',tFrontSubMan:'Tlač jednostranne v mierke 100 %. Potom hárok otoč {how}, vlož {lead} hranou dopredu a vytlač zadnú stranu.',
+  alignSum:'Zarovnanie zadných strán (raz pre každú tlačiareň)',alignTxt:'Vytlač testovací hárok z oboch strán, rozstrihni ho pozdĺž čiar A a B a odčítaj čísla na pravítkach na zadnej strane.',
+  offX:'Posunúť zadné strany doprava, mm',offY:'Posunúť zadné strany nadol, mm',testPrint:'Vytlačiť test',testPdf:'Test (.pdf)',printNow:'Tlačiť',dlPdf:'Stiahnuť PDF (A4)',
+  front:'Predná strana',backSide:'Zadná strana',prevSheet:'Predchádzajúci hárok',nextSheet:'Ďalší hárok',sheetOf:'Hárok {a} z {b}',
+  printInfo:'Na hárok A4 sa zmestí 9 kariet (3 × 3, 63 × 88 mm s 2 mm spadávkou). Čísla ukazujú, ktorá zadná strana sa vytlačí za ktorou prednou: zadné strany sú zrkadlovo otočené, takže každá karta sa vystrihne ako jeden kus.',
+  imgsH:'Obrázky kariet',imgsTxt:'Každá karta ako PNG v 600 dpi plus zvolená zadná strana, zbalené v .zip.',dlZip:'Obrázky kariet (.zip)',
+  orderH:'Objednať vytlačené karty',orderTxt:'Tvoj balíček vytlačíme na hrubý matný kartón, zalaminujeme, zaoblíme rohy a pošleme ti ho poštou.',
+  checkout:'Pokračovať k platbe',checkoutNote:'Platba v tomto prototype ešte nie je zapojená.',
+  meterOf:'Hotové: {a} z {b}',meterAll:'Hotové karty: {a}',count:n=>n===1?'1 karta':n>1&&n<5?`${n} karty`:`${n} kariet`,
+  exportLocked:'Export (dokonči ešte {n})',exportBtn:'Exportovať balíček',needName:'Chýba meno',needPhoto:'Chýba fotka',cardN:'Karta {n}',editCard:'Upraviť kartu {n}',
+  copy:'Kopírovať',remove:'Odstrániť',newCard:'Nová karta',qSharp:'Pri tlači bude ostrá',qOk:'Na tlač stačí',qBad:'Pri tlači bude rozmazaná. Použi väčšiu fotku alebo ju oddiaľ.',
+  notImage:'Toto nie je obrázok. Skús JPG, PNG alebo WebP.',imgFail:'Tento obrázok sa nedá otvoriť. Skús iný súbor.',
+  storeFull:'Prehliadač už nevie uložiť ďalšie fotky. Balíček ostane, kým je stránka otvorená.',backStoreFail:'Prehliadač nevie obrázok uložiť. Ostane, kým je stránka otvorená.',
+  needPhotoT:'Na dokončenie karty pridaj fotku.',needNameT:'Na dokončenie karty daj kamošovi meno.',unlocked:'Balíček odomknutý! Teraz ho môžeš exportovať.',exportAct:'Exportovať',
+  savedMore:'Karta uložená. Zostáva ešte {n}.',saved:'Karta uložená.',copied:'Karta skopírovaná.',oneCard:'Balíček musí mať aspoň jednu kartu.',removed:'Odstránené: {n}.',aCard:'karta',undo:'Vrátiť',
+  exSummary:'Hotové karty: {n}. Karty bez fotky alebo mena sa do exportu nedostanú.',orderSummary:'Karty: {n} · hárky A4: {s}. Tip: balíček s 9 alebo 18 kartami vyplní celé hárky.',
+  rendering:'Vykresľujem…',renderingN:'Vykresľujem {i} z {n}…',openingPrint:'Otváram tlač…',buildingPdf:'Skladám PDF…',
+  edge:f=>f==='long'?'dlhú':'krátku',printTip:'V dialógu tlače: obojstranná tlač zapnutá, otáčanie cez {e} hranu, mierka 100 % (skutočná veľkosť), okraje žiadne, papier foto, najlepšia kvalita.',
+  noPdf:'Nástroj na PDF sa nenačítal. Skontroluj pripojenie alebo použi Tlačiť.',noPdfTest:'Nástroj na PDF sa nenačítal. Použi Vytlačiť test.',
+  savedFile:'Uložené: {f}.',dlUnavailable:'V tomto zobrazení sa súbory nedajú sťahovať. Otvor stránku na claude.ai v prehliadači.',dlCancelled:'Sťahovanie zrušené.',
+  dlBusy:'Okno na stiahnutie je už otvorené. Skús to o chvíľu.',dlFail:'Súbor sa nepodarilo uložiť ({c}).',
+  phAdd:'Pridaj fotku kamoša',cName:'Meno',cMove:'Pomenuj útok',typeLv:'{e} · úr. {l}',typeLevel:'{e} · úroveň {l}',cAbility:'Schopnosť',cWeak:'slabosť',cRes:'odolnosť',cRetreat:'ústup',
+  illus:'Ilustr. {n}',upload:'Nahrať',backTag:'KARTOVÁ HRA KAMOŠOV',none:'Žiadna',
+  el_fire:'Oheň',el_water:'Voda',el_leaf:'Tráva',el_bolt:'Blesk',el_mind:'Myseľ',el_rock:'Kameň',el_shadow:'Tieň',el_steel:'Oceľ',el_wind:'Vietor',el_star:'Normál',
+  sheetFronts:'Hárok {s} z {n} - PREDNÉ STRANY - tlač v mierke 100 % (skutočná veľkosť), obojstranne, otáčanie cez {e} hranu. Strihaj podľa orezových značiek.',
+  sheetBacks:'Hárok {s} z {n} - ZADNÉ STRANY (zrkadlovo k predným)',
+  tFront:'PREDNÁ STRANA - test zarovnania',tFrontSub:'Tlač obojstranne, otáčanie cez {e} hranu, mierka 100 % (skutočná veľkosť), bez okrajov.',
+  tBar:'Táto čiara musí merať presne 50 mm.',tBarSub:'Ak nemeria, tlač bola zmenšená: nastav mierku 100 %.',tBack:'ZADNÁ STRANA - pravítka na zarovnanie',
+  t1:'1. Rozstrihni hárok pozdĺž červených čiar A a B z prednej strany (alebo ho prilož k oknu).',
+  t2:'2. Kde strih pretína pravítko A, odčítaj číslo a zadaj ho do "Posunúť zadné strany doprava".',
+  t3:'3. Kde pretína pravítko B, zadaj číslo do "Posunúť zadné strany nadol".',t4:'4. Vytlač test znova. Oba strihy by mali padnúť na červenú 0.',
+  exName:'Marek',exMove:'Kávový šok',exText:'Hoď si mincou. Ak padne hlava, tento útok dá o 20 viac.'},
+en:{navAria:'Sections',navCreate:'Create',navShowcase:'Showcase · soon',navShowcaseTip:'Coming next: share your cards with others',
+  stageAria:'Card preview',styleAria:'Card style',stClassic:'Classic',stRetro:'Retro',stModern:'Modern',
+  cvAria:'Live card preview. Drag the photo to move it, arrow keys nudge it.',hint:'Tip: drag the photo on the card to move it, scroll over it to zoom.',
+  panelAria:'Card editor',s0:'Photo',s1:'Buddy',s2:'Move',s3:'Extras',more:'More options',
+  p0h:'Start with a photo',p0lead:'A face that fills the frame works best. You can move and zoom it on the card.',
+  pick:'Choose a photo',pickNew:'Choose a different photo',dropTxt:'or drop an image here (JPG, PNG, WebP)',zoom:'Zoom',center:'Center photo',swap:'Replace photo',
+  p1h:'Who is this?',name:'Name',namePh:'Their name or nickname',element:'Element',hpLbl:'Health points',roll:'Roll',
+  p2h:'Signature move',p2lead:'What would they do in a battle? Keep it short and funny.',mName:'Move name',mNamePh:'Coffee Rush',surprise:'Surprise me',
+  dmg:'Damage',less:'Less damage',moreDmg:'More damage',cost:'Energy cost',does:'What it does',optional:'optional',
+  mTextPh:'Flip a coin. If heads, this move does 20 more damage.',m2:'Second move',m2On:'Add a second move',m2NamePh:'Big Finish',m2TextPh:'Discard an energy from this card.',
+  p3h:'Extras',p3lead:'Everything here is optional. Empty fields stay off the card.',tagline:'Title line',taglinePh:'Office legend · since 2015',
+  stage:'Stage','stg_Basic':'Basic','stg_Stage 1':'Stage 1','stg_Stage 2':'Stage 2',
+  ability:'Ability',abName:'Ability name',abNamePh:'Morning Person',abTextPh:'Once per day, wake up everyone in the group chat.',
+  weak:'Weakness',res:'Resistance',retreat:'Retreat cost',flavor:'Flavor text',flavorPh:'Has never once been on time, but always brings snacks.',
+  by:'Made by',byPh:'Your name',shiny:'Shiny rainbow frame',back:'Back',next:'Next',finish:'Finish card',
+  exampleNote:'The first card is an example. Replace the name and add a photo of your friend.',deckH:'Your deck',close:'Close',
+  exTitle:'Your deck is ready',prTitle:'Print at home',backLbl:'Card back',yourImg:'Your image',uploadImg:'Upload your image',replaceImg:'Replace your image',
+  quality:'Quality',q600:'Best · 600 dpi',q300:'Standard · 300 dpi (smaller file)',duplex:'Turning the sheet',flipLong:'Long edge (like a book)',flipShort:'Short edge (top ↔ bottom)',mode:'Two-sided printing',modeMan:'By hand, in 2 passes (thick paper)',modeAuto:'Automatic (printer turns the sheet)',printF:'1 · Print fronts',printB:'2 · Print backs',pdfF:'Fronts PDF',pdfB:'Backs PDF',testF:'Test: front',testB:'Test: back',manHow:f=>f==='long'?'like a book page':'top to bottom',manLead:f=>f==='long'?'top':'bottom',manSteps:'Print the fronts and let them dry for a few minutes. Then turn each sheet over {how}, load it the same way as the first time with the {lead} edge going in first, and print the backs. With several sheets, feed them back in order, sheet 1 first.',printTipMan:'In the print dialog: two-sided OFF, scale 100 % (actual size), margins none, paper type matte, best quality.',afterFronts:'When the fronts are dry, turn the sheets over {how}, load them {lead} edge first and press "2 · Print backs".',testPdfMan:'Print page 1 only, turn the sheet over {how}, load it {lead} edge first, then print page 2.',topEdge:'TOP EDGE - goes into the printer first',sheetFrontsMan:'Sheet {s} of {n} - FRONTS - print one-sided at 100 %. Then turn over {how} and load {lead} edge first for the backs.',tFrontSubMan:'Print one-sided at 100 %. Then turn the sheet over {how}, load it {lead} edge first and print the back page.',
+  alignSum:'Line up the backs (do this once per printer)',alignTxt:'Print the test sheet on both sides, cut along lines A and B, and read the numbers on the back rulers.',
+  offX:'Shift backs right, mm',offY:'Shift backs down, mm',testPrint:'Print test sheet',testPdf:'Test sheet (.pdf)',printNow:'Print now',dlPdf:'Download A4 PDF',
+  front:'Front',backSide:'Back',prevSheet:'Previous sheet',nextSheet:'Next sheet',sheetOf:'Sheet {a} of {b}',
+  printInfo:'9 cards fit on an A4 sheet (3 × 3, 63 × 88 mm with 2 mm bleed). The numbers show which back prints behind which front: the backs are mirrored, so each card cuts out as one piece.',
+  imgsH:'Card images',imgsTxt:'Every card as a 600 dpi PNG, plus the chosen card back, in a .zip.',dlZip:'Card images (.zip)',
+  orderH:'Order printed cards',orderTxt:'We print your deck on thick matte card, laminate it, round the corners and post it to you.',
+  checkout:'Continue to checkout',checkoutNote:'Checkout is not connected in this prototype yet.',
+  meterOf:'{a} of {b} cards ready',meterAll:'{a} cards ready',count:n=>`${n} card${n===1?'':'s'}`,
+  exportLocked:'Export (finish {n} more)',exportBtn:'Export deck',needName:'Needs name',needPhoto:'Needs photo',cardN:'Card {n}',editCard:'Edit card {n}',
+  copy:'Copy',remove:'Remove',newCard:'New card',qSharp:'Sharp in print',qOk:'Good enough for print',qBad:'Will look blurry in print. Use a bigger photo or zoom out.',
+  notImage:'That file is not an image. Try a JPG, PNG or WebP.',imgFail:'This image could not be opened. Try another file.',
+  storeFull:'This browser cannot store more photos. Your deck stays while the page is open.',backStoreFail:'This browser cannot store the image. It stays while the page is open.',
+  needPhotoT:'Add a photo to finish this card.',needNameT:'Give your buddy a name to finish this card.',unlocked:'Deck unlocked! You can export it now.',exportAct:'Export',
+  savedMore:'Card saved. {n} more to go.',saved:'Card saved.',copied:'Card copied.',oneCard:'A deck needs at least one card.',removed:'Removed {n}.',aCard:'card',undo:'Undo',
+  exSummary:'{n} finished cards. Cards without a photo or name stay out of the export.',orderSummary:'{n} cards on {s} A4 sheet(s). Tip: decks of 9 or 18 fill whole sheets.',
+  rendering:'Rendering…',renderingN:'Rendering {i} of {n}…',openingPrint:'Opening print…',buildingPdf:'Building PDF…',
+  edge:f=>f==='long'?'long':'short',printTip:'In the print dialog: two-sided on, flip on {e} edge, scale 100 % (actual size), margins none, paper type photo, best quality.',
+  noPdf:'The PDF tool did not load. Check your connection, or use Print now.',noPdfTest:'The PDF tool did not load. Use Print test sheet instead.',
+  savedFile:'Saved {f}.',dlUnavailable:'Downloads are not available in this view. Open the page on claude.ai in a browser to save files.',dlCancelled:'Download cancelled.',
+  dlBusy:'A download prompt is already open. Try again in a moment.',dlFail:'The file could not be saved ({c}).',
+  phAdd:'Add a photo of your friend',cName:'Name',cMove:'Name your move',typeLv:'{e} type · Lv. {l}',typeLevel:'{e} type · Level {l}',cAbility:'Ability',cWeak:'weakness',cRes:'resistance',cRetreat:'retreat',
+  illus:'Illus. {n}',upload:'Upload',backTag:'BUDDY CARD GAME',none:'None',
+  el_fire:'Fire',el_water:'Water',el_leaf:'Leaf',el_bolt:'Bolt',el_mind:'Mind',el_rock:'Rock',el_shadow:'Shadow',el_steel:'Steel',el_wind:'Wind',el_star:'Normal',
+  sheetFronts:'Sheet {s} of {n} - FRONTS - print at 100 % (actual size), two-sided, flip on {e} edge. Cut on the crop marks.',
+  sheetBacks:'Sheet {s} of {n} - BACKS (mirrored to match the fronts)',
+  tFront:'FRONT - alignment test',tFrontSub:'Print two-sided, flip on {e} edge, scale 100 % (actual size), margins none.',
+  tBar:'This bar must measure exactly 50 mm.',tBarSub:'If it does not, the print was scaled: set scale to 100 %.',tBack:'BACK - alignment rulers',
+  t1:'1. Cut the sheet along the red lines A and B printed on the front (or hold it against a window).',
+  t2:'2. Where the cut edge crosses ruler A, read the number: enter it as "Shift backs right".',
+  t3:'3. Where it crosses ruler B, read the number: enter it as "Shift backs down".',t4:'4. Print the test again. Both cuts should now land on the red 0.',
+  exName:'Marek',exMove:'Coffee Rush',exText:'Flip a coin. If heads, this move does 20 more damage.'}};
+let LANG='sk';try{const l=localStorage.getItem('buddycards.lang');if(I18N[l])LANG=l}catch(e){}
+function t(k,v={}){const s=I18N[LANG][k]??I18N.en[k]??k;return typeof s==='function'?s(v.n??v):String(s).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')}
+const elN=k=>t('el_'+k);
+function applyI18n(){document.documentElement.lang=LANG;
+  $$('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));$$('[data-i-ph]').forEach(el=>el.placeholder=t(el.dataset.iPh));
+  $$('[data-i-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.iAria)));$$('[data-i-title]').forEach(el=>el.title=t(el.dataset.iTitle));
+  $$('#langSw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)))}
 
 function blankCard(){return {id:uid(),name:'',el:'fire',hp:60,img:null,zoom:1,ox:0,oy:0,
   moves:[{name:'',dmg:20,cost:1,text:''},{name:'',dmg:60,cost:2,text:'',on:false}],
   tagline:'',stage:'Basic',abName:'',abText:'',weak:'',res:'',retreat:1,flavor:'',by:'',shiny:false,example:false}}
-function exampleCard(){const c=blankCard();Object.assign(c,{name:'Marek',el:'bolt',hp:90,example:true});c.moves[0]=Object.assign(c.moves[0],{name:'Coffee Rush',dmg:30,cost:1,text:'Flip a coin. If heads, this move does 20 more damage.'});return c}
+function exampleCard(){const c=blankCard();Object.assign(c,{name:t('exName'),el:'bolt',hp:90,example:true});c.moves[0]=Object.assign(c.moves[0],{name:t('exMove'),dmg:30,cost:1,text:t('exText')});return c}
 
 const state = {cards:[],cur:0,step:0,more:false,unlocked:false,style:'classic'};
 const imgs = new Map();
 function load(){try{const raw=localStorage.getItem('buddycards.v1');if(raw){const d=JSON.parse(raw);if(Array.isArray(d.cards)&&d.cards.length){state.cards=d.cards;state.more=!!d.more;state.unlocked=!!d.unlocked;state.style=['classic','retro','modern'].includes(d.style)?d.style:'classic';return}}}catch(e){}state.cards=[exampleCard()]}
 let saveT, warned=false;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('buddycards.v1',JSON.stringify({cards:state.cards,more:state.more,unlocked:state.unlocked,style:state.style}))}catch(e){if(!warned){warned=true;toast('This browser cannot store more photos. Your deck stays while the page is open.')}}},400)}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('buddycards.v1',JSON.stringify({cards:state.cards,more:state.more,unlocked:state.unlocked,style:state.style}))}catch(e){if(!warned){warned=true;toast(t('storeFull'))}}},400)}
 const card = () => state.cards[state.cur];
 const complete = c => !!(c.img && c.name.trim());
 function getImg(c){if(!c.img)return null;let im=imgs.get(c.img.src);if(!im){im=new Image();im.onload=()=>{renderAll();quality()};im.src=c.img.src;imgs.set(c.img.src,im)}return im.complete&&im.naturalWidth?im:null}
@@ -367,7 +535,7 @@ function orb(ctx,k,cx,cy,r){const e=EL[k];if(FLAT){const g=ctx.createLinearGradi
 function wrap(ctx,text,maxW,maxLines){const words=text.split(/\s+/).filter(Boolean),lines=[];let line='';
   for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width<=maxW)line=t;else{if(line)lines.push(line);line=w}}
   if(line)lines.push(line);if(lines.length>maxLines){lines.length=maxLines;let l=lines[maxLines-1];while(l&&ctx.measureText(l+'…').width>maxW)l=l.slice(0,-1);lines[maxLines-1]=l+'…'}return lines}
-const FD='"Lilita One", Rubik, sans-serif', FB='Rubik, system-ui, sans-serif', FC='"Barlow Semi Condensed", "Arial Narrow", Rubik, sans-serif';
+const FD='"Lilita One", "Baloo 2", Rubik, sans-serif', FB='Rubik, system-ui, sans-serif', FC='"Barlow Semi Condensed", "Arial Narrow", Rubik, sans-serif';
 
 function frameFill(ctx,c){const e=EL[c.el];if(c.shiny){const g=ctx.createLinearGradient(0,0,W,H);['#ff5f6d','#ffc371','#47e891','#3ec7ff','#a66bff','#ff5fd2','#ffc371'].forEach((col,i,a)=>g.addColorStop(i/(a.length-1),col));return g}
   const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,e.c1);g.addColorStop(1,e.dk);return g}
@@ -378,7 +546,7 @@ function drawPlaceholder(ctx,c,x,y,w,h){const e=EL[c.el];const g=ctx.createLinea
   ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(cx-105,y+h*.9);ctx.bezierCurveTo(cx-120,cy-150,cx+120,cy-150,cx+105,y+h*.9);ctx.closePath();ctx.fill();ctx.lineWidth=7;ctx.strokeStyle=e.dk;ctx.stroke();
   ctx.fillStyle=e.dk;[-34,34].forEach(dx=>{ctx.beginPath();ctx.ellipse(cx+dx,cy-34,9,14,0,0,7);ctx.fill()});
   ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy-8,26,.25*Math.PI,.75*Math.PI);ctx.stroke();
-  ctx.fillStyle=e.dk;ctx.font=`500 22px ${FB}`;ctx.textAlign='center';ctx.fillText('Add a photo of your friend',cx,y+34);ctx.textAlign='left'}
+  ctx.fillStyle=e.dk;ctx.font=`500 22px ${FB}`;ctx.textAlign='center';ctx.fillText(t('phAdd'),cx,y+34);ctx.textAlign='left'}
 
 function drawCard(ctx,c,scale,opt={}){
   const e=EL[c.el],b=(opt.bleed||0)*10;ctx.save();ctx.scale(scale,scale);ctx.translate(b,b);
@@ -389,14 +557,14 @@ function drawCard(ctx,c,scale,opt={}){
   const pg=ctx.createLinearGradient(0,24,0,H-24);pg.addColorStop(0,'#ffffff');pg.addColorStop(.12,e.c2);pg.addColorStop(1,e.c2);
   rr(24,24,W-48,H-48,18,ctx);ctx.fillStyle=pg;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.25)';ctx.stroke();
   // stage chip
-  ctx.font=`700 16px ${FB}`;const stg=(c.stage||'Basic').toUpperCase();const cw=ctx.measureText(stg).width+20;
+  ctx.font=`700 16px ${FB}`;const stg=t('stg_'+(c.stage||'Basic')).toUpperCase();const cw=ctx.measureText(stg).width+20;
   rr(40,34,cw,25,12,ctx);ctx.fillStyle=e.dk;ctx.fill();ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText(stg,50,47);ctx.textBaseline='alphabetic';
   // HP + element badge
   orb(ctx,c.el,566,76,26);ctx.font=`44px ${FD}`;ctx.textAlign='right';ctx.fillStyle='#1d1b2b';const hpS=String(c.hp);ctx.fillText(hpS,530,98);
   const hpW=ctx.measureText(hpS).width;ctx.font=`700 16px ${FB}`;ctx.fillStyle=e.dk;ctx.fillText('HP',526-hpW,96);ctx.textAlign='left';
   const hpBlock=630-526+hpW+ctx.measureText('HP').width+14;
   // name (auto-fit)
-  const nm=c.name.trim()||'Name';let fs=46;ctx.font=`${fs}px ${FD}`;const maxN=W-44-hpBlock;while(fs>24&&ctx.measureText(nm).width>maxN){fs-=1;ctx.font=`${fs}px ${FD}`}
+  const nm=c.name.trim()||t('cName');let fs=46;ctx.font=`${fs}px ${FD}`;const maxN=W-44-hpBlock;while(fs>24&&ctx.measureText(nm).width>maxN){fs-=1;ctx.font=`${fs}px ${FD}`}
   ctx.fillStyle=c.name.trim()?'#1d1b2b':'rgba(29,27,43,.35)';ctx.fillText(nm,42,102);
   // art window
   const sh=artShift(c,548,826),ax=46,ay=116,aw=538,ah=374-sh;const gg=ctx.createLinearGradient(ax,ay,ax+aw,ay+ah);gg.addColorStop(0,'#FFF3C4');gg.addColorStop(.45,'#D9B24C');gg.addColorStop(.6,'#FFF3C4');gg.addColorStop(1,'#B98F2E');
@@ -406,12 +574,12 @@ function drawCard(ctx,c,scale,opt={}){
   else drawPlaceholder(ctx,c,ax,ay,aw,ah);
   ctx.restore();rr(ax,ay,aw,ah,6,ctx);ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.35)';ctx.stroke();
   // title ribbon
-  const tag=c.tagline.trim()||`${e.n} type · Lv. ${Math.round(c.hp/10)}`;ctx.font=`italic 500 18px ${FB}`;const tw=Math.min(ctx.measureText(tag).width+40,500);
+  const tag=c.tagline.trim()||t('typeLv',{e:elN(c.el),l:Math.round(c.hp/10)});ctx.font=`italic 500 18px ${FB}`;const tw=Math.min(ctx.measureText(tag).width+40,500);
   rr(315-tw/2,500-sh,tw,30,15,ctx);const rg=ctx.createLinearGradient(0,500-sh,0,530-sh);rg.addColorStop(0,'#FFF8DD');rg.addColorStop(1,'#E8CF7E');ctx.fillStyle=rg;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(0,0,0,.25)';ctx.stroke();
   ctx.fillStyle='#3b3320';ctx.textAlign='center';ctx.fillText(wrap(ctx,tag,tw-24,1)[0]||'',315,521-sh);ctx.textAlign='left';
   bodyContent(ctx,c,548-sh,826);
   // footer
-  ctx.font=`500 14px ${FB}`;ctx.fillStyle='rgba(29,27,43,.7)';ctx.fillText(c.by.trim()?`Illus. ${c.by.trim()}`:BRAND,44,848);
+  ctx.font=`500 14px ${FB}`;ctx.fillStyle='rgba(29,27,43,.7)';ctx.fillText(c.by.trim()?t('illus',{n:c.by.trim()}):BRAND,44,848);
   ctx.textAlign='right';ctx.fillText(`${c.shiny?'★':'●'} ${opt.num||1}/${opt.total||1}`,586,848);ctx.textAlign='left';
   ctx.restore()}
 
@@ -432,17 +600,17 @@ function bodyContent(ctx,c,T,B){
   const k=fit.total>avail?Math.max(.62,avail/fit.total):1,y0=T+Math.max(0,(avail-fit.total)*.35);
   ctx.save();ctx.translate(46*(1-k),y0-T*k);ctx.scale(k,k);let y=T;
   fit.bl.forEach((bk,bi)=>{if(bi>0){ctx.beginPath();ctx.moveTo(60,y-7);ctx.lineTo(570,y-7);ctx.lineWidth=2;ctx.strokeStyle='rgba(0,0,0,.15)';ctx.stroke()}
-    if(bk.t==='ab'){ctx.font=`700 17px ${FB}`;const lw=ctx.measureText('Ability').width+20;rr(46,y+4,lw,26,8,ctx);ctx.fillStyle='#D6264A';ctx.fill();ctx.fillStyle='#fff';ctx.fillText('Ability',56,y+23);
+    if(bk.t==='ab'){ctx.font=`700 17px ${FB}`;const lw=ctx.measureText(t('cAbility')).width+20;rr(46,y+4,lw,26,8,ctx);ctx.fillStyle='#D6264A';ctx.fill();ctx.fillStyle='#fff';ctx.fillText(t('cAbility'),56,y+23);
       ctx.font=`700 28px ${FB}`;ctx.fillStyle='#B3122F';ctx.fillText(c.abName.trim(),46+lw+12,y+27);ctx.font=`19px ${FB}`;ctx.fillStyle='#1d1b2b';bk.lines.forEach((l,i)=>ctx.fillText(l,48,y+34+lh*(i+1)-4))}
     else{const m=bk.m;for(let q=0;q<m.cost;q++)orb(ctx,c.el,62+q*33,y+20,15);const nx=62+m.cost*33;
       ctx.font=DMG||`44px ${FD}`;const ds=m.dmg>0?String(m.dmg):'';const dw=ctx.measureText(ds).width;ctx.fillStyle='#1d1b2b';ctx.textAlign='right';ctx.fillText(ds,584,y+34);ctx.textAlign='left';
-      const MF=FLAT?FC:FB,MW=FLAT?600:700;let mfs=FLAT?33:29;ctx.font=`${MW} ${mfs}px ${MF}`;const mn=m.name.trim()||'Name your move';while(mfs>18&&ctx.measureText(mn).width>584-nx-dw-16){mfs--;ctx.font=`${MW} ${mfs}px ${MF}`}
+      const MF=FLAT?FC:FB,MW=FLAT?600:700;let mfs=FLAT?33:29;ctx.font=`${MW} ${mfs}px ${MF}`;const mn=m.name.trim()||t('cMove');while(mfs>18&&ctx.measureText(mn).width>584-nx-dw-16){mfs--;ctx.font=`${MW} ${mfs}px ${MF}`}
       ctx.fillStyle=m.name.trim()?'#1d1b2b':'rgba(29,27,43,.35)';ctx.fillText(mn,nx,y+30);ctx.font=`19px ${FB}`;ctx.fillStyle='#1d1b2b';bk.lines.forEach((l,i)=>ctx.fillText(l,48,y+40+lh*(i+1)-4))}
     y+=bk.h+14});
   ctx.restore();
   // stats row
   if(statsOn){const sy=flav?B-114:B-36;ctx.font=`500 15px ${FB}`;ctx.fillStyle='#4a4535';
-    ctx.fillText('weakness',50,sy+4);ctx.fillText('resistance',240,sy+4);ctx.fillText('retreat',440,sy+4);
+    ctx.fillText(t('cWeak'),50,sy+4);ctx.fillText(t('cRes'),240,sy+4);ctx.fillText(t('cRetreat'),440,sy+4);
     ctx.font=`700 20px ${FB}`;ctx.fillStyle='#1d1b2b';if(c.weak){orb(ctx,c.weak,62,sy+28,12);ctx.fillText('×2',80,sy+35)}if(c.res){orb(ctx,c.res,252,sy+28,12);ctx.fillText('−30',270,sy+35)}
     for(let k=0;k<c.retreat;k++)orb(ctx,'star',452+k*27,sy+28,11)}
   if(flav){ctx.font=`italic 17px ${FB}`;const ls=wrap(ctx,flav,500,3);rr(46,B-66,538,Math.min(66,22+ls.length*20),10,ctx);ctx.lineWidth=2;ctx.strokeStyle='rgba(0,0,0,.25)';ctx.stroke();ctx.fillStyle='#3b3320';ls.forEach((l,i)=>ctx.fillText(l,62,B-44+i*20))}
@@ -467,12 +635,12 @@ function drawRetro(ctx,c,scale,opt={}){
   rr(20,20,590,840,18,ctx);ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.stroke();
   // emblem + stage
   ctx.beginPath();ctx.arc(72,76,38,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=ink;ctx.stroke();orb(ctx,c.el,72,76,31);
-  ctx.font=`700 15px ${FB}`;ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillText((c.stage||'Basic').toUpperCase(),122,50);
+  ctx.font=`700 15px ${FB}`;ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillText(t('stg_'+(c.stage||'Basic')).toUpperCase(),122,50);
   // HP starburst
   burstPath(ctx,552,78,54,43,16);ctx.fillStyle='#FFD23F';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=ink;ctx.lineJoin='round';ctx.stroke();
   ctx.textAlign='center';ctx.fillStyle=ink;ctx.font=`700 14px ${FB}`;ctx.fillText('HP',552,64);let hs=36;ctx.font=`${hs}px ${FD}`;while(hs>24&&ctx.measureText(String(c.hp)).width>66){hs--;ctx.font=`${hs}px ${FD}`}ctx.fillText(String(c.hp),552,98);ctx.textAlign='left';
   // name
-  const nm=c.name.trim()||'Name';let fs=48;const fnt=f=>`italic ${f}px ${FD}`;ctx.font=fnt(fs);while(fs>24&&ctx.measureText(nm).width>370){fs--;ctx.font=fnt(fs)}
+  const nm=c.name.trim()||t('cName');let fs=48;const fnt=f=>`italic ${f}px ${FD}`;ctx.font=fnt(fs);while(fs>24&&ctx.measureText(nm).width>370){fs--;ctx.font=fnt(fs)}
   ctx.lineJoin='round';ctx.lineWidth=10;ctx.strokeStyle=ink;ctx.strokeText(nm,120,100);ctx.fillStyle=c.name.trim()?'#fff':'rgba(255,255,255,.55)';ctx.fillText(nm,120,100);
   // art window with bevel + viewfinder corners
   rr(A.x-16,A.y-16,A.w+32,A.h+32,12,ctx);ctx.fillStyle=ink;ctx.fill();
@@ -481,14 +649,14 @@ function drawRetro(ctx,c,scale,opt={}){
   ctx.strokeStyle='rgba(255,255,255,.92)';ctx.lineWidth=6;ctx.lineCap='square';const q=16,L2=34;
   [[A.x+q,A.y+q,1,1],[A.x+A.w-q,A.y+q,-1,1],[A.x+q,A.y+A.h-q,1,-1],[A.x+A.w-q,A.y+A.h-q,-1,-1]].forEach(([x,y,sx,sy])=>{ctx.beginPath();ctx.moveTo(x,y+sy*L2);ctx.lineTo(x,y);ctx.lineTo(x+sx*L2,y);ctx.stroke()});ctx.lineCap='butt';ctx.restore();
   // banner
-  const tag=c.tagline.trim()||`${e.n} type · Lv. ${Math.round(c.hp/10)}`;ctx.beginPath();ctx.moveTo(30,500-sh);ctx.lineTo(600,500-sh);ctx.lineTo(586,534-sh);ctx.lineTo(44,534-sh);ctx.closePath();ctx.fillStyle=ink;ctx.fill();
+  const tag=c.tagline.trim()||t('typeLv',{e:elN(c.el),l:Math.round(c.hp/10)});ctx.beginPath();ctx.moveTo(30,500-sh);ctx.lineTo(600,500-sh);ctx.lineTo(586,534-sh);ctx.lineTo(44,534-sh);ctx.closePath();ctx.fillStyle=ink;ctx.fill();
   ctx.fillStyle=e.c1;[[44,58],[558,572]].forEach(([a,z])=>{ctx.beginPath();ctx.moveTo(a,504-sh);ctx.lineTo(z,504-sh);ctx.lineTo(z-8,530-sh);ctx.lineTo(a-8,530-sh);ctx.closePath();ctx.fill()});
   ctx.font=`italic 500 18px ${FB}`;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(wrap(ctx,tag,460,1)[0]||'',315,524-sh);ctx.textAlign='left';
   // text panel
   rr(30,548-sh,570,286+sh,14,ctx);ctx.fillStyle='rgba(255,251,238,.94)';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=ink;ctx.stroke();
   bodyContent(ctx,c,562-sh,820);
   // footer
-  ctx.font=`500 13px ${FB}`;ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillText(c.by.trim()?`Illus. ${c.by.trim()}`:BRAND,34,853);
+  ctx.font=`500 13px ${FB}`;ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillText(c.by.trim()?t('illus',{n:c.by.trim()}):BRAND,34,853);
   ctx.textAlign='right';ctx.fillText(`${c.shiny?'★':'●'} ${opt.num||1}/${opt.total||1}`,596,853);ctx.textAlign='left';
   ctx.restore()}
 const CA={x:54,y:126,w:522,h:352};
@@ -511,11 +679,11 @@ function drawClassic(ctx,c,scale,opt={}){
   ctx.save();rr(24,24,582,832,12,ctx);ctx.clip();painterly(ctx,c,24,24,582,832);ctx.restore();
   rr(24,24,582,832,12,ctx);ctx.lineWidth=3;ctx.strokeStyle=gk;ctx.stroke();
   // header
-  ctx.font=`600 15px ${FB}`;ctx.fillStyle='rgba(31,29,43,.62)';ctx.fillText((c.stage||'Basic').toUpperCase().split('').join(String.fromCharCode(8202)),48,58);
+  ctx.font=`600 15px ${FB}`;ctx.fillStyle='rgba(31,29,43,.62)';ctx.fillText(t('stg_'+(c.stage||'Basic')).toUpperCase().split('').join(String.fromCharCode(8202)),48,58);
   orb(ctx,c.el,566,80,25);
   const hp=String(c.hp);ctx.font=`700 42px ${FC}`;ctx.textAlign='right';ctx.fillStyle=ink;ctx.fillText(hp,530,102);const hw=ctx.measureText(hp).width;
   ctx.font=`700 15px ${FB}`;ctx.fillStyle='rgba(31,29,43,.7)';ctx.fillText('HP',524-hw,100);const hpL=ctx.measureText('HP').width;ctx.textAlign='left';
-  const nm=c.name.trim()||'Name';let fs=48;ctx.font=`700 ${fs}px ${FC}`;const maxN=524-hw-hpL-18-46;while(fs>26&&ctx.measureText(nm).width>maxN){fs--;ctx.font=`700 ${fs}px ${FC}`}
+  const nm=c.name.trim()||t('cName');let fs=48;ctx.font=`700 ${fs}px ${FC}`;const maxN=524-hw-hpL-18-46;while(fs>26&&ctx.measureText(nm).width>maxN){fs--;ctx.font=`700 ${fs}px ${FC}`}
   ctx.fillStyle=c.name.trim()?ink:'rgba(31,29,43,.35)';ctx.fillText(nm,46,103);
   // photo window: metallic frame with soft shadow
   ctx.save();ctx.shadowColor='rgba(40,20,0,.35)';ctx.shadowBlur=22;ctx.shadowOffsetY=10;rr(A.x-12,A.y-12,A.w+24,A.h+24,4,ctx);ctx.fillStyle='#8a6a2e';ctx.fill();ctx.restore();
@@ -525,28 +693,71 @@ function drawClassic(ctx,c,scale,opt={}){
   ctx.save();ctx.beginPath();ctx.rect(A.x,A.y,A.w,A.h);ctx.clip();const im=opt.img!==undefined?opt.img:getImg(c);if(im)placeImg(ctx,c,im,A);else drawPlaceholder(ctx,c,A.x,A.y,A.w,A.h);
   const ig=ctx.createLinearGradient(0,A.y,0,A.y+30);ig.addColorStop(0,'rgba(0,0,0,.22)');ig.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=ig;ctx.fillRect(A.x,A.y,A.w,30);ctx.restore();
   // title line with hairlines
-  const tag=c.tagline.trim()||`${e.n} type · Level ${Math.round(c.hp/10)}`,ty=514-sh;ctx.font=`italic 500 17px ${FB}`;const tt=wrap(ctx,tag,400,1)[0]||'',tw=ctx.measureText(tt).width;
+  const tag=c.tagline.trim()||t('typeLevel',{e:elN(c.el),l:Math.round(c.hp/10)}),ty=514-sh;ctx.font=`italic 500 17px ${FB}`;const tt=wrap(ctx,tag,400,1)[0]||'',tw=ctx.measureText(tt).width;
   ctx.fillStyle='rgba(31,29,43,.78)';ctx.textAlign='center';ctx.fillText(tt,315,ty);ctx.textAlign='left';
   ctx.strokeStyle='rgba(31,29,43,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(60,ty-6);ctx.lineTo(315-tw/2-16,ty-6);ctx.moveTo(315+tw/2+16,ty-6);ctx.lineTo(570,ty-6);ctx.stroke();
   // soft text veil
   const vy=532-sh;const vg=ctx.createLinearGradient(0,vy,0,840);vg.addColorStop(0,'rgba(255,255,255,.58)');vg.addColorStop(1,'rgba(255,255,255,.42)');rr(36,vy,558,306+sh,10,ctx);ctx.fillStyle=vg;ctx.fill();
   bodyContent(ctx,c,550-sh,822);
   // footer
-  ctx.font=`500 13px ${FB}`;ctx.fillStyle='rgba(31,29,43,.6)';ctx.fillText(c.by.trim()?`Illus. ${c.by.trim()}`:BRAND,44,852);
+  ctx.font=`500 13px ${FB}`;ctx.fillStyle='rgba(31,29,43,.6)';ctx.fillText(c.by.trim()?t('illus',{n:c.by.trim()}):BRAND,44,852);
   ctx.textAlign='right';ctx.fillText(`${c.shiny?'★':'●'} ${opt.num||1}/${opt.total||1}`,586,852);ctx.textAlign='left';
   ctx.restore();FLAT=false;DMG=''}
 
 const drawAny=(ctx,c,scale,opt)=>({retro:drawRetro,modern:drawCard,classic:drawClassic}[state.style]||drawClassic)(ctx,c,scale,opt);
 
-function drawBack(ctx,scale,opt={}){const b=(opt.bleed||0)*10;ctx.save();ctx.scale(scale,scale);ctx.translate(b,b);
-  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2D5BFF');g.addColorStop(1,'#1C1F5E');
-  if(b){ctx.fillStyle=g;ctx.fillRect(-b,-b,W+2*b,H+2*b)}if(opt.rounded!==false){rr(0,0,W,H,30,ctx);ctx.clip()}
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.translate(W/2,H/2);for(let i=0;i<24;i++){ctx.rotate(Math.PI/12);ctx.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(255,255,255,.1)';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-60,-700);ctx.lineTo(60,-700);ctx.closePath();ctx.fill()}ctx.restore();
-  rr(30,30,W-60,H-60,20,ctx);ctx.lineWidth=8;ctx.strokeStyle='#FFD23F';ctx.stroke();
-  ctx.save();ctx.translate(W/2,H/2-40);ctx.rotate(-.12);rr(-130,-170,260,340,26,ctx);ctx.fillStyle='#FF4F7B';ctx.fill();ctx.lineWidth=10;ctx.strokeStyle='#FFF4CC';ctx.stroke();
-  ctx.scale(9,9);ctx.translate(-12,-12);ctx.fillStyle='#FFF4CC';ctx.fill(iconPath('star'));ctx.restore();
-  ctx.font=`76px ${FD}`;ctx.textAlign='center';ctx.lineWidth=12;ctx.strokeStyle='#1C1F5E';ctx.lineJoin='round';ctx.strokeText(BRAND,W/2,H-150);ctx.fillStyle='#FFD23F';ctx.fillText(BRAND,W/2,H-150);ctx.textAlign='left';ctx.restore()}
+/* ---------- card backs ---------- */
+// Two choices: the built-in PokeBros back (original artwork drawn here) or an image the user uploads.
+const PKEY='buddycards.print.v1',BKEY='buddycards.backimg.v1';
+const ps={back:'pokebros',dpi:600,flip:'long',dx:0,dy:0,mode:'manual'};
+try{Object.assign(ps,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){}
+const savePs=()=>{try{localStorage.setItem(PKEY,JSON.stringify(ps))}catch(e){}};
+const backImg={src:null,im:null,edge:'#1C1F5E'};
+try{backImg.src=localStorage.getItem(BKEY)}catch(e){}
+function edgeColor(im){const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,im.naturalWidth/2,3,1,1,0,0,1,1);const d=x.getImageData(0,0,1,1).data;return d[3]>200?`rgb(${d[0]},${d[1]},${d[2]})`:'#1C1F5E'}
+function getBackImg(){if(!backImg.src)return null;if(!backImg.im){const im=new Image();im.onload=()=>{backImg.edge=edgeColor(im);paintBacks();renderSheets()};im.src=backImg.src;backImg.im=im}return backImg.im.complete&&backImg.im.naturalWidth?backImg.im:null}
+function ensureBackImg(){return new Promise(r=>{const im=getBackImg();if(im||!backImg.src)return r(im);backImg.im.addEventListener('load',()=>r(backImg.im),{once:true});backImg.im.addEventListener('error',()=>r(null),{once:true})})}
+function cover(ctx,im,x,y,w,h){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
+
+function drawBack(ctx,scale,opt={}){const b=(opt.bleed||0)*10,round=opt.rounded!==false,kind=opt.kind||ps.back;ctx.save();ctx.scale(scale,scale);ctx.translate(b,b);
+  const im=kind==='custom'?getBackImg():null;
+  if(im){ctx.fillStyle=backImg.edge;ctx.fillRect(-b,-b,W+2*b,H+2*b);if(b)cover(ctx,im,-b,-b,W+2*b,H+2*b);if(round){rr(0,0,W,H,30,ctx);ctx.clip()}cover(ctx,im,0,0,W,H)}
+  else if(kind==='custom'&&opt.placeholder){ctx.fillStyle='#EDE7D6';ctx.fillRect(-b,-b,W+2*b,H+2*b);rr(40,40,W-80,H-80,24,ctx);ctx.setLineDash([26,20]);ctx.lineWidth=8;ctx.strokeStyle='#8A8370';ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#6B6553';ctx.textAlign='center';ctx.font=`200px ${FD}`;ctx.fillText('+',W/2,H/2+40);ctx.font=`500 44px ${FB}`;ctx.fillText(t('upload'),W/2,H/2+130);ctx.textAlign='left'}
+  else drawPokeBros(ctx,b,round);
+  ctx.restore()}
+
+function drawPokeBros(ctx,b,round){const ink='#10154A',cx=W/2,cy=H/2+30,ix=26,iy=26,iw=W-52,ih=H-52;
+  ctx.fillStyle=ink;ctx.fillRect(-b,-b,W+2*b,H+2*b);if(round){rr(0,0,W,H,30,ctx);ctx.clip()}
+  // swirl field
+  ctx.save();rr(ix,iy,iw,ih,20,ctx);ctx.clip();
+  const g=ctx.createRadialGradient(cx,cy,10,cx,cy,620);g.addColorStop(0,'#A9CBFF');g.addColorStop(.28,'#3E7BE6');g.addColorStop(.7,'#1A3FA0');g.addColorStop(1,'#0C2268');ctx.fillStyle=g;ctx.fillRect(ix,iy,iw,ih);
+  const R=seeded('pokebros-back-v1');ctx.save();ctx.translate(cx,cy);ctx.lineCap='round';
+  for(let i=0;i<90;i++){const a0=R()*6.2832,r0=40+R()*70,span=1.6+R()*3.4,grow=48+R()*44,lw=3+R()*28,al=.05+R()*.17,dark=R()<.35;
+    ctx.beginPath();for(let s=0;s<=48;s++){const a=a0+span*s/48,r=r0+grow*(a-a0);ctx[s?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r*1.18)}
+    ctx.strokeStyle=dark?`rgba(8,24,90,${al*1.2})`:`rgba(255,255,255,${al})`;ctx.lineWidth=lw;ctx.stroke()}
+  ctx.restore();
+  const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,260);glow.addColorStop(0,'rgba(255,255,255,.5)');glow.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=glow;ctx.fillRect(ix,iy,iw,ih);
+  const vg=ctx.createRadialGradient(cx,cy,250,cx,cy,640);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,10,50,.45)');ctx.fillStyle=vg;ctx.fillRect(ix,iy,iw,ih);
+  ctx.restore();rr(ix,iy,iw,ih,20,ctx);ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.28)';ctx.stroke();
+  // star medallion
+  ctx.save();ctx.translate(cx,cy);
+  ctx.save();ctx.shadowColor='rgba(0,0,40,.55)';ctx.shadowBlur=36;ctx.shadowOffsetY=16;ctx.beginPath();ctx.arc(0,0,162,0,7);ctx.fillStyle=ink;ctx.fill();ctx.restore();
+  const yg=ctx.createLinearGradient(0,-150,0,150);yg.addColorStop(0,'#FFF0A0');yg.addColorStop(.5,'#FFD23F');yg.addColorStop(1,'#E9A800');ctx.beginPath();ctx.arc(0,0,150,0,7);ctx.fillStyle=yg;ctx.fill();
+  ctx.fillStyle='rgba(16,21,74,.55)';for(let i=0;i<20;i++){const a=i/20*6.2832;ctx.beginPath();ctx.arc(Math.cos(a)*134,Math.sin(a)*134,4.5,0,7);ctx.fill()}
+  const pg=ctx.createRadialGradient(-40,-50,10,0,0,120);pg.addColorStop(0,'#FFB3C6');pg.addColorStop(.45,'#FF4F7B');pg.addColorStop(1,'#B81E4A');ctx.beginPath();ctx.arc(0,0,116,0,7);ctx.fillStyle=pg;ctx.fill();ctx.lineWidth=7;ctx.strokeStyle=ink;ctx.stroke();
+  ctx.save();ctx.rotate(-.12);ctx.scale(7.4,7.4);ctx.translate(-12,-12.4);ctx.fillStyle='#FFF4CC';ctx.fill(iconPath('star'));ctx.lineWidth=.7;ctx.lineJoin='round';ctx.strokeStyle=ink;ctx.stroke(iconPath('star'));ctx.restore();
+  ctx.beginPath();ctx.ellipse(-38,-58,46,22,-.6,0,7);ctx.fillStyle='rgba(255,255,255,.3)';ctx.fill();
+  ctx.beginPath();ctx.arc(0,0,150,0,7);ctx.lineWidth=6;ctx.strokeStyle=ink;ctx.stroke();ctx.restore();
+  // wordmark: yellow with a pink extrude, in the app's own palette
+  ctx.save();ctx.translate(cx,196);ctx.rotate(-.07);let fs=118;ctx.font=`${fs}px ${FD}`;while(fs>40&&ctx.measureText('PokeBros').width>500){fs-=2;ctx.font=`${fs}px ${FD}`}
+  ctx.textAlign='center';ctx.lineJoin='round';const ex=fs*.06,ey=fs*.08;ctx.lineWidth=fs*.26;ctx.strokeStyle=ink;ctx.strokeText('PokeBros',0,0);ctx.strokeText('PokeBros',ex,ey);
+  ctx.fillStyle='#FF4F7B';ctx.fillText('PokeBros',ex,ey);ctx.lineWidth=fs*.07;ctx.strokeText('PokeBros',0,0);
+  const wg=ctx.createLinearGradient(0,-fs*.75,0,0);wg.addColorStop(0,'#FFF3A6');wg.addColorStop(1,'#FFC21A');ctx.fillStyle=wg;ctx.fillText('PokeBros',0,0);ctx.restore();
+  // tagline pill
+  ctx.font=`700 19px ${FB}`;const tl=t('backTag').split('').join(String.fromCharCode(8202)),tw=ctx.measureText(tl).width+44;
+  rr(cx-tw/2,H-130,tw,38,19,ctx);ctx.fillStyle=ink;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#FFD23F';ctx.stroke();
+  ctx.fillStyle='#FFF4CC';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tl,cx,H-110);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
 
 /* ---------- preview ---------- */
 const cv=$('#cv'),tilt=$('#tilt'),shine=$('#shine');
@@ -582,8 +793,9 @@ function confetti(){if(reduced)return;const cols=['#FF4F7B','#2D5BFF','#FFD23F',
 
 /* ---------- editor ---------- */
 function svgIcon(k,fill='currentColor'){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${fill}" fill-rule="evenodd" d="${ICON[k]}"/></svg>`}
-$('#els').innerHTML=KEYS.map(k=>`<button class="el" data-k="${k}" aria-pressed="false">${svgIcon(k,EL[k].c1)}<span>${EL[k].n}</span></button>`).join('');
-const opts='<option value="">None</option>'+KEYS.map(k=>`<option value="${k}">${EL[k].n}</option>`).join('');$('#weak').innerHTML=opts;$('#res').innerHTML=opts;
+function buildElements(){$('#els').innerHTML=KEYS.map(k=>`<button class="el" data-k="${k}" aria-pressed="false">${svgIcon(k,EL[k].c1)}<span>${elN(k)}</span></button>`).join('');
+  const opts=`<option value="">${t('none')}</option>`+KEYS.map(k=>`<option value="${k}">${elN(k)}</option>`).join('');$('#weak').innerHTML=opts;$('#res').innerHTML=opts}
+buildElements();
 
 function orbButtons(id,count,max,minV){const el=$(id);el.innerHTML='';for(let i=1;i<=max;i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${i}`);b.dataset.v=i;el.appendChild(b)}}
 orbButtons('#cost',1,4);orbButtons('#cost2',2,4);orbButtons('#retreat',1,4);
@@ -595,12 +807,12 @@ function fill(){const c=card();
   $('#tagline').value=c.tagline;$$('#stage button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===c.stage));$('#abName').value=c.abName;$('#abText').value=c.abText;
   $('#m2On').checked=!!c.moves[1].on;$('#m2Box').hidden=!c.moves[1].on;$('#m2Name').value=c.moves[1].name;$('#dmg2').textContent=c.moves[1].dmg;$('#m2Text').value=c.moves[1].text;paintOrbs('#cost2',c.moves[1].cost,c.el);
   $('#weak').value=c.weak;$('#res').value=c.res;paintOrbs('#retreat',c.retreatShow?c.retreat:0,'star');$('#flavor').value=c.flavor;$('#by').value=c.by;$('#shiny').checked=c.shiny;
-  $('#zoom').value=c.zoom;$('#photoTools').hidden=!c.img;$('#pick').textContent=c.img?'Choose a different photo':'Choose a photo';quality();
+  $('#zoom').value=c.zoom;$('#photoTools').hidden=!c.img;$('#pick').textContent=t(c.img?'pickNew':'pick');quality();
   $('#exampleNote').hidden=!c.example}
 
 function quality(){const c=card(),q=$('#quality'),im=getImg(c);if(!c.img||!im){q.hidden=true;return}q.hidden=false;
   const A=artRect(c),base=Math.max(A.w/im.naturalWidth,A.h/im.naturalHeight)*c.zoom,dpi=Math.round(25.4/(base/10));
-  const [col,txt]=dpi>=250?['var(--ok)','Sharp in print']:dpi>=150?['var(--warn)','Good enough for print']:['var(--bad)','Will look blurry in print. Use a bigger photo or zoom out.'];
+  const [col,txt]=dpi>=250?['var(--ok)',t('qSharp')]:dpi>=150?['var(--warn)',t('qOk')]:['var(--bad)',t('qBad')];
   q.querySelector('i').style.background=col;q.querySelector('span').textContent=`${txt} (${dpi} dpi)`}
 
 const bind=(sel,fn,ev='input')=>$(sel).addEventListener(ev,e=>{fn(e.target,card());card().example=false;$('#exampleNote').hidden=true;render();renderTray(true);save()});
@@ -622,16 +834,16 @@ $('#retreat').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;card().stage=b.dataset.v;fill();render();save()});
 const stepDmg=(i,d)=>{const m=card().moves[i];m.dmg=clamp(m.dmg+d,0,300);$(i?'#dmg2':'#dmg').textContent=m.dmg;render();renderTray(true);save()};
 $('#dMinus').onclick=()=>stepDmg(0,-10);$('#dPlus').onclick=()=>stepDmg(0,10);$('#d2Minus').onclick=()=>stepDmg(1,-10);$('#d2Plus').onclick=()=>stepDmg(1,10);
-$('#surprise').onclick=()=>{const c=card(),m=c.moves[0];let n;do{n=pick(MOVES[c.el])}while(n===m.name&&MOVES[c.el].length>1);m.name=n;m.dmg=pick([10,20,30,40,50,60]);m.text=pick(MOVE_TEXT);c.example=false;fill();render();renderTray(true);save();burst(EL[c.el].c1)};
+$('#surprise').onclick=()=>{const c=card(),m=c.moves[0],pool=(LANG==='sk'?MOVES_SK:MOVES_EN)[c.el];let n;do{n=pick(pool)}while(n===m.name&&pool.length>1);m.name=n;m.dmg=pick([10,20,30,40,50,60]);m.text=pick(LANG==='sk'?MOVE_TEXT_SK:MOVE_TEXT_EN);c.example=false;fill();render();renderTray(true);save();burst(EL[c.el].c1)};
 $('#roll').onclick=()=>{const c=card(),target=pick([40,50,60,70,80,90,100,110,120,150,180,220]);if(reduced){c.hp=target;fill();render();save();return}
   let n=0;const t=setInterval(()=>{c.hp=pick([30,60,90,120,150,200,250]);$('#hpOut').textContent=c.hp;$('#hp').value=c.hp;render();if(++n>9){clearInterval(t);c.hp=target;fill();render();renderTray(true);save();burst(EL[c.el].c1)}},55)};
 
 // photo
-async function takeFile(f){if(!f||!f.type.startsWith('image/')){toast('That file is not an image. Try a JPG, PNG or WebP.');return}
+async function takeFile(f){if(!f||!f.type.startsWith('image/')){toast(t('notImage'));return}
   const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,PHOTO_PX/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
     const c2=document.createElement('canvas');c2.width=w;c2.height=h;c2.getContext('2d').drawImage(im,0,0,w,h);const src=c2.toDataURL('image/jpeg',.92);URL.revokeObjectURL(url);
     const c=card();c.img={src,w,h};c.zoom=1;c.ox=0;c.oy=0;c.example=false;fill();render();renderTray(true);save();burst(EL[c.el].c1)};
-  im.onerror=()=>toast('This image could not be opened. Try another file.');im.src=url}
+  im.onerror=()=>toast(t('imgFail'));im.src=url}
 $('#pick').onclick=()=>$('#file').click();$('#swap').onclick=()=>$('#file').click();$('#file').onchange=e=>{takeFile(e.target.files[0]);e.target.value=''};
 $('#center').onclick=()=>{const c=card();c.ox=0;c.oy=0;c.zoom=1;fill();render();save()};
 const drop=$('#drop');['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();drop.classList.add('hot')}));
@@ -643,18 +855,18 @@ function visibleSteps(){return state.more?[0,1,2,3]:[0,1,2]}
 function goStep(s){const vs=visibleSteps();s=clamp(s,0,vs[vs.length-1]);state.step=s;
   $$('.step').forEach(b=>{const i=+b.dataset.s;b.hidden=!vs.includes(i);b.setAttribute('aria-selected',i===s);b.classList.toggle('done',stepDone(i)&&i!==s)});
   $$('.pane').forEach(p=>p.classList.toggle('on',+p.dataset.p===s));const last=s===vs[vs.length-1];
-  $('#back').disabled=s===0;$('#next').textContent=last?'Finish card':'Next';$('#xp').style.width=`${(vs.filter(stepDone).length)/vs.length*100}%`}
+  $('#back').disabled=s===0;$('#next').textContent=t(last?'finish':'next');$('#xp').style.width=`${(vs.filter(stepDone).length)/vs.length*100}%`}
 function stepDone(i){const c=card();return [!!c.img,!!c.name.trim(),!!c.moves[0].name.trim(),!!(c.tagline||c.abName||c.flavor||c.by||c.weak||c.res)][i]}
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(b)goStep(+b.dataset.s)});
 $('#moreSw').addEventListener('change',e=>{state.more=e.target.checked;goStep(e.target.checked?3:Math.min(state.step,2));save()});
 $('#back').onclick=()=>goStep(state.step-1);
 $('#next').onclick=()=>{const vs=visibleSteps();if(state.step<vs[vs.length-1]){goStep(state.step+1);return}finishCard()};
-function finishCard(){const c=card();if(!complete(c)){goStep(!c.img?0:1);toast(!c.img?'Add a photo to finish this card.':'Give your buddy a name to finish this card.');return}
+function finishCard(){const c=card();if(!complete(c)){goStep(!c.img?0:1);toast(t(!c.img?'needPhotoT':'needNameT'));return}
   flyToTray();
   setTimeout(()=>{const done=state.cards.filter(complete).length;
-    if(done>=MIN_DECK&&!state.unlocked){state.unlocked=true;save();confetti();toast('Deck unlocked! You can export it now.','Export',()=>$('#exportBtn').click())}
-    else if(done<MIN_DECK){toast(`Card saved. ${MIN_DECK-done} more to go.`);newCard()}
-    else toast('Card saved.','New card',newCard)},reduced?0:650)}
+    if(done>=MIN_DECK&&!state.unlocked){state.unlocked=true;save();confetti();toast(t('unlocked'),t('exportAct'),()=>$('#exportBtn').click())}
+    else if(done<MIN_DECK){toast(t('savedMore',{n:MIN_DECK-done}));newCard()}
+    else toast(t('saved'),t('newCard'),newCard)},reduced?0:650)}
 function flyToTray(){if(reduced)return;const tile=$(`.tile[data-id="${card().id}"] canvas`);if(!tile)return;const a=cv.getBoundingClientRect(),b=tile.getBoundingClientRect();
   const im=document.createElement('img');im.src=cv.toDataURL();im.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;z-index:40;border-radius:12px;pointer-events:none`;document.body.appendChild(im);
   im.animate([{transform:'none'},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width}) rotate(-8deg)`}],{duration:650,easing:'cubic-bezier(.5,-0.3,.4,1)'}).onfinish=()=>im.remove()}
@@ -664,17 +876,17 @@ function newCard(){const prev=card();const c=blankCard();c.el=prev?KEYS[(KEYS.in
 /* ---------- deck tray ---------- */
 let trayT;
 function renderTray(debounced){if(debounced){clearTimeout(trayT);trayT=setTimeout(()=>renderTray(false),150);return}
-  const deck=$('#deck');deck.innerHTML=state.cards.map((c,i)=>`<div class="tile${i===state.cur?' cur':''}" data-id="${c.id}"><button class="face" data-i="${i}" aria-label="Edit card ${i+1}"><canvas width="244" height="340"></canvas></button>${complete(c)?'':'<span class="need">'+(c.img?'Needs name':'Needs photo')+'</span>'}<span class="nm"></span><div class="acts"><button data-dup="${i}">Copy</button><button data-del="${i}">Remove</button></div></div>`).join('')+'<button class="add" id="addCard"><div><span>+</span>New card</div></button>';
-  $$('.tile').forEach((t,i)=>{const c=state.cards[i];t.querySelector('.nm').textContent=c.name.trim()||`Card ${i+1}`;const cx=t.querySelector('canvas').getContext('2d');drawAny(cx,c,244/W,{num:i+1,total:state.cards.length})});
+  const deck=$('#deck');deck.innerHTML=state.cards.map((c,i)=>`<div class="tile${i===state.cur?' cur':''}" data-id="${c.id}"><button class="face" data-i="${i}" aria-label="${escH(t('editCard',{n:i+1}))}"><canvas width="244" height="340"></canvas></button>${complete(c)?'':'<span class="need">'+t(c.img?'needName':'needPhoto')+'</span>'}<span class="nm"></span><div class="acts"><button data-dup="${i}">${t('copy')}</button><button data-del="${i}">${t('remove')}</button></div></div>`).join('')+`<button class="add" id="addCard"><div><span>+</span>${t('newCard')}</div></button>`;
+  $$('.tile').forEach((tile,i)=>{const c=state.cards[i];tile.querySelector('.nm').textContent=c.name.trim()||t('cardN',{n:i+1});const cx=tile.querySelector('canvas').getContext('2d');drawAny(cx,c,244/W,{num:i+1,total:state.cards.length})});
   $('#addCard').onclick=newCard;meter()}
 $('#deck').addEventListener('click',e=>{const f=e.target.closest('[data-i]'),d=e.target.closest('[data-dup]'),r=e.target.closest('[data-del]');
   if(f){state.cur=+f.dataset.i;fill();goStep(0);renderAll();save()}
-  if(d){const src=state.cards[+d.dataset.dup];const c=JSON.parse(JSON.stringify(src));c.id=uid();c.example=false;state.cards.splice(+d.dataset.dup+1,0,c);state.cur=+d.dataset.dup+1;fill();renderAll();save();toast('Card copied.')}
-  if(r){const i=+r.dataset.del;if(state.cards.length===1){toast('A deck needs at least one card.');return}const [gone]=state.cards.splice(i,1);state.cur=clamp(state.cur>=i?state.cur-1:state.cur,0,state.cards.length-1);fill();renderAll();save();
-    toast(`Removed ${gone.name.trim()||'card'}.`,'Undo',()=>{state.cards.splice(i,0,gone);state.cur=i;fill();renderAll();save()})}});
+  if(d){const src=state.cards[+d.dataset.dup];const c=JSON.parse(JSON.stringify(src));c.id=uid();c.example=false;state.cards.splice(+d.dataset.dup+1,0,c);state.cur=+d.dataset.dup+1;fill();renderAll();save();toast(t('copied'))}
+  if(r){const i=+r.dataset.del;if(state.cards.length===1){toast(t('oneCard'));return}const [gone]=state.cards.splice(i,1);state.cur=clamp(state.cur>=i?state.cur-1:state.cur,0,state.cards.length-1);fill();renderAll();save();
+    toast(t('removed',{n:gone.name.trim()||t('aCard')}),t('undo'),()=>{state.cards.splice(i,0,gone);state.cur=i;fill();renderAll();save()})}});
 function meter(){const done=state.cards.filter(complete).length;$('#pips').innerHTML=Array.from({length:MIN_DECK},(_,i)=>`<i class="${i<done?'full':''}"></i>`).join('');
-  $('#meterText').textContent=done>=MIN_DECK?`${done} cards ready`:`${done} of ${MIN_DECK} cards ready`;
-  $('#count').textContent=`${state.cards.length} card${state.cards.length===1?'':'s'}`;const b=$('#exportBtn');b.disabled=done<MIN_DECK;b.textContent=done<MIN_DECK?`Export (finish ${MIN_DECK-done} more)`:'Export deck'}
+  $('#meterText').textContent=done>=MIN_DECK?t('meterAll',{a:done}):t('meterOf',{a:done,b:MIN_DECK});
+  $('#count').textContent=t('count',{n:state.cards.length});const b=$('#exportBtn');b.disabled=done<MIN_DECK;b.textContent=done<MIN_DECK?t('exportLocked',{n:MIN_DECK-done}):t('exportBtn')}
 function renderAll(){render();renderTray(false);goStep(state.step)}
 
 /* ---------- toast ---------- */
@@ -685,8 +897,9 @@ let toastT;function toast(msg,act,fn){$$('.toast').forEach(t=>t.remove());const 
 let downloads=null;
 if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{downloads=d}).catch(()=>{})}
 const ready=()=>state.cards.filter(complete);
-$('#exportBtn').onclick=()=>{const n=ready().length,sheets=Math.ceil(n/9);$('#exSummary').textContent=`${n} finished cards. Cards without a photo or name stay out of the export.`;
-  $('#orderSummary').textContent=`${n} cards on ${sheets} A4 sheet${sheets>1?'s':''}. Tip: decks of 9 or 18 fill whole sheets.`;$('#exStatus').textContent='';$('#scrim').classList.add('on');$('#closeX').focus()};
+$('#exportBtn').onclick=()=>{const n=ready().length,sheets=Math.ceil(n/9);$('#exSummary').textContent=t('exSummary',{n});
+  $('#orderSummary').textContent=t('orderSummary',{n,s:sheets});$('#exStatus').textContent='';$('#scrim').classList.add('on');
+  pvSheet=0;$('#pDpi').value=String(ps.dpi);$('#pFlip').value=ps.flip;$('#offX').value=ps.dx;$('#offY').value=ps.dy;paintMode();paintBacks();renderSheets();$('#closeX').focus()};
 const closeM=()=>$('#scrim').classList.remove('on');$('#closeX').onclick=closeM;$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
 function renderCanvas(fn,wmm,hmm,dpi){const s=dpi/25.4;const c=document.createElement('canvas');c.width=Math.round(wmm*s);c.height=Math.round(hmm*s);fn(c.getContext('2d'),c.width/(wmm*10));return c}
@@ -701,39 +914,145 @@ function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
     cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length}
   const cdSize=cd.reduce((s,p)=>s+p.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/zip'})}
-async function offer(filename,data){const st=$('#exStatus');if(!downloads&&!window.claude){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st.textContent=`Saved ${filename}.`;return}
-  if(!downloads){st.textContent='Downloads are not available in this view. Open the page on claude.ai in a browser to save files.';return}
-  try{await downloads.save({filename,data});st.textContent=`Saved ${filename}.`}catch(err){const code=err&&err.code;st.textContent=code==='declined'?'Download cancelled.':code==='rate_limited'?'A download prompt is already open. Try again in a moment.':`The file could not be saved (${code||'error'}).`}}
+async function offer(filename,data){const st=$('#exStatus');if(!downloads&&!window.claude){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);st.textContent=t('savedFile',{f:filename});return}
+  if(!downloads){st.textContent=t('dlUnavailable');return}
+  try{await downloads.save({filename,data});st.textContent=t('savedFile',{f:filename})}catch(err){const code=err&&err.code;st.textContent=code==='declined'?t('dlCancelled'):code==='rate_limited'?t('dlBusy'):t('dlFail',{c:code||'error'})}}
 async function busy(btn,label,fn){const t=btn.textContent;btn.disabled=true;btn.textContent=label;try{await document.fonts.ready;await fn()}finally{btn.disabled=false;btn.textContent=t}}
 
-$('#dlZip').onclick=e=>busy(e.currentTarget,'Rendering…',async()=>{const list=ready(),files=[];
+$('#dlZip').onclick=e=>busy(e.currentTarget,t('rendering'),async()=>{const list=ready(),files=[];
   for(let i=0;i<list.length;i++){const c=list[i],im=await loadImg(c);const cvs=renderCanvas((ctx,s)=>drawAny(ctx,c,s,{num:i+1,total:list.length,img:im}),63,88,600);
     files.push({name:`${String(i+1).padStart(2,'0')}-${slug(c.name)}.png`,data:new Uint8Array(await (await toBlob(cvs)).arrayBuffer())})}
-  const back=renderCanvas((ctx,s)=>drawBack(ctx,s),63,88,600);files.push({name:'00-card-back.png',data:new Uint8Array(await (await toBlob(back)).arrayBuffer())});
+  await ensureBackImg();const back=renderCanvas((ctx,s)=>drawBack(ctx,s,{rounded:false}),63,88,600);files.push({name:'00-card-back.png',data:new Uint8Array(await (await toBlob(back)).arrayBuffer())});
   await offer(`${slug(BRAND)}-deck.zip`,zip(files))});
 
 function loadImg(c){return new Promise(r=>{if(!c.img)return r(null);const im=getImg(c);if(im)return r(im);const n=new Image();n.onload=()=>r(n);n.onerror=()=>r(null);n.src=c.img.src})}
-$('#dlPdf').onclick=e=>busy(e.currentTarget,'Building sheets…',async()=>{const J=window.jspdf&&window.jspdf.jsPDF;if(!J){$('#exStatus').textContent='The PDF tool did not load. Check your connection and try again.';return}
-  const list=ready(),pdf=new J({unit:'mm',format:'a4',compress:true}),BL=2,CW=63+2*BL,CH=88+2*BL,X0=(210-3*CW)/2,Y0=(297-3*CH)/2;
-  const dx=parseFloat($('#offX').value)||0,dy=parseFloat($('#offY').value)||0;
-  const backImg=renderCanvas((ctx,s)=>drawBack(ctx,s,{bleed:BL,rounded:false}),CW,CH,300).toDataURL('image/jpeg',.93);
-  const sheets=Math.ceil(list.length/9);
-  const marks=(ox,oy,cols,rows)=>{pdf.setLineWidth(.15);pdf.setDrawColor(0);for(let c=0;c<cols;c++)for(const x of [ox+c*CW+BL,ox+c*CW+CW-BL]){pdf.line(x,oy-4.5,x,oy-1);pdf.line(x,oy+rows*CH+1,x,oy+rows*CH+4.5)}
-    for(let r=0;r<rows;r++)for(const y of [oy+r*CH+BL,oy+r*CH+CH-BL]){pdf.line(Math.max(.5,ox-4),y,ox-1,y);pdf.line(ox+3*CW+1,y,Math.min(209.5,ox+3*CW+4),y)}};
-  for(let s=0;s<sheets;s++){if(s)pdf.addPage();const items=list.slice(s*9,s*9+9),rows=Math.ceil(items.length/3);
-    for(let k=0;k<items.length;k++){const c=items[k],im=await loadImg(c);const data=renderCanvas((ctx,sc)=>drawAny(ctx,c,sc,{bleed:BL,rounded:false,num:s*9+k+1,total:list.length,img:im}),CW,CH,300).toDataURL('image/jpeg',.93);
-      pdf.addImage(data,'JPEG',X0+(k%3)*CW,Y0+Math.floor(k/3)*CH,CW,CH)}
-    marks(X0,Y0,3,rows);pdf.setFontSize(7);pdf.text(`Sheet ${s+1} of ${sheets}, fronts. Print at 100% (actual size), matte paper, best quality.`,X0,294.5);
-    pdf.addPage();for(let k=0;k<items.length;k++){const col=2-(k%3);pdf.addImage(backImg,'JPEG',X0+col*CW+dx,Y0+Math.floor(k/3)*CH+dy,CW,CH)}
-    marks(X0+dx,Y0+dy,3,rows);pdf.setFontSize(7);pdf.text(`Sheet ${s+1} of ${sheets}, backs. Turn the printed sheet over along its long edge and feed it again.`,X0,294.5)}
-  await offer(`${slug(BRAND)}-print-sheets.pdf`,pdf.output('blob'))});
+/* ---------- A4 print sheets ----------
+   Layout in mm. 3 x 3 cards with 2 mm bleed each, centred on the page. The back page puts each card's back
+   at the mirror position of its front (mirrored left/right for a long-edge flip, top/bottom for a short-edge
+   flip), plus the user's X/Y correction, so one cut gives a finished two-sided card.
+   A page is {imgs:[{src,id,x,y}], lines:[[x1,y1,x2,y2,width,colour]], texts:[[x,y,text,size_mm,align,colour]]};
+   the same pages feed the PDF writer and the browser print view. */
+const PG={w:210,h:297},BL=2,CW=63+2*BL,CH=88+2*BL,COLS=3,ROWS=3,PER=COLS*ROWS,X0=(PG.w-COLS*CW)/2,Y0=(PG.h-ROWS*CH)/2;
+const mirX=x=>ps.flip==='long'?PG.w-x:x,mirY=y=>ps.flip==='short'?PG.h-y:y;
+function slotXY(k,side){const x=X0+(k%COLS)*CW,y=Y0+Math.floor(k/COLS)*CH;if(side==='front')return{x,y};
+  return{x:mirX(x+CW/2)-CW/2+ps.dx,y:mirY(y+CH/2)-CH/2+ps.dy}}
+function cropMarks(slots){const xs=new Set(),ys=new Set();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  slots.forEach(s=>{xs.add(s.x+BL);xs.add(s.x+CW-BL);ys.add(s.y+BL);ys.add(s.y+CH-BL);x0=Math.min(x0,s.x);y0=Math.min(y0,s.y);x1=Math.max(x1,s.x+CW);y1=Math.max(y1,s.y+CH)});
+  const L=[];xs.forEach(x=>L.push([x,Math.max(.5,y0-5),x,y0-.8,.15,'#000'],[x,y1+.8,x,Math.min(PG.h-.5,y1+5),.15,'#000']));
+  ys.forEach(y=>L.push([Math.max(.5,x0-4),y,x0-.8,y,.15,'#000'],[x1+.8,y,Math.min(PG.w-.5,x1+4),y,.15,'#000']));return L}
+const flipName=()=>t('edge',{n:ps.flip});
+// Manual two-pass printing: the page top feeds in first, so the sheet is turned over like a book page (long edge,
+// top still first) or top to bottom (short edge, bottom now first). That matches the mirroring in slotXY.
+const manual=()=>ps.mode!=='auto',manV=()=>({how:t('manHow',{n:ps.flip}),lead:t('manLead',{n:ps.flip})});
+
+// side: 'both' (front, back, front, back…), 'front' or 'back' only (for printing by hand in two passes).
+async function buildSheets(onStep,side='both'){await document.fonts.ready;await ensureBackImg();
+  const list=ready(),n=list.length,sheets=Math.ceil(n/PER),dpi=ps.dpi,pages=[];
+  const back=renderCanvas((ctx,s)=>drawBack(ctx,s,{bleed:BL,rounded:false}),CW,CH,dpi).toDataURL('image/jpeg',.95);
+  for(let s=0;s<sheets;s++){const items=list.slice(s*PER,s*PER+PER),front={imgs:[],lines:[],texts:[]},rear={imgs:[],lines:[],texts:[]};
+    for(let k=0;k<items.length;k++){const i=s*PER+k;rear.imgs.push({src:back,id:'back',...slotXY(k,'back')});if(side==='back')continue;
+      onStep&&onStep(i+1,n);await new Promise(r=>setTimeout(r));const c=items[k],im=await loadImg(c);
+      const src=renderCanvas((ctx,sc)=>drawAny(ctx,c,sc,{bleed:BL,rounded:false,num:i+1,total:n,img:im}),CW,CH,dpi).toDataURL('image/jpeg',.95);
+      front.imgs.push({src,id:'card'+i,...slotXY(k,'front')})}
+    front.lines=cropMarks(front.imgs.length?front.imgs:rear.imgs);
+    front.texts.push(manual()?[PG.w/2,PG.h-5,t('sheetFrontsMan',{s:s+1,n:sheets,...manV()}),2.2,'center','#555']:[PG.w/2,PG.h-5,t('sheetFronts',{s:s+1,n:sheets,e:flipName()}),2.2,'center','#555']);
+    if(manual())front.texts.push([PG.w/2,6.5,t('topEdge'),2.2,'center','#555']);
+    rear.texts.push([PG.w/2,PG.h-5,t('sheetBacks',{s:s+1,n:sheets}),2.2,'center','#555']);
+    if(side!=='back')pages.push(front);if(side!=='front')pages.push(rear)}
+  return pages}
+
+// Alignment test: lines A and B on the front, rulers on the back where those lines should land.
+function testSheets(){const front={imgs:[],lines:[],texts:[]},rear={imgs:[],lines:[],texts:[]},K='#000',RED='#E0334F';
+  const gx0=X0,gx1=X0+COLS*CW,gy0=Y0,gy1=Y0+ROWS*CH;
+  for(let c=0;c<COLS;c++)for(const x of [X0+c*CW+BL,X0+c*CW+CW-BL])front.lines.push([x,gy0,x,gy1,.12,'#999']);
+  for(let r=0;r<ROWS;r++)for(const y of [Y0+r*CH+BL,Y0+r*CH+CH-BL])front.lines.push([gx0,y,gx1,y,.12,'#999']);
+  const ax=X0+CW-BL,by=Y0+CH-BL;front.lines.push([ax,gy0,ax,gy1,.3,RED],[gx0,by,gx1,by,.3,RED]);
+  [[60],[150],[240]].forEach(([y])=>front.texts.push([ax+1.2,y,'A',4,'left',RED]));[[30],[105],[180]].forEach(([x])=>front.texts.push([x,by-1.5,'B',4,'center',RED]));
+  front.texts.push([PG.w/2,22,t('tFront'),5,'center',K],[PG.w/2,28,manual()?t('tFrontSubMan',manV()):t('tFrontSub',{e:flipName()}),2.8,'center',K]);
+  if(manual())front.texts.push([PG.w/2,6.5,t('topEdge'),2.2,'center','#555']);
+  const sb0=80,sbY=150;front.lines.push([sb0,sbY,sb0+50,sbY,.3,K]);for(let i=0;i<=5;i++)front.lines.push([sb0+i*10,sbY-2,sb0+i*10,sbY,.25,K]);
+  front.texts.push([sb0+25,sbY+4,t('tBar'),2.6,'center',K],[sb0+25,sbY+8,t('tBarSub'),2.2,'center','#555']);
+  const bx=mirX(ax)+ps.dx,byy=mirY(by)+ps.dy;
+  const hRuler=(cx,cy)=>{rear.lines.push([cx-5,cy,cx+5,cy,.15,K]);for(let i=-10;i<=10;i++){const x=cx+i*.5,l=i===0?5:i%2===0?3:1.5;rear.lines.push([x,cy,x,cy-l,i===0?.25:.15,i===0?RED:K])}
+    for(let v=-4;v<=4;v+=2)rear.texts.push([cx+v,cy+2.8,String(v),1.9,'center',v?K:RED]);rear.texts.push([cx,cy-7,'A',4,'center',RED])};
+  const vRuler=(cx,cy)=>{rear.lines.push([cx,cy-5,cx,cy+5,.15,K]);for(let i=-10;i<=10;i++){const y=cy+i*.5,l=i===0?5:i%2===0?3:1.5;rear.lines.push([cx,y,cx+l,y,i===0?.25:.15,i===0?RED:K])}
+    for(let v=-4;v<=4;v+=2)rear.texts.push([cx-1,cy+v+.7,String(v),1.9,'right',v?K:RED]);rear.texts.push([cx+8,cy+1.4,'B',4,'center',RED])};
+  hRuler(bx,60);hRuler(bx,240);vRuler(40,byy);vRuler(165,byy);
+  rear.texts.push([PG.w/2,22,t('tBack'),5,'center',K],[PG.w/2,150,t('t1'),2.6,'center',K],[PG.w/2,155,t('t2'),2.6,'center',K],[PG.w/2,160,t('t3'),2.6,'center',K],[PG.w/2,165,t('t4'),2.6,'center',K]);
+  return [front,rear]}
+
+function pagesToPdf(pages){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;const pdf=new J({unit:'mm',format:'a4',compress:true});
+  pages.forEach((pg,i)=>{if(i)pdf.addPage();pg.imgs.forEach(it=>pdf.addImage(it.src,'JPEG',it.x,it.y,CW,CH,it.id,'NONE'));
+    pg.lines.forEach(([a,b,c,d,w,col])=>{pdf.setLineWidth(w);pdf.setDrawColor(col);pdf.line(a,b,c,d)});
+    pg.texts.forEach(([x,y,tx,size,align,col])=>{pdf.setFontSize(size/.3528);pdf.setTextColor(col);pdf.text(tx.normalize('NFD').replace(/[\u0300-\u036f]/g,''),x,y,{align})})});
+  return pdf}
+const escH=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function pagesToHtml(pages){const anchor={center:'middle',right:'end'};
+  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><title>Print sheets</title><style>@page{size:210mm 297mm;margin:0}html,body{margin:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{position:relative;width:210mm;height:296.5mm;overflow:hidden;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}img{position:absolute;display:block;width:${CW}mm;height:${CH}mm}svg{position:absolute;left:0;top:0}</style></head><body>`+
+  pages.map(pg=>`<div class="pg">${pg.imgs.map(it=>`<img alt="" src="${it.src}" style="left:${it.x}mm;top:${it.y}mm">`).join('')}<svg width="210mm" height="297mm" viewBox="0 0 210 297">`+
+    pg.lines.map(([a,b,c,d,w,col])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}"/>`).join('')+
+    pg.texts.map(([x,y,tx,size,align,col])=>`<text x="${x}" y="${y}" font-size="${size}" font-family="Helvetica,Arial,sans-serif" fill="${col}" text-anchor="${anchor[align]||'start'}">${escH(tx)}</text>`).join('')+`</svg></div>`).join('')+'</body></html>'}
+let printFrame=null;
+async function printPages(pages){if(printFrame)printFrame.remove();const fr=printFrame=document.createElement('iframe');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
+  fr.style.cssText='position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0';document.body.appendChild(fr);
+  const d=fr.contentDocument;d.open();d.write(pagesToHtml(pages));d.close();
+  await Promise.all([...d.images].map(i=>i.decode?i.decode().catch(()=>{}):null));fr.contentWindow.focus();fr.contentWindow.print()}
+const PRINT_TIP=()=>t('printTip',{e:flipName()});
+
+$('#printNow').onclick=e=>{const btn=e.currentTarget;busy(btn,t('rendering'),async()=>{const pages=await buildSheets((i,n)=>btn.textContent=t('renderingN',{i,n}));btn.textContent=t('openingPrint');
+  await printPages(pages);$('#exStatus').textContent=PRINT_TIP()})};
+$('#dlPdf').onclick=e=>{const btn=e.currentTarget;busy(btn,t('rendering'),async()=>{if(!(window.jspdf&&window.jspdf.jsPDF)){$('#exStatus').textContent=t('noPdf');return}
+  const pages=await buildSheets((i,n)=>btn.textContent=t('renderingN',{i,n}));btn.textContent=t('buildingPdf');await new Promise(r=>setTimeout(r));
+  await offer(`${slug(BRAND)}-a4-${ps.dpi}dpi.pdf`,pagesToPdf(pages).output('blob'));$('#exStatus').textContent+=' '+PRINT_TIP()})};
+$('#testPrint').onclick=()=>printPages(testSheets());
+$('#testF').onclick=()=>{printPages([testSheets()[0]]);$('#exStatus').textContent=t('printTipMan')+' '+t('afterFronts',manV())};
+$('#testB').onclick=()=>printPages([testSheets()[1]]);
+$('#testPdf').onclick=async()=>{const pdf=pagesToPdf(testSheets());if(!pdf){$('#exStatus').textContent=t('noPdfTest');return}await offer('alignment-test-a4.pdf',pdf.output('blob'));if(manual())$('#exStatus').textContent+=' '+t('testPdfMan',manV())};
+// Two-pass printing by hand: fronts, then the same sheets turned over for the backs.
+const printSide=side=>e=>{const btn=e.currentTarget;busy(btn,t('rendering'),async()=>{const pages=await buildSheets((i,n)=>btn.textContent=t('renderingN',{i,n}),side);btn.textContent=t('openingPrint');
+  await printPages(pages);$('#exStatus').textContent=t('printTipMan')+(side==='front'?' '+t('afterFronts',manV()):'')})};
+const pdfSide=side=>e=>{const btn=e.currentTarget;busy(btn,t('rendering'),async()=>{if(!(window.jspdf&&window.jspdf.jsPDF)){$('#exStatus').textContent=t('noPdf');return}
+  const pages=await buildSheets((i,n)=>btn.textContent=t('renderingN',{i,n}),side);btn.textContent=t('buildingPdf');await new Promise(r=>setTimeout(r));
+  await offer(`${slug(BRAND)}-a4-${side==='front'?'1-fronts':'2-backs'}-${ps.dpi}dpi.pdf`,pagesToPdf(pages).output('blob'));$('#exStatus').textContent+=' '+t('printTipMan')})};
+$('#printF').onclick=printSide('front');$('#printB').onclick=printSide('back');$('#pdfF').onclick=pdfSide('front');$('#pdfB').onclick=pdfSide('back');
+function paintMode(){const m=manual();$('#pMode').value=m?'manual':'auto';$('#autoBtns').hidden=m;$('#manBtns').hidden=!m;$('#testPrint').hidden=m;$('#testF').hidden=!m;$('#testB').hidden=!m;
+  $('#manSteps').textContent=t('manSteps',manV())}
+$('#pMode').onchange=e=>{ps.mode=e.target.value;savePs();paintMode();$('#exStatus').textContent=''};
+
+/* print settings + sheet preview */
+let pvSheet=0;
+$('#pDpi').onchange=e=>{ps.dpi=+e.target.value;savePs()};
+$('#pFlip').onchange=e=>{ps.flip=e.target.value;savePs();paintMode();renderSheets()};
+const offIn=()=>{ps.dx=clamp(parseFloat($('#offX').value)||0,-10,10);ps.dy=clamp(parseFloat($('#offY').value)||0,-10,10);savePs();renderSheets()};
+$('#offX').addEventListener('input',offIn);$('#offY').addEventListener('input',offIn);
+function paintBacks(){$$('.backopt').forEach(b=>{const k=b.dataset.back,cv=b.querySelector('canvas'),ctx=cv.getContext('2d');b.setAttribute('aria-pressed',String(ps.back===k));ctx.clearRect(0,0,cv.width,cv.height);drawBack(ctx,cv.width/W,{kind:k,placeholder:true})});
+  $('#backUpload').textContent=t(backImg.src?'replaceImg':'uploadImg')}
+$('#backs').addEventListener('click',e=>{const b=e.target.closest('.backopt');if(!b)return;const k=b.dataset.back;if(k==='custom'&&!backImg.src){$('#backFile').click();return}ps.back=k;savePs();paintBacks();renderSheets()});
+$('#backUpload').onclick=()=>$('#backFile').click();
+$('#backFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!f.type.startsWith('image/')){toast(t('notImage'));return}
+  const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2079/im.naturalHeight),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const edge=edgeColor(im);x.globalCompositeOperation='destination-over';x.fillStyle=edge;x.fillRect(0,0,w,h);URL.revokeObjectURL(url);
+    backImg.src=c.toDataURL('image/jpeg',.93);backImg.im=null;try{localStorage.setItem(BKEY,backImg.src)}catch(err){toast(t('backStoreFail'))}
+    ps.back='custom';savePs();getBackImg()};
+  im.onerror=()=>toast(t('imgFail'));im.src=url};
+function drawSheet(cv,side,sheet){const ctx=cv.getContext('2d'),k=cv.width/PG.w,list=ready(),items=list.slice(sheet*PER,sheet*PER+PER);
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);const slots=[];
+  items.forEach((c,i)=>{const p=slotXY(i,side);slots.push(p);ctx.save();ctx.translate(p.x*k,p.y*k);if(side==='front')drawAny(ctx,c,k/10,{bleed:BL,rounded:false,num:sheet*PER+i+1,total:list.length});else drawBack(ctx,k/10,{bleed:BL,rounded:false});ctx.restore();
+    const bx=(p.x+CW/2)*k,by=(p.y+CH/2)*k;ctx.beginPath();ctx.arc(bx,by,8*k,0,7);ctx.fillStyle='rgba(28,31,94,.88)';ctx.fill();ctx.lineWidth=k;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font=`700 ${9*k}px Rubik, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(sheet*PER+i+1),bx,by+k*.5);ctx.textAlign='left';ctx.textBaseline='alphabetic'});
+  if(side==='front'&&slots.length){ctx.strokeStyle='#000';ctx.lineWidth=Math.max(1,.3*k);ctx.beginPath();cropMarks(slots).forEach(([a,b,c,d])=>{ctx.moveTo(a*k,b*k);ctx.lineTo(c*k,d*k)});ctx.stroke()}}
+function renderSheets(){if(!$('#scrim').classList.contains('on'))return;const sheets=Math.max(1,Math.ceil(ready().length/PER));pvSheet=clamp(pvSheet,0,sheets-1);
+  drawSheet($('#pvFront'),'front',pvSheet);drawSheet($('#pvBack'),'back',pvSheet);$('#pvLbl').textContent=t('sheetOf',{a:pvSheet+1,b:sheets});$('#sheetNav').hidden=sheets<2}
+$('#pvPrev').onclick=()=>{pvSheet--;renderSheets()};$('#pvNext').onclick=()=>{pvSheet++;renderSheets()};
 
 /* ---------- style ---------- */
 function paintStyle(){$$('#styleSw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===state.style))}
 $('#styleSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.st===state.style)return;state.style=b.dataset.st;paintStyle();renderAll();quality();save();burst(EL[card().el].c1)});
+$('#langSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem('buddycards.lang',LANG)}catch(err){}
+  applyI18n();buildElements();fill();renderAll();quality();if($('#scrim').classList.contains('on'))$('#exportBtn').onclick()});
 /* ---------- start ---------- */
-load();paintStyle();$('#moreSw').checked=state.more;state.cur=0;fill();goStep(0);renderTray(false);
-Promise.all([document.fonts.load(`46px "Lilita One"`),document.fonts.load(`700 40px "Barlow Semi Condensed"`),document.fonts.load(`600 30px "Barlow Semi Condensed"`),document.fonts.load(`700 20px Rubik`),document.fonts.load(`20px Rubik`),document.fonts.load(`italic 20px Rubik`)]).catch(()=>{}).then(()=>renderAll());
+applyI18n();load();paintStyle();$('#moreSw').checked=state.more;state.cur=0;fill();goStep(0);renderTray(false);
+Promise.all([document.fonts.load(`46px "Lilita One"`,'Aáäéíóôšúýž'),document.fonts.load(`800 46px "Baloo 2"`,'čďľĺňŕťČĎĽŇŤ'),document.fonts.load(`700 40px "Barlow Semi Condensed"`),document.fonts.load(`600 30px "Barlow Semi Condensed"`),document.fonts.load(`700 20px Rubik`),document.fonts.load(`20px Rubik`),document.fonts.load(`italic 20px Rubik`)]).catch(()=>{}).then(()=>renderAll());
 }
 </script>
 </body>
