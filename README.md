@@ -10,10 +10,10 @@ Playable prototype: a single self-contained page, `index.html`, with no build st
 
 - **Slovak by default**, with an SK / EN switch in the top bar (interface, card text, Surprise me phrases, print sheets). The choice is remembered
 - Three card styles: **Classic** (default), **Retro** and **Modern**
-- Simple mode (photo → name, element, HP → move, with an optional second move) plus a **More options** switch for extras: title line, stage, ability, weakness/resistance/retreat, flavor text, made by, shiny frame
+- Simple mode (photo → name, element, HP → move, with an optional second move; or switch the Move step to **Pros & cons** and list up to 3 of each, with Surprise me pools. The choice is per card and new cards inherit it) plus a **More options** switch for extras: title line, stage, ability, weakness/resistance/retreat, flavor text, made by, shiny frame
 - A deck needs at least 5 finished cards (photo + name) before export unlocks
 - The deck is saved in the browser's localStorage
-- Card back: the built-in **PokeBros** back (original artwork drawn by the renderer) or **Your image** (upload any picture; stored in the browser, never in the repo)
+- Card back: the built-in **PokeBros** back, two **Sedma** backs (red and green felt) or **Your image** (upload any picture; stored in the browser, never in the repo). The Sedma backs show a hand slamming the VII of hearts onto the pile of cards already played on the table (VII of bells, Vršok of leaves, King of acorns, Ace of acorns). All five cards are card images the project owner supplied, cropped along their frame lines and embedded in the page as data URIs so canvas export works from file://
 - Print at home (export dialog):
   - **Print now:** opens the browser print dialog with exact A4 pages (no PDF needed)
   - **Download A4 PDF:** the same pages as a file
@@ -53,11 +53,11 @@ Fonts (Google Fonts) and jsPDF (cdnjs) load from the internet.
 
 ## How the code is organised (`index.html`)
 
-- **Renderer:** one canvas renderer draws the preview, deck thumbnails and export files, in 0.1 mm units (card = 630 × 880). `drawClassic`, `drawRetro` and `drawCard` (Modern) are the three styles; `bodyContent` lays out ability, moves, stats and flavor text and auto-fits them.
+- **Renderer:** one canvas renderer draws the preview, deck thumbnails and export files, in 0.1 mm units (card = 630 × 880). `drawClassic`, `drawRetro` and `drawCard` (Modern) are the three styles; `bodyContent` lays out ability, moves (or pros & cons when `card.body === 'traits'`), stats and flavor text and auto-fits them.
 - **Language:** `I18N` holds every string for `sk` and `en`; `t(key, vars)` looks them up and `applyI18n` fills elements marked `data-i` (text), `data-i-ph` (placeholder), `data-i-aria` and `data-i-title`. Surprise me draws from `MOVES_SK`/`MOVE_TEXT_SK` or the English pools. Lilita One lacks č ď ľ ĺ ň ŕ ť, so Baloo 2 ExtraBold fills in those letters; the PDF strips accents from its small notes because the built-in PDF fonts cannot show them.
 - **Editor:** step panes, element picker, HP, moves and extras, bound to the current card in `state.cards`.
 - **Deck tray:** thumbnails with copy/remove (remove has an undo).
-- **Card backs:** `drawBack` picks the PokeBros back (`drawPokeBros`) or the uploaded image (cover-fitted, bleed filled from the image edge).
+- **Card backs:** `drawBack` picks the PokeBros back (`drawPokeBros`), the Sedma backs (`drawSedma` with a colour set from `SEDMA_V`; `sedmaArt` draws the pile (`SEDMA_PILE` positions, `SEDMA_PILE_SRC` images), the hand and the VII (`SEDMA_VII_SRC`)) or the uploaded image (cover-fitted, bleed filled from the image edge).
 - **Print sheets:** `cellsFor` places cards in the 3 × 3 grid (mirrored for backs) and `cellBox` gives each card's image its reach past the cut lines (outer bleed, or 0.5 mm under the next card so no seam shows); `cutMarks` draws the margin lines and corner crosses; `buildSheets` renders pages as `{imgs, lines, texts}` which feed both `pagesToPdf` (jsPDF) and `pagesToHtml` (the print-now iframe). `buildSheets(onStep, side)` can return fronts only or backs only for two-pass printing. `testSheets` builds the alignment test.
 - **Export:** a small built-in ZIP writer (store, no compression). Inside claude.ai, files are saved through the artifact `downloads` capability; in a normal browser they download directly.
 
