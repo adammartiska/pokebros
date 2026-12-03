@@ -258,14 +258,14 @@ legend{font-weight:700;padding:0 6px}
         <div class="f"><span data-i="dmg"></span><div class="stepper"><button id="dMinus" data-i-aria="less">−</button><output id="dmg">20</output><button id="dPlus" data-i-aria="moreDmg">+</button></div></div>
         <div class="f"><span data-i="cost"></span><div class="orbs" id="cost"></div></div>
       </div>
-      <label class="f"><span><span data-i="does"></span> <small data-i="optional"></small></span><textarea id="mText" maxlength="110" data-i-ph="mTextPh"></textarea></label>
+      <label class="f"><span><span data-i="does"></span> <small data-i="optional"></small></span><textarea id="mText" data-i-ph="mTextPh"></textarea></label>
       <fieldset><legend data-i="m2"></legend>
         <label class="switch"><input type="checkbox" id="m2On"><span data-i="m2On"></span></label>
         <div id="m2Box" hidden>
           <div class="row"><label class="f"><span data-i="mName"></span><input type="text" id="m2Name" maxlength="24" data-i-ph="m2NamePh" autocomplete="off"></label>
             <div class="f"><span data-i="dmg"></span><div class="stepper"><button id="d2Minus" data-i-aria="less">−</button><output id="dmg2">60</output><button id="d2Plus" data-i-aria="moreDmg">+</button></div></div></div>
           <div class="f"><span data-i="cost"></span><div class="orbs" id="cost2"></div></div>
-          <label class="f"><span><span data-i="does"></span> <small data-i="optional"></small></span><textarea id="m2Text" maxlength="110" data-i-ph="m2TextPh"></textarea></label>
+          <label class="f"><span><span data-i="does"></span> <small data-i="optional"></small></span><textarea id="m2Text" data-i-ph="m2TextPh"></textarea></label>
         </div>
       </fieldset>
       </div>
@@ -616,13 +616,15 @@ function buildBlocks(ctx,c,maxD,maxA){const lh=24,bl=[];ctx.font=`19px ${FB}`;
   return {bl,total:bl.reduce((t,x)=>t+x.h,0)+(bl.length-1)*14}}
 const manyBlocks=c=>(c.abName.trim()?1:0)+(c.body==='traits'?2:1+(c.moves[1].on?1:0));
 const contentBottomOf=(c,B)=>{const flav=!!c.flavor.trim(),st=!!(c.weak||c.res||c.retreatShow);return flav?(st?B-126:B-74):(st?B-46:B)};
-function artShift(c,T,B){const need=buildBlocks(mctx,c,manyBlocks(c)>1?2:3,2).total;return clamp(need-(contentBottomOf(c,B)-T),0,120)}
+// Long move texts: up to 4 extra lines; the art window gives up to 12 mm, then text may shrink to 82 % before lines are cut.
+const FITS=many=>{const d=many>1?2:3;return [[d+4,3],[d+2,2],[d,2],[2,1],[1,1]]};
+function artShift(c,T,B){const need=buildBlocks(mctx,c,FITS(manyBlocks(c))[0][0],FITS(manyBlocks(c))[0][1]).total;return clamp(need-(contentBottomOf(c,B)-T),0,120)}
 function bodyContent(ctx,c,T,B){
   const flav=c.flavor.trim();const statsOn=!!(c.weak||c.res||c.retreatShow);
   const contentBottom=flav?(statsOn?B-126:B-74):(statsOn?B-46:B);
   // content blocks (auto-fit into the space left)
   const lh=24,avail=contentBottom-T,many=manyBlocks(c);
-  let fit;for(const [d,ab] of [[many>1?2:3,2],[2,1],[1,1]]){fit=buildBlocks(ctx,c,d,ab);if(fit.total<=avail)break}
+  let fit;for(const [d,ab] of FITS(many)){fit=buildBlocks(ctx,c,d,ab);if(fit.total*.82<=avail)break}
   const k=fit.total>avail?Math.max(.62,avail/fit.total):1,y0=T+Math.max(0,(avail-fit.total)*.35);
   ctx.save();ctx.translate(46*(1-k),y0-T*k);ctx.scale(k,k);let y=T;
   fit.bl.forEach((bk,bi)=>{if(bi>0){ctx.beginPath();ctx.moveTo(60,y-7);ctx.lineTo(570,y-7);ctx.lineWidth=2;ctx.strokeStyle='rgba(0,0,0,.15)';ctx.stroke()}
