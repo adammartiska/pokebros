@@ -311,8 +311,9 @@ legend{font-weight:700;padding:0 6px}
         </div>
         <details><summary style="cursor:pointer;font-weight:500;font-size:14px" data-i="alignSum"></summary>
           <p style="font-size:14px;color:var(--muted);margin:8px 0" data-i="alignTxt"></p>
-          <div class="row"><label class="f"><span data-i="offX"></span><input type="number" id="offX" step="0.1" value="0"></label><label class="f"><span data-i="offY"></span><input type="number" id="offY" step="0.1" value="0"></label></div>
-          <div class="btnrow" style="margin-top:10px"><button class="btn small" id="testPrint" data-i="testPrint"></button><button class="btn small" id="testF" data-i="testF"></button><button class="btn small" id="testB" data-i="testB"></button><button class="btn small" id="testPdf" data-i="testPdf"></button></div>
+          <div class="btnrow"><button class="btn small" id="testPrint" data-i="testPrint"></button><button class="btn small" id="testF" data-i="testF"></button><button class="btn small" id="testB" data-i="testB"></button><button class="btn small" id="testPdf" data-i="testPdf"></button></div>
+          <div class="row" style="margin-top:10px;align-items:flex-end"><label class="f"><span data-i="readA"></span><input type="number" id="readA" step="0.5" placeholder="0"></label><label class="f"><span data-i="readB"></span><input type="number" id="readB" step="0.5" placeholder="0"></label><button class="btn small" id="applyRead" data-i="applyRead"></button></div>
+          <div class="row" style="margin-top:6px"><label class="f"><span data-i="offX"></span><input type="number" id="offX" step="0.1" value="0"></label><label class="f"><span data-i="offY"></span><input type="number" id="offY" step="0.1" value="0"></label></div>
         </details>
         <div class="btnrow" id="autoBtns"><button class="btn main" id="printNow" data-i="printNow"></button><button class="btn" id="dlPdf" data-i="dlPdf"></button></div>
         <div id="manBtns">
@@ -422,10 +423,10 @@ sk:{navAria:'Sekcie',navCreate:'Tvorba',navShowcase:'Galéria · čoskoro',navSh
   exampleNote:'Prvá karta je ukážka. Prepíš meno a pridaj fotku svojho kamoša.',deckH:'Tvoj balíček',close:'Zavrieť',
   exTitle:'Balíček je hotový',prTitle:'Tlač doma',backLbl:'Zadná strana',yourImg:'Tvoj obrázok',uploadImg:'Nahrať vlastný obrázok',replaceImg:'Vymeniť obrázok',
   quality:'Kvalita',q600:'Najlepšia · 600 dpi',q300:'Štandard · 300 dpi (menší súbor)',duplex:'Otočenie hárku',flipLong:'Dlhá hrana (ako kniha)',flipShort:'Krátka hrana (hore ↔ dole)',mode:'Obojstranná tlač',modeMan:'Ručne v 2 krokoch (hrubý papier)',modeAuto:'Automaticky (tlačiareň otočí hárok)',printF:'1 · Tlačiť predné strany',printB:'2 · Tlačiť zadné strany',pdfF:'PDF predné strany',pdfB:'PDF zadné strany',testF:'Test: predná',testB:'Test: zadná',manHow:f=>f==='long'?'ako stranu v knihe':'zhora nadol',manLead:f=>f==='long'?'hornou':'spodnou',manSteps:'Vytlač predné strany a nechaj ich pár minút uschnúť. Potom každý hárok otoč {how} a vlož ho rovnako ako prvýkrát, {lead} hranou dopredu, a vytlač zadné strany. Viac hárkov vkladaj v poradí, hárok 1 ako prvý.',printTipMan:'V dialógu tlače: obojstranná tlač VYPNUTÁ, mierka 100 % (skutočná veľkosť), okraje žiadne, papier matný, najlepšia kvalita.',afterFronts:'Keď predné strany uschnú, otoč hárky {how}, vlož ich {lead} hranou dopredu a stlač „2 · Tlačiť zadné strany“.',testPdfMan:'Vytlač len stranu 1, hárok otoč {how}, vlož ho {lead} hranou dopredu a potom vytlač stranu 2.',topEdge:'HORNÁ HRANA - ide do tlačiarne prvá',sheetFrontsMan:'Hárok {s} z {n} - PREDNÉ STRANY - tlač jednostranne v mierke 100 %. Potom hárok otoč {how} a vlož {lead} hranou dopredu na zadné strany.',tFrontSubMan:'Tlač jednostranne v mierke 100 %. Potom hárok otoč {how}, vlož {lead} hranou dopredu a vytlač zadnú stranu.',
-  alignSum:'Zarovnanie zadných strán (raz pre každú tlačiareň)',alignTxt:'Vytlač testovací hárok z oboch strán, rozstrihni ho pozdĺž čiar A a B a odčítaj čísla na pravítkach na zadnej strane.',
+  alignSum:'Zarovnanie zadných strán (raz pre každú tlačiareň)',alignTxt:'Vytlač testovací hárok z oboch strán a rozstrihni ho pozdĺž červených čiar A a B. Na zadnej strane odčítaj čísla pri strihoch, zadaj ich nižšie a stlač Použiť.',readA:'Číslo pri strihu A',readB:'Číslo pri strihu B',applyRead:'Použiť',appliedOff:'Uložené. Zadné strany sa posunú o {x} mm {h} a {y} mm {v}. Vytlač test znova: oba strihy by mali padnúť na 0.',dirR:'doprava',dirL:'doľava',dirD:'nadol',dirU:'nahor',cut1:'1 · Odstrihni 4 vonkajšie čiary',cut2:'2 · Prestrihni vodorovné čiary',cut3:'3 · Pásy rozstrihni pri krížikoch',
   offX:'Posunúť zadné strany doprava, mm',offY:'Posunúť zadné strany nadol, mm',testPrint:'Vytlačiť test',testPdf:'Test (.pdf)',printNow:'Tlačiť',dlPdf:'Stiahnuť PDF (A4)',
   front:'Predná strana',backSide:'Zadná strana',prevSheet:'Predchádzajúci hárok',nextSheet:'Ďalší hárok',sheetOf:'Hárok {a} z {b}',
-  printInfo:'Na hárok A4 sa zmestí 9 kariet (3 × 3, 63 × 88 mm s 2 mm spadávkou). Čísla ukazujú, ktorá zadná strana sa vytlačí za ktorou prednou: zadné strany sú zrkadlovo otočené, takže každá karta sa vystrihne ako jeden kus.',
+  printInfo:'Na hárok A4 sa zmestí 9 kariet (3 × 3, 63 × 88 mm). Karty zdieľajú čiary strihu, takže jeden strih oddelí dve karty, a krížiky v rohoch ostanú na každom páse aj po prvých strihoch. Čísla ukazujú, ktorá zadná strana sa vytlačí za ktorou prednou: zadné strany sú zrkadlovo otočené, takže každá karta sa vystrihne ako jeden kus.',
   imgsH:'Obrázky kariet',imgsTxt:'Každá karta ako PNG v 600 dpi plus zvolená zadná strana, zbalené v .zip.',dlZip:'Obrázky kariet (.zip)',
   orderH:'Objednať vytlačené karty',orderTxt:'Tvoj balíček vytlačíme na hrubý matný kartón, zalaminujeme, zaoblíme rohy a pošleme ti ho poštou.',
   checkout:'Pokračovať k platbe',checkoutNote:'Platba v tomto prototype ešte nie je zapojená.',
@@ -450,8 +451,8 @@ sk:{navAria:'Sekcie',navCreate:'Tvorba',navShowcase:'Galéria · čoskoro',navSh
   tFront:'PREDNÁ STRANA - test zarovnania',tFrontSub:'Tlač obojstranne, otáčanie cez {e} hranu, mierka 100 % (skutočná veľkosť), bez okrajov.',
   tBar:'Táto čiara musí merať presne 50 mm.',tBarSub:'Ak nemeria, tlač bola zmenšená: nastav mierku 100 %.',tBack:'ZADNÁ STRANA - pravítka na zarovnanie',
   t1:'1. Rozstrihni hárok pozdĺž červených čiar A a B z prednej strany (alebo ho prilož k oknu).',
-  t2:'2. Kde strih pretína pravítko A, odčítaj číslo a zadaj ho do "Posunúť zadné strany doprava".',
-  t3:'3. Kde pretína pravítko B, zadaj číslo do "Posunúť zadné strany nadol".',t4:'4. Vytlač test znova. Oba strihy by mali padnúť na červenú 0.',
+  t2:'2. Kde strih pretína pravítko A, odčítaj číslo a zadaj ho do "Číslo pri strihu A".',
+  t3:'3. To isté pre pravítko B ("Číslo pri strihu B"), potom stlač "Použiť".',t4:'4. Vytlač test znova. Oba strihy by mali padnúť na červenú 0.',
   exName:'Marek',exMove:'Kávový šok',exText:'Hoď si mincou. Ak padne hlava, tento útok dá o 20 viac.'},
 en:{navAria:'Sections',navCreate:'Create',navShowcase:'Showcase · soon',navShowcaseTip:'Coming next: share your cards with others',
   stageAria:'Card preview',styleAria:'Card style',stClassic:'Classic',stRetro:'Retro',stModern:'Modern',
@@ -471,10 +472,10 @@ en:{navAria:'Sections',navCreate:'Create',navShowcase:'Showcase · soon',navShow
   exampleNote:'The first card is an example. Replace the name and add a photo of your friend.',deckH:'Your deck',close:'Close',
   exTitle:'Your deck is ready',prTitle:'Print at home',backLbl:'Card back',yourImg:'Your image',uploadImg:'Upload your image',replaceImg:'Replace your image',
   quality:'Quality',q600:'Best · 600 dpi',q300:'Standard · 300 dpi (smaller file)',duplex:'Turning the sheet',flipLong:'Long edge (like a book)',flipShort:'Short edge (top ↔ bottom)',mode:'Two-sided printing',modeMan:'By hand, in 2 passes (thick paper)',modeAuto:'Automatic (printer turns the sheet)',printF:'1 · Print fronts',printB:'2 · Print backs',pdfF:'Fronts PDF',pdfB:'Backs PDF',testF:'Test: front',testB:'Test: back',manHow:f=>f==='long'?'like a book page':'top to bottom',manLead:f=>f==='long'?'top':'bottom',manSteps:'Print the fronts and let them dry for a few minutes. Then turn each sheet over {how}, load it the same way as the first time with the {lead} edge going in first, and print the backs. With several sheets, feed them back in order, sheet 1 first.',printTipMan:'In the print dialog: two-sided OFF, scale 100 % (actual size), margins none, paper type matte, best quality.',afterFronts:'When the fronts are dry, turn the sheets over {how}, load them {lead} edge first and press "2 · Print backs".',testPdfMan:'Print page 1 only, turn the sheet over {how}, load it {lead} edge first, then print page 2.',topEdge:'TOP EDGE - goes into the printer first',sheetFrontsMan:'Sheet {s} of {n} - FRONTS - print one-sided at 100 %. Then turn over {how} and load {lead} edge first for the backs.',tFrontSubMan:'Print one-sided at 100 %. Then turn the sheet over {how}, load it {lead} edge first and print the back page.',
-  alignSum:'Line up the backs (do this once per printer)',alignTxt:'Print the test sheet on both sides, cut along lines A and B, and read the numbers on the back rulers.',
+  alignSum:'Line up the backs (do this once per printer)',alignTxt:'Print the test sheet on both sides and cut along the red lines A and B. On the back, read the numbers at the cuts, type them below and press Apply.',readA:'Number at cut A',readB:'Number at cut B',applyRead:'Apply',appliedOff:'Saved. Backs now move {x} mm {h} and {y} mm {v}. Print the test again: both cuts should land on 0.',dirR:'right',dirL:'left',dirD:'down',dirU:'up',cut1:'1 · Cut the 4 outer lines',cut2:'2 · Cut along the horizontal lines',cut3:'3 · Cut each strip at the crosses',
   offX:'Shift backs right, mm',offY:'Shift backs down, mm',testPrint:'Print test sheet',testPdf:'Test sheet (.pdf)',printNow:'Print now',dlPdf:'Download A4 PDF',
   front:'Front',backSide:'Back',prevSheet:'Previous sheet',nextSheet:'Next sheet',sheetOf:'Sheet {a} of {b}',
-  printInfo:'9 cards fit on an A4 sheet (3 × 3, 63 × 88 mm with 2 mm bleed). The numbers show which back prints behind which front: the backs are mirrored, so each card cuts out as one piece.',
+  printInfo:'9 cards fit on an A4 sheet (3 × 3, 63 × 88 mm). Cards share their cut lines, so one cut separates two cards, and the corner crosses stay on every strip after the first cuts. The numbers show which back prints behind which front: the backs are mirrored, so each card cuts out as one piece.',
   imgsH:'Card images',imgsTxt:'Every card as a 600 dpi PNG, plus the chosen card back, in a .zip.',dlZip:'Card images (.zip)',
   orderH:'Order printed cards',orderTxt:'We print your deck on thick matte card, laminate it, round the corners and post it to you.',
   checkout:'Continue to checkout',checkoutNote:'Checkout is not connected in this prototype yet.',
@@ -499,8 +500,8 @@ en:{navAria:'Sections',navCreate:'Create',navShowcase:'Showcase · soon',navShow
   tFront:'FRONT - alignment test',tFrontSub:'Print two-sided, flip on {e} edge, scale 100 % (actual size), margins none.',
   tBar:'This bar must measure exactly 50 mm.',tBarSub:'If it does not, the print was scaled: set scale to 100 %.',tBack:'BACK - alignment rulers',
   t1:'1. Cut the sheet along the red lines A and B printed on the front (or hold it against a window).',
-  t2:'2. Where the cut edge crosses ruler A, read the number: enter it as "Shift backs right".',
-  t3:'3. Where it crosses ruler B, read the number: enter it as "Shift backs down".',t4:'4. Print the test again. Both cuts should now land on the red 0.',
+  t2:'2. Where the cut edge crosses ruler A, read the number and type it into "Number at cut A".',
+  t3:'3. Do the same for ruler B ("Number at cut B"), then press "Apply".',t4:'4. Print the test again. Both cuts should now land on the red 0.',
   exName:'Marek',exMove:'Coffee Rush',exText:'Flip a coin. If heads, this move does 20 more damage.'}};
 let LANG='sk';try{const l=localStorage.getItem('buddycards.lang');if(I18N[l])LANG=l}catch(e){}
 function t(k,v={}){const s=I18N[LANG][k]??I18N.en[k]??k;return typeof s==='function'?s(v.n??v):String(s).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')}
@@ -739,7 +740,7 @@ function drawPokeBros(ctx,b,round){const ink='#10154A',cx=W/2,cy=H/2+30,ix=26,iy
   ctx.restore();
   const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,260);glow.addColorStop(0,'rgba(255,255,255,.5)');glow.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=glow;ctx.fillRect(ix,iy,iw,ih);
   const vg=ctx.createRadialGradient(cx,cy,250,cx,cy,640);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,10,50,.45)');ctx.fillStyle=vg;ctx.fillRect(ix,iy,iw,ih);
-  ctx.restore();rr(ix,iy,iw,ih,20,ctx);ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,.28)';ctx.stroke();
+  ctx.restore();
   // star medallion
   ctx.save();ctx.translate(cx,cy);
   ctx.save();ctx.shadowColor='rgba(0,0,40,.55)';ctx.shadowBlur=36;ctx.shadowOffsetY=16;ctx.beginPath();ctx.arc(0,0,162,0,7);ctx.fillStyle=ink;ctx.fill();ctx.restore();
@@ -927,46 +928,64 @@ $('#dlZip').onclick=e=>busy(e.currentTarget,t('rendering'),async()=>{const list=
 
 function loadImg(c){return new Promise(r=>{if(!c.img)return r(null);const im=getImg(c);if(im)return r(im);const n=new Image();n.onload=()=>r(n);n.onerror=()=>r(null);n.src=c.img.src})}
 /* ---------- A4 print sheets ----------
-   Layout in mm. 3 x 3 cards with 2 mm bleed each, centred on the page. The back page puts each card's back
-   at the mirror position of its front (mirrored left/right for a long-edge flip, top/bottom for a short-edge
-   flip), plus the user's X/Y correction, so one cut gives a finished two-sided card.
-   A page is {imgs:[{src,id,x,y}], lines:[[x1,y1,x2,y2,width,colour]], texts:[[x,y,text,size_mm,align,colour]]};
+   Layout in mm. 3 x 3 cards that share their cut lines (one cut separates two cards), centred on the page,
+   with bleed only around the outside of the block: 2 mm on the fronts, 4 mm on the backs so a small shift
+   between the sides never shows paper. The back page puts each card's back in the mirror cell of its front
+   (columns swap for a long-edge flip, rows for a short-edge flip), plus the user's X/Y correction.
+   Each card is its own image clipped to its cell; inner right/bottom edges run SEAM mm under the next card
+   (drawn later, in reading order) so no hairline gap can show between neighbours.
+   A page is {imgs:[{src,id,x,y,w,h}], lines:[[x1,y1,x2,y2,width,colour]], texts:[[x,y,text,size_mm,align,colour]]};
    the same pages feed the PDF writer and the browser print view. */
-const PG={w:210,h:297},BL=2,CW=63+2*BL,CH=88+2*BL,COLS=3,ROWS=3,PER=COLS*ROWS,X0=(PG.w-COLS*CW)/2,Y0=(PG.h-ROWS*CH)/2;
+const PG={w:210,h:297},CW=63,CH=88,BLF=2,BLB=4,SEAM=.5,COLS=3,ROWS=3,PER=COLS*ROWS,GX=(PG.w-COLS*CW)/2,GY=(PG.h-ROWS*CH)/2;
 const mirX=x=>ps.flip==='long'?PG.w-x:x,mirY=y=>ps.flip==='short'?PG.h-y:y;
-function slotXY(k,side){const x=X0+(k%COLS)*CW,y=Y0+Math.floor(k/COLS)*CH;if(side==='front')return{x,y};
-  return{x:mirX(x+CW/2)-CW/2+ps.dx,y:mirY(y+CH/2)-CH/2+ps.dy}}
-function cropMarks(slots){const xs=new Set(),ys=new Set();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  slots.forEach(s=>{xs.add(s.x+BL);xs.add(s.x+CW-BL);ys.add(s.y+BL);ys.add(s.y+CH-BL);x0=Math.min(x0,s.x);y0=Math.min(y0,s.y);x1=Math.max(x1,s.x+CW);y1=Math.max(y1,s.y+CH)});
-  const L=[];xs.forEach(x=>L.push([x,Math.max(.5,y0-5),x,y0-.8,.15,'#000'],[x,y1+.8,x,Math.min(PG.h-.5,y1+5),.15,'#000']));
-  ys.forEach(y=>L.push([Math.max(.5,x0-4),y,x0-.8,y,.15,'#000'],[x1+.8,y,Math.min(PG.w-.5,x1+4),y,.15,'#000']));return L}
+// cells for n cards on one sheet, sorted top-left to bottom-right as they sit on that side of the paper
+function cellsFor(n,side){return Array.from({length:n},(_,k)=>{let col=k%COLS,row=Math.floor(k/COLS);
+  if(side==='back'){if(ps.flip==='long')col=COLS-1-col;else row=ROWS-1-row}return{k,col,row}}).sort((a,b)=>a.row-b.row||a.col-b.col)}
+// how far each cell's image reaches past the cut lines: outer bleed B on open sides, SEAM under a right/bottom neighbour
+function cellBox(c,cells,B,side){const has=(cc,rr)=>cells.some(o=>o.col===cc&&o.row===rr),off=side==='back'?{x:ps.dx,y:ps.dy}:{x:0,y:0};
+  const l=has(c.col-1,c.row)?0:B,t=has(c.col,c.row-1)?0:B,r=has(c.col+1,c.row)?SEAM:B,b=has(c.col,c.row+1)?SEAM:B;
+  return{l,t,r,b,cx:GX+c.col*CW+off.x,cy:GY+c.row*CH+off.y,x:GX+c.col*CW-l+off.x,y:GY+c.row*CH-t+off.y,w:CW+l+r,h:CH+t+b}}
+// draw(ctx,scale) paints a card with bleed B at the origin; this crops it to the box
+function drawInBox(ctx,box,B,k,draw){ctx.save();ctx.beginPath();ctx.rect(box.x*k,box.y*k,box.w*k,box.h*k);ctx.clip();ctx.translate((box.cx-B)*k,(box.cy-B)*k);draw(ctx,k/10);ctx.restore()}
+function renderBox(box,B,dpi,draw){return renderCanvas((ctx,sc)=>{ctx.translate(-(B-box.l)*10*sc,-(B-box.t)*10*sc);draw(ctx,sc)},box.w,box.h,dpi)}
+// cut marks for the fronts: long lines in the margins on every cut line, plus a small cross at every card corner,
+// so each strip still carries its marks after the first cuts (the corner punch removes the crosses)
+function cutMarks(cells){const L=[],xs=new Set(),ys=new Set(),corners=new Set();
+  cells.forEach(c=>{for(const dx of [0,1])for(const dy of [0,1]){const x=GX+(c.col+dx)*CW,y=GY+(c.row+dy)*CH;xs.add(x);ys.add(y);corners.add(x+','+y)}});
+  if(!cells.length)return L;const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),g=BLF+1.2;
+  xs.forEach(x=>L.push([x,Math.max(3,y0-g-5),x,y0-g,.2,'#000'],[x,y1+g,x,Math.min(PG.h-3,y1+g+5),.2,'#000']));
+  ys.forEach(y=>L.push([3,y,x0-g,y,.2,'#000'],[x1+g,y,PG.w-3,y,.2,'#000']));
+  corners.forEach(s=>{const [x,y]=s.split(',').map(Number);L.push([x-2,y,x+2,y,.5,'#fff'],[x,y-2,x,y+2,.5,'#fff'],[x-2,y,x+2,y,.2,'#000'],[x,y-2,x,y+2,.2,'#000'])});return L}
 const flipName=()=>t('edge',{n:ps.flip});
 // Manual two-pass printing: the page top feeds in first, so the sheet is turned over like a book page (long edge,
-// top still first) or top to bottom (short edge, bottom now first). That matches the mirroring in slotXY.
+// top still first) or top to bottom (short edge, bottom now first). That matches the mirroring in cellsFor.
 const manual=()=>ps.mode!=='auto',manV=()=>({how:t('manHow',{n:ps.flip}),lead:t('manLead',{n:ps.flip})});
 
 // side: 'both' (front, back, front, back…), 'front' or 'back' only (for printing by hand in two passes).
 async function buildSheets(onStep,side='both'){await document.fonts.ready;await ensureBackImg();
-  const list=ready(),n=list.length,sheets=Math.ceil(n/PER),dpi=ps.dpi,pages=[];
-  const back=renderCanvas((ctx,s)=>drawBack(ctx,s,{bleed:BL,rounded:false}),CW,CH,dpi).toDataURL('image/jpeg',.95);
+  const list=ready(),n=list.length,sheets=Math.ceil(n/PER),dpi=ps.dpi,pages=[],backs={};
   for(let s=0;s<sheets;s++){const items=list.slice(s*PER,s*PER+PER),front={imgs:[],lines:[],texts:[]},rear={imgs:[],lines:[],texts:[]};
-    for(let k=0;k<items.length;k++){const i=s*PER+k;rear.imgs.push({src:back,id:'back',...slotXY(k,'back')});if(side==='back')continue;
-      onStep&&onStep(i+1,n);await new Promise(r=>setTimeout(r));const c=items[k],im=await loadImg(c);
-      const src=renderCanvas((ctx,sc)=>drawAny(ctx,c,sc,{bleed:BL,rounded:false,num:i+1,total:n,img:im}),CW,CH,dpi).toDataURL('image/jpeg',.95);
-      front.imgs.push({src,id:'card'+i,...slotXY(k,'front')})}
-    front.lines=cropMarks(front.imgs.length?front.imgs:rear.imgs);
-    front.texts.push(manual()?[PG.w/2,PG.h-5,t('sheetFrontsMan',{s:s+1,n:sheets,...manV()}),2.2,'center','#555']:[PG.w/2,PG.h-5,t('sheetFronts',{s:s+1,n:sheets,e:flipName()}),2.2,'center','#555']);
-    if(manual())front.texts.push([PG.w/2,6.5,t('topEdge'),2.2,'center','#555']);
-    rear.texts.push([PG.w/2,PG.h-5,t('sheetBacks',{s:s+1,n:sheets}),2.2,'center','#555']);
+    const fc=cellsFor(items.length,'front'),bc=cellsFor(items.length,'back');
+    if(side!=='front')for(const c of bc){const box=cellBox(c,bc,BLB,'back'),key=[box.l,box.t,box.r,box.b].join('-');
+      if(!backs[key])backs[key]=renderBox(box,BLB,dpi,(ctx,sc)=>drawBack(ctx,sc,{bleed:BLB,rounded:false})).toDataURL('image/jpeg',.95);
+      rear.imgs.push({src:backs[key],id:'back'+key,x:box.x,y:box.y,w:box.w,h:box.h})}
+    if(side!=='back')for(const c of fc){const i=s*PER+c.k,card=items[c.k],box=cellBox(c,fc,BLF,'front');onStep&&onStep(i+1,n);await new Promise(r=>setTimeout(r));const im=await loadImg(card);
+      const src=renderBox(box,BLF,dpi,(ctx,sc)=>drawAny(ctx,card,sc,{bleed:BLF,rounded:false,num:i+1,total:n,img:im})).toDataURL('image/jpeg',.95);
+      front.imgs.push({src,id:'card'+i,x:box.x,y:box.y,w:box.w,h:box.h})}
+    front.lines=cutMarks(fc);const bot=GY+Math.ceil(items.length/COLS)*CH+BLF+6.5;
+    ['cut1','cut2','cut3'].forEach((k,i)=>front.texts.push([GX+i*CW+CW/2,bot,t(k),2.2,'center','#333']));
+    front.texts.push(manual()?[PG.w/2,PG.h-4.5,t('sheetFrontsMan',{s:s+1,n:sheets,...manV()}),2,'center','#555']:[PG.w/2,PG.h-4.5,t('sheetFronts',{s:s+1,n:sheets,e:flipName()}),2,'center','#555']);
+    if(manual())front.texts.push([PG.w/2,7,t('topEdge'),2.2,'center','#555']);
+    rear.texts.push([PG.w/2,PG.h-4.5,t('sheetBacks',{s:s+1,n:sheets}),2,'center','#555']);
     if(side!=='back')pages.push(front);if(side!=='front')pages.push(rear)}
   return pages}
 
 // Alignment test: lines A and B on the front, rulers on the back where those lines should land.
 function testSheets(){const front={imgs:[],lines:[],texts:[]},rear={imgs:[],lines:[],texts:[]},K='#000',RED='#E0334F';
-  const gx0=X0,gx1=X0+COLS*CW,gy0=Y0,gy1=Y0+ROWS*CH;
-  for(let c=0;c<COLS;c++)for(const x of [X0+c*CW+BL,X0+c*CW+CW-BL])front.lines.push([x,gy0,x,gy1,.12,'#999']);
-  for(let r=0;r<ROWS;r++)for(const y of [Y0+r*CH+BL,Y0+r*CH+CH-BL])front.lines.push([gx0,y,gx1,y,.12,'#999']);
-  const ax=X0+CW-BL,by=Y0+CH-BL;front.lines.push([ax,gy0,ax,gy1,.3,RED],[gx0,by,gx1,by,.3,RED]);
+  const gx0=GX,gx1=GX+COLS*CW,gy0=GY,gy1=GY+ROWS*CH;
+  for(let c=0;c<=COLS;c++){const x=GX+c*CW;front.lines.push([x,gy0,x,gy1,.12,'#999'])}
+  for(let r=0;r<=ROWS;r++){const y=GY+r*CH;front.lines.push([gx0,y,gx1,y,.12,'#999'])}
+  const ax=GX+CW,by=GY+CH;front.lines.push([ax,gy0,ax,gy1,.3,RED],[gx0,by,gx1,by,.3,RED]);
   [[60],[150],[240]].forEach(([y])=>front.texts.push([ax+1.2,y,'A',4,'left',RED]));[[30],[105],[180]].forEach(([x])=>front.texts.push([x,by-1.5,'B',4,'center',RED]));
   front.texts.push([PG.w/2,22,t('tFront'),5,'center',K],[PG.w/2,28,manual()?t('tFrontSubMan',manV()):t('tFrontSub',{e:flipName()}),2.8,'center',K]);
   if(manual())front.texts.push([PG.w/2,6.5,t('topEdge'),2.2,'center','#555']);
@@ -981,15 +1000,15 @@ function testSheets(){const front={imgs:[],lines:[],texts:[]},rear={imgs:[],line
   rear.texts.push([PG.w/2,22,t('tBack'),5,'center',K],[PG.w/2,150,t('t1'),2.6,'center',K],[PG.w/2,155,t('t2'),2.6,'center',K],[PG.w/2,160,t('t3'),2.6,'center',K],[PG.w/2,165,t('t4'),2.6,'center',K]);
   return [front,rear]}
 
-function pagesToPdf(pages){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;const pdf=new J({unit:'mm',format:'a4',compress:true});
-  pages.forEach((pg,i)=>{if(i)pdf.addPage();pg.imgs.forEach(it=>pdf.addImage(it.src,'JPEG',it.x,it.y,CW,CH,it.id,'NONE'));
+function pagesToPdf(pages){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;const pdf=new J({unit:'mm',format:'a4',compress:true});try{pdf.viewerPreferences({PrintScaling:'None'})}catch(e){}
+  pages.forEach((pg,i)=>{if(i)pdf.addPage();pg.imgs.forEach(it=>pdf.addImage(it.src,'JPEG',it.x,it.y,it.w,it.h,it.id,'NONE'));
     pg.lines.forEach(([a,b,c,d,w,col])=>{pdf.setLineWidth(w);pdf.setDrawColor(col);pdf.line(a,b,c,d)});
     pg.texts.forEach(([x,y,tx,size,align,col])=>{pdf.setFontSize(size/.3528);pdf.setTextColor(col);pdf.text(tx.normalize('NFD').replace(/[\u0300-\u036f]/g,''),x,y,{align})})});
   return pdf}
 const escH=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 function pagesToHtml(pages){const anchor={center:'middle',right:'end'};
-  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><title>Print sheets</title><style>@page{size:210mm 297mm;margin:0}html,body{margin:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{position:relative;width:210mm;height:296.5mm;overflow:hidden;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}img{position:absolute;display:block;width:${CW}mm;height:${CH}mm}svg{position:absolute;left:0;top:0}</style></head><body>`+
-  pages.map(pg=>`<div class="pg">${pg.imgs.map(it=>`<img alt="" src="${it.src}" style="left:${it.x}mm;top:${it.y}mm">`).join('')}<svg width="210mm" height="297mm" viewBox="0 0 210 297">`+
+  return `<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><title>Print sheets</title><style>@page{size:210mm 297mm;margin:0}html,body{margin:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{position:relative;width:210mm;height:296.5mm;overflow:hidden;break-after:page;page-break-after:always}.pg:last-child{break-after:auto;page-break-after:auto}img{position:absolute;display:block}svg{position:absolute;left:0;top:0}</style></head><body>`+
+  pages.map(pg=>`<div class="pg">${pg.imgs.map(it=>`<img alt="" src="${it.src}" style="left:${it.x}mm;top:${it.y}mm;width:${it.w}mm;height:${it.h}mm">`).join('')}<svg width="210mm" height="297mm" viewBox="0 0 210 297">`+
     pg.lines.map(([a,b,c,d,w,col])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}"/>`).join('')+
     pg.texts.map(([x,y,tx,size,align,col])=>`<text x="${x}" y="${y}" font-size="${size}" font-family="Helvetica,Arial,sans-serif" fill="${col}" text-anchor="${anchor[align]||'start'}">${escH(tx)}</text>`).join('')+`</svg></div>`).join('')+'</body></html>'}
 let printFrame=null;
@@ -1025,6 +1044,10 @@ $('#pDpi').onchange=e=>{ps.dpi=+e.target.value;savePs()};
 $('#pFlip').onchange=e=>{ps.flip=e.target.value;savePs();paintMode();renderSheets()};
 const offIn=()=>{ps.dx=clamp(parseFloat($('#offX').value)||0,-10,10);ps.dy=clamp(parseFloat($('#offY').value)||0,-10,10);savePs();renderSheets()};
 $('#offX').addEventListener('input',offIn);$('#offY').addEventListener('input',offIn);
+// readings from a re-printed test add to the offset already applied (the test's rulers include it)
+$('#applyRead').onclick=()=>{const r1=v=>Math.round(v*10)/10;ps.dx=clamp(r1(ps.dx+(parseFloat($('#readA').value)||0)),-10,10);ps.dy=clamp(r1(ps.dy+(parseFloat($('#readB').value)||0)),-10,10);
+  $('#offX').value=ps.dx;$('#offY').value=ps.dy;$('#readA').value='';$('#readB').value='';savePs();renderSheets();
+  const f=v=>String(Math.abs(v)).replace('.',LANG==='sk'?',':'.');$('#exStatus').textContent=t('appliedOff',{x:f(ps.dx),h:t(ps.dx<0?'dirL':'dirR'),y:f(ps.dy),v:t(ps.dy<0?'dirU':'dirD')})};
 function paintBacks(){$$('.backopt').forEach(b=>{const k=b.dataset.back,cv=b.querySelector('canvas'),ctx=cv.getContext('2d');b.setAttribute('aria-pressed',String(ps.back===k));ctx.clearRect(0,0,cv.width,cv.height);drawBack(ctx,cv.width/W,{kind:k,placeholder:true})});
   $('#backUpload').textContent=t(backImg.src?'replaceImg':'uploadImg')}
 $('#backs').addEventListener('click',e=>{const b=e.target.closest('.backopt');if(!b)return;const k=b.dataset.back;if(k==='custom'&&!backImg.src){$('#backFile').click();return}ps.back=k;savePs();paintBacks();renderSheets()});
@@ -1036,11 +1059,12 @@ $('#backFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!
     ps.back='custom';savePs();getBackImg()};
   im.onerror=()=>toast(t('imgFail'));im.src=url};
 function drawSheet(cv,side,sheet){const ctx=cv.getContext('2d'),k=cv.width/PG.w,list=ready(),items=list.slice(sheet*PER,sheet*PER+PER);
-  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);const slots=[];
-  items.forEach((c,i)=>{const p=slotXY(i,side);slots.push(p);ctx.save();ctx.translate(p.x*k,p.y*k);if(side==='front')drawAny(ctx,c,k/10,{bleed:BL,rounded:false,num:sheet*PER+i+1,total:list.length});else drawBack(ctx,k/10,{bleed:BL,rounded:false});ctx.restore();
-    const bx=(p.x+CW/2)*k,by=(p.y+CH/2)*k;ctx.beginPath();ctx.arc(bx,by,8*k,0,7);ctx.fillStyle='rgba(28,31,94,.88)';ctx.fill();ctx.lineWidth=k;ctx.strokeStyle='#fff';ctx.stroke();
-    ctx.fillStyle='#fff';ctx.font=`700 ${9*k}px Rubik, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(sheet*PER+i+1),bx,by+k*.5);ctx.textAlign='left';ctx.textBaseline='alphabetic'});
-  if(side==='front'&&slots.length){ctx.strokeStyle='#000';ctx.lineWidth=Math.max(1,.3*k);ctx.beginPath();cropMarks(slots).forEach(([a,b,c,d])=>{ctx.moveTo(a*k,b*k);ctx.lineTo(c*k,d*k)});ctx.stroke()}}
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);const cells=cellsFor(items.length,side),B=side==='front'?BLF:BLB;
+  cells.forEach(c=>{const box=cellBox(c,cells,B,side),num=sheet*PER+c.k+1;
+    drawInBox(ctx,box,B,k,(x,sc)=>side==='front'?drawAny(x,items[c.k],sc,{bleed:B,rounded:false,num,total:list.length}):drawBack(x,sc,{bleed:B,rounded:false}));
+    const bx=(box.cx+CW/2)*k,by=(box.cy+CH/2)*k;ctx.beginPath();ctx.arc(bx,by,8*k,0,7);ctx.fillStyle='rgba(28,31,94,.88)';ctx.fill();ctx.lineWidth=k;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font=`700 ${9*k}px Rubik, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(num),bx,by+k*.5);ctx.textAlign='left';ctx.textBaseline='alphabetic'});
+  if(side==='front'&&cells.length){ctx.lineCap='round';cutMarks(cells).forEach(([a,b,c,d,w,col])=>{ctx.strokeStyle=col;ctx.lineWidth=Math.max(col==='#fff'?2:1,w*k);ctx.beginPath();ctx.moveTo(a*k,b*k);ctx.lineTo(c*k,d*k);ctx.stroke()})}}
 function renderSheets(){if(!$('#scrim').classList.contains('on'))return;const sheets=Math.max(1,Math.ceil(ready().length/PER));pvSheet=clamp(pvSheet,0,sheets-1);
   drawSheet($('#pvFront'),'front',pvSheet);drawSheet($('#pvBack'),'back',pvSheet);$('#pvLbl').textContent=t('sheetOf',{a:pvSheet+1,b:sheets});$('#sheetNav').hidden=sheets<2}
 $('#pvPrev').onclick=()=>{pvSheet--;renderSheets()};$('#pvNext').onclick=()=>{pvSheet++;renderSheets()};

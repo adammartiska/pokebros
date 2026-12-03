@@ -21,7 +21,8 @@ Playable prototype: a single self-contained page, `index.html`, with no build st
   - **Automatic two-sided:** fronts and backs alternate in one job for printers that turn the sheet themselves
   - Quality: 600 dpi (default) or 300 dpi; turn the sheet on the long edge (like a book page) or the short edge (top to bottom)
   - Live preview of each sheet's front and back, numbered so you can see which back lands behind which front
-  - **Alignment test sheet** (print or PDF) to measure and correct front/back offset, plus a 50 mm bar to check the print was not scaled
+  - Cards share their cut lines, and every strip keeps its own cut marks; the cutting order is printed under the cards
+  - **Line up the backs:** an alignment test sheet (print or PDF) finds the printer's front/back offset; type the two numbers you read at the cuts and press Apply. A 50 mm bar checks the print was not scaled
 - **Card images (.zip):** every card as a 600 dpi PNG, plus the chosen card back
 - Ordering printed cards is a mock (no checkout yet)
 
@@ -43,9 +44,10 @@ Fonts (Google Fonts) and jsPDF (cdnjs) load from the internet.
 | --- | --- |
 | Card size | 63 × 88 mm, 3 mm corner radius (rounded after cutting with an R3 corner punch; print files are square) |
 | Card images | PNG, 600 dpi (1488 × 2079 px) |
-| Print sheets | A4, 3 × 3 cards (the most that fit: 9 × 67 × 92 mm incl. bleed = 201 × 276 mm), 600 dpi (1583 × 2173 px per card) or 300 dpi, 2 mm bleed per card, crop marks on the fronts |
-| Backs | Every front page is followed by its back page. Each back sits at the mirror position of its front (left/right for a long-edge flip, top/bottom for a short-edge flip), so a single cut gives a finished two-sided card with no gluing. X/Y offset (mm) corrects printer misregistration |
-| Alignment | Test sheet: red cut lines A and B on the front, mm rulers on the back. Cut along the lines and read the ruler values into "Shift backs right/down" |
+| Print sheets | A4, 3 × 3 cards that share their cut lines (one cut separates two cards; block 189 × 264 mm, centred), 600 dpi or 300 dpi. 2 mm bleed around the block, long cut lines in the margins and a small cross at every card corner, so each strip keeps its marks after every cut. The PDF asks viewers not to scale it |
+| Cut order | 1) the 4 outer lines, 2) the horizontal lines, 3) each strip at the crosses. The steps are printed under the cards |
+| Backs | Each back sits in the mirror cell of its front (columns swap for a long-edge flip, rows for a short-edge flip), so a single cut gives a finished two-sided card with no gluing. 4 mm bleed around the back block so a small shift never shows white paper. X/Y offset (mm) corrects printer misregistration |
+| Back alignment | Test sheet: red cut lines A and B on the front, mm rulers on the back (already including the current offset). Cut along the lines, type the numbers at the cut edges into "Number at cut A/B" and press Apply: they add to the saved offset, so a re-test should read 0 |
 | Printing | By hand in two passes (two-sided OFF in the print dialog) or automatic two-sided; scale 100 % (actual size), margins none, on double-sided matte photo paper; let the fronts dry before the second pass; laminate with 2 × 80 µm pouches, cut, round the corners |
 | Photo check | The editor shows the photo's effective dpi in the card window: ≥ 250 sharp, ≥ 150 OK, below that blurry |
 
@@ -56,7 +58,7 @@ Fonts (Google Fonts) and jsPDF (cdnjs) load from the internet.
 - **Editor:** step panes, element picker, HP, moves and extras, bound to the current card in `state.cards`.
 - **Deck tray:** thumbnails with copy/remove (remove has an undo).
 - **Card backs:** `drawBack` picks the PokeBros back (`drawPokeBros`) or the uploaded image (cover-fitted, bleed filled from the image edge).
-- **Print sheets:** `slotXY` computes front/back positions in mm; `buildSheets` renders pages as `{imgs, lines, texts}` which feed both `pagesToPdf` (jsPDF) and `pagesToHtml` (the print-now iframe). `buildSheets(onStep, side)` can return fronts only or backs only for two-pass printing. `testSheets` builds the alignment test.
+- **Print sheets:** `cellsFor` places cards in the 3 × 3 grid (mirrored for backs) and `cellBox` gives each card's image its reach past the cut lines (outer bleed, or 0.5 mm under the next card so no seam shows); `cutMarks` draws the margin lines and corner crosses; `buildSheets` renders pages as `{imgs, lines, texts}` which feed both `pagesToPdf` (jsPDF) and `pagesToHtml` (the print-now iframe). `buildSheets(onStep, side)` can return fronts only or backs only for two-pass printing. `testSheets` builds the alignment test.
 - **Export:** a small built-in ZIP writer (store, no compression). Inside claude.ai, files are saved through the artifact `downloads` capability; in a normal browser they download directly.
 
 ## Next
